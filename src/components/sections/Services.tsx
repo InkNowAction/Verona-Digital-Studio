@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { SERVICES, type Service } from '../../data/services'
+import { useLanguage } from '../../i18n'
 import { waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -7,7 +8,9 @@ import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
 
 function ServiceCard({ service, index }: { service: Service; index: number }) {
+  const { t } = useLanguage()
   const Icon = service.icon
+  const text = t.services.items[service.id]
 
   return (
     <GlassCard
@@ -24,11 +27,11 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         </span>
       </div>
 
-      <h3 className="px-6 pt-6 text-xl font-bold tracking-tight text-white sm:px-7">{service.title}</h3>
-      <p className="px-6 pt-3 text-[15px] leading-relaxed text-slate-400 sm:px-7">{service.description}</p>
+      <h3 className="px-6 pt-6 text-xl font-bold tracking-tight text-white sm:px-7">{text.title}</h3>
+      <p className="px-6 pt-3 text-[15px] leading-relaxed text-slate-400 sm:px-7">{text.description}</p>
 
       <ul className="space-y-2.5 px-6 pt-5 text-sm text-slate-300 sm:px-7">
-        {service.benefits.map((benefit) => (
+        {text.benefits.map((benefit) => (
           <li key={benefit} className="flex items-start gap-2.5">
             <Check className="mt-0.5 size-4 shrink-0 text-electric-400" strokeWidth={2.5} aria-hidden="true" />
             <span>{benefit}</span>
@@ -37,13 +40,9 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
       </ul>
 
       <div className="mt-auto px-6 pb-6 pt-7 sm:px-7 sm:pb-7">
-        <ActionLink
-          external
-          href={waLink(`Hola, me interesa cotizar ${service.quoteLabel} para mi negocio.`)}
-          className="w-full"
-        >
+        <ActionLink external href={waLink(text.quoteMessage)} className="w-full">
           <WhatsAppIcon className="size-4 text-whatsapp" />
-          Cotizar
+          {t.common.quote}
           <ArrowRight
             className="size-4 text-slate-500 transition-all duration-300 ease-out group-hover/btn:translate-x-1 group-hover/btn:text-white"
             aria-hidden="true"
@@ -56,6 +55,8 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
 
 /** Los 6 servicios, en una cuadrícula de 1, 2 o 3 columnas. */
 export function Services() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="servicios"
@@ -71,13 +72,13 @@ export function Services() {
       <div className={CONTAINER}>
         <SectionHeading
           id="servicios-titulo"
-          eyebrow="Servicios"
+          eyebrow={t.services.eyebrow}
           title={
             <>
-              Todo lo que tu negocio necesita para <span className="text-gradient">crecer en línea</span>
+              {t.services.titleA} <span className="text-gradient">{t.services.titleB}</span>
             </>
           }
-          lead="Elige tu punto de partida. Cada solución está pensada para que consigas más clientes, ahorres tiempo y te encuentren en Google."
+          lead={t.services.lead}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">

@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { ArrowRight, Check, Phone } from 'lucide-react'
+import { useLanguage } from '../i18n'
 import { LogoLockup } from '../components/icons/Logo'
 import { WhatsAppIcon } from '../components/icons/WhatsAppIcon'
 import { ActionLink } from '../components/ui/ActionLink'
@@ -9,15 +10,17 @@ import { SITE, TEL_LINK, waLink } from '../lib/site'
 import { trackConversion } from '../lib/track'
 
 /**
- * Página de gracias (/gracias). Se abre después de enviar el formulario corto del inicio.
+ * Página de gracias (/gracias/). Se abre después de enviar el formulario corto del inicio.
  * Aquí es donde Google Ads cuenta un cliente nuevo (ver trackConversion en src/lib/track.ts).
  */
 export function Gracias() {
+  const { t } = useLanguage()
+  const text = t.gracias
   const lead = routeState<{ lead?: Lead }>().lead ?? null
   const firstName = lead?.name.split(/\s+/)[0] ?? ''
 
   useEffect(() => {
-    document.title = '¡Gracias por contactarnos! | Verona Digital Studio'
+    document.title = text.metaTitle
     window.scrollTo(0, 0)
     // Los buscadores no deben mostrar esta página en sus resultados.
     const robots = document.querySelector('meta[name="robots"]')
@@ -37,7 +40,13 @@ export function Gracias() {
     return () => {
       robots?.setAttribute('content', 'index, follow')
     }
-  }, [lead])
+  }, [lead, text.metaTitle])
+
+  const summary: readonly [string, ReactNode][] = [
+    [text.business, lead?.business],
+    [text.phone, lead?.phone],
+    [text.service, lead?.service],
+  ]
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden px-5 py-6 sm:px-8">
@@ -50,17 +59,14 @@ export function Gracias() {
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between">
         <a
           href={homeUrl()}
-          aria-label={`${SITE.name} — ir al inicio`}
+          aria-label={t.nav.home}
           className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
         >
           <LogoLockup />
         </a>
       </header>
 
-      <section
-        aria-labelledby="gracias-titulo"
-        className="mx-auto flex w-full max-w-xl flex-1 items-center py-10 sm:py-14"
-      >
+      <section aria-labelledby="gracias-titulo" className="mx-auto flex w-full max-w-xl flex-1 items-center py-10 sm:py-14">
         <div className="edge relative w-full rounded-3xl border border-navy-600/80 bg-navy-800/80 p-6 text-center backdrop-blur-md sm:p-10">
           <span className="mx-auto grid size-16 place-items-center rounded-full bg-whatsapp text-navy-950 shadow-[0_0_44px_-8px_rgba(37,211,102,0.85)]">
             <Check className="size-8" strokeWidth={3} aria-hidden="true" />
@@ -70,19 +76,13 @@ export function Gracias() {
             id="gracias-titulo"
             className="mt-6 text-3xl font-extrabold leading-tight tracking-[-0.025em] text-white sm:text-4xl"
           >
-            {firstName ? <>¡Gracias, {firstName}!</> : '¡Gracias por contactarnos!'}
+            {firstName ? text.greeting(firstName) : text.genericTitle}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-400 sm:text-lg">
-            Recibimos tus datos. Te contactaremos lo antes posible.
-          </p>
+          <p className="mt-3 text-base leading-relaxed text-slate-400 sm:text-lg">{text.lead}</p>
 
           {lead ? (
             <dl className="mt-6 grid gap-2 text-left text-sm">
-              {[
-                ['Negocio', lead.business],
-                ['Teléfono', lead.phone],
-                ['Servicio', lead.service],
-              ].map(([label, value]) => (
+              {summary.map(([label, value]) => (
                 <div
                   key={label}
                   className="flex items-baseline justify-between gap-4 rounded-xl border border-navy-700/70 bg-navy-950/50 px-4 py-2.5"
@@ -94,29 +94,27 @@ export function Gracias() {
             </dl>
           ) : null}
 
-          <p className="mt-7 text-sm font-semibold text-slate-300">
-            ¿Quieres una respuesta más rápida? Escríbenos por WhatsApp:
-          </p>
+          <p className="mt-7 text-sm font-semibold text-slate-300">{text.prompt}</p>
           <ActionLink
             variant="whatsapp"
             size="lg"
             external
-            href={lead ? leadWhatsAppLink(lead) : waLink()}
+            href={lead ? leadWhatsAppLink(lead, t) : waLink(t.messages.default)}
             className="mt-3 w-full"
           >
             <WhatsAppIcon className="size-5" />
-            Confirmar por WhatsApp
+            {text.confirm}
           </ActionLink>
           <ActionLink href={TEL_LINK} className="mt-3 w-full">
             <Phone className="size-4" aria-hidden="true" />
-            Llamar al {SITE.phoneDisplay}
+            {text.call(SITE.phoneDisplay)}
           </ActionLink>
 
           <a
             href={homeUrl()}
             className="mt-6 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-slate-400 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400"
           >
-            Volver al inicio
+            {t.common.backHome}
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
         </div>

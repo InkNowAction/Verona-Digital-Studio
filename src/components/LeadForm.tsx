@@ -1,15 +1,13 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../data/services'
+import { useLanguage } from '../i18n'
 import { cn } from '../lib/site'
 import { createLead, validateLead, type LeadErrors, type LeadValues } from '../lib/leads'
 import { navigate } from '../lib/router'
 import { trackEvent } from '../lib/track'
 import { WhatsAppIcon } from './icons/WhatsAppIcon'
 import { actionClasses } from './ui/ActionLink'
-
-const NOT_SURE = 'Aún no lo tengo claro'
-const SERVICE_OPTIONS: readonly string[] = [...SERVICES.map((service) => service.title), NOT_SURE]
 
 const EMPTY: LeadValues = { name: '', business: '', phone: '', service: '' }
 
@@ -29,17 +27,18 @@ const FIELD_ERROR = 'border-red-400/80 focus:border-red-300/80 focus:ring-red-40
 
 /**
  * Formulario corto del inicio (celular y tableta): Nombre, Negocio, Teléfono y Servicio.
- * Al enviarlo se abre la página de gracias (/gracias).
+ * Al enviarlo se abre la página de gracias (/gracias/).
  */
 export function LeadForm() {
+  const { t } = useLanguage()
   const [values, setValues] = useState<LeadValues>(EMPTY)
   const [attempted, setAttempted] = useState(false)
 
+  const serviceOptions = [...SERVICES.map((service) => t.services.items[service.id].title), t.leadForm.notSure]
   const errors: LeadErrors = validateLead(values)
-  const isValid = FIELDS.every((field) => errors[field] === '')
-  const errorFor = (field: keyof LeadValues) => (attempted ? errors[field] : undefined)
+  const firstField = FIELDS.find((field) => errors[field])
+  const errorFor = (field: keyof LeadValues) => (attempted && errors[field] ? t.leadForm.errors[field] : undefined)
   const fieldClass = (field: keyof LeadValues) => cn(FIELD, errorFor(field) ? FIELD_ERROR : FIELD_OK)
-  const firstError = attempted ? FIELDS.map((field) => errors[field]).find(Boolean) : undefined
 
   const update = (field: keyof LeadValues) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { value } = event.target
@@ -49,10 +48,9 @@ export function LeadForm() {
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setAttempted(true)
-    if (!isValid) {
-      // Lleva el cursor al primer campo incompleto.
-      const first = FIELDS.find((field) => errors[field] !== '')
-      if (first) document.getElementById(FIELD_ID[first])?.focus()
+    // Lleva el cursor al primer campo incompleto.
+    if (firstField) {
+      document.getElementById(FIELD_ID[firstField])?.focus()
       return
     }
 
@@ -70,8 +68,8 @@ export function LeadForm() {
       className="rounded-2xl border border-navy-700/80 bg-navy-800/70 p-4 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.95)] backdrop-blur-md"
     >
       <p className="text-sm font-semibold text-white">
-        ¿Prefieres que te llamemos?{' '}
-        <span className="hidden font-medium text-slate-400 min-[390px]:inline">Déjanos tus datos.</span>
+        {t.leadForm.heading1}{' '}
+        <span className="hidden font-medium text-slate-400 min-[390px]:inline">{t.leadForm.heading2}</span>
       </p>
 
       <div className="mt-3 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
@@ -80,8 +78,8 @@ export function LeadForm() {
           name="name"
           type="text"
           autoComplete="name"
-          placeholder="Tu nombre"
-          aria-label="Nombre"
+          placeholder={t.leadForm.namePlaceholder}
+          aria-label={t.leadForm.name}
           aria-invalid={errorFor('name') ? 'true' : undefined}
           aria-describedby={errorFor('name') ? 'lead-error' : undefined}
           value={values.name}
@@ -93,8 +91,8 @@ export function LeadForm() {
           name="organization"
           type="text"
           autoComplete="organization"
-          placeholder="Tu negocio"
-          aria-label="Negocio"
+          placeholder={t.leadForm.businessPlaceholder}
+          aria-label={t.leadForm.business}
           aria-invalid={errorFor('business') ? 'true' : undefined}
           aria-describedby={errorFor('business') ? 'lead-error' : undefined}
           value={values.business}
@@ -107,8 +105,8 @@ export function LeadForm() {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="Tu teléfono"
-          aria-label="Teléfono"
+          placeholder={t.leadForm.phonePlaceholder}
+          aria-label={t.leadForm.phone}
           aria-invalid={errorFor('phone') ? 'true' : undefined}
           aria-describedby={errorFor('phone') ? 'lead-error' : undefined}
           value={values.phone}
@@ -120,7 +118,7 @@ export function LeadForm() {
             id="lead-service"
             name="service"
             autoComplete="off"
-            aria-label="Servicio"
+            aria-label={t.leadForm.service}
             aria-invalid={errorFor('service') ? 'true' : undefined}
             aria-describedby={errorFor('service') ? 'lead-error' : undefined}
             value={values.service}
@@ -128,9 +126,9 @@ export function LeadForm() {
             className={cn(fieldClass('service'), 'cursor-pointer appearance-none pr-11', values.service === '' && 'text-slate-500')}
           >
             <option value="" disabled>
-              Servicio
+              {t.leadForm.service}
             </option>
-            {SERVICE_OPTIONS.map((option) => (
+            {serviceOptions.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -145,15 +143,18 @@ export function LeadForm() {
 
       <button type="submit" className={actionClasses('whatsapp', 'md', 'mt-3 w-full')}>
         <WhatsAppIcon className="size-5" />
-        Quiero que me llamen
+        {t.leadForm.submit}
       </button>
 
       <p
         id="lead-error"
-        role={firstError ? 'alert' : undefined}
-        className={cn('mt-2.5 text-center text-xs font-semibold', firstError ? 'text-red-300' : 'font-medium text-slate-500')}
+        role={attempted && firstField ? 'alert' : undefined}
+        className={cn(
+          'mt-2.5 text-center text-xs font-semibold',
+          attempted && firstField ? 'text-red-300' : 'font-medium text-slate-500',
+        )}
       >
-        {firstError ?? 'Sin compromiso. Te respondemos lo antes posible.'}
+        {attempted && firstField ? t.leadForm.errors[firstField] : t.leadForm.privacy}
       </p>
     </form>
   )

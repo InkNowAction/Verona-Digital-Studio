@@ -1,3 +1,4 @@
+import type { Dictionary } from '../i18n/translations'
 import { waLink } from './site'
 
 /** Datos que pide el formulario corto del inicio. */
@@ -13,16 +14,17 @@ export interface Lead extends LeadValues {
   id: string
 }
 
-export type LeadErrors = Partial<Record<keyof LeadValues, string>>
+/** Campos incompletos (los mensajes de error están en src/i18n/parts/inicio.ts). */
+export type LeadErrors = Partial<Record<keyof LeadValues, true>>
 
-/** Revisa los datos y devuelve un mensaje por cada campo incompleto ('' si está bien). */
+/** Revisa los datos y marca los campos incompletos. */
 export function validateLead(values: LeadValues): LeadErrors {
   const digits = values.phone.replace(/\D/g, '')
   return {
-    name: values.name.trim().length >= 2 ? '' : 'Escribe tu nombre.',
-    business: values.business.trim().length >= 2 ? '' : 'Escribe el nombre de tu negocio.',
-    phone: digits.length >= 10 && digits.length <= 15 ? '' : 'Escribe un teléfono válido, ej. 813-555-0100.',
-    service: values.service !== '' ? '' : 'Elige el servicio que te interesa.',
+    ...(values.name.trim().length < 2 ? { name: true } : {}),
+    ...(values.business.trim().length < 2 ? { business: true } : {}),
+    ...(digits.length < 10 || digits.length > 15 ? { phone: true } : {}),
+    ...(values.service === '' ? { service: true } : {}),
   }
 }
 
@@ -41,18 +43,19 @@ export function createLead(values: LeadValues): Lead {
   }
 }
 
-/** Mensaje de WhatsApp con el resumen de la solicitud. */
-export function leadMessage(lead: Lead): string {
+/** Mensaje de WhatsApp con el resumen de la solicitud, en el idioma activo. */
+export function leadMessage(lead: Lead, t: Dictionary): string {
+  const text = t.gracias.message
   return [
-    `Hola, mi nombre es ${lead.name}.`,
-    `Negocio: ${lead.business}`,
-    `Teléfono: ${lead.phone}`,
-    `Servicio que me interesa: ${lead.service}`,
-    'Acabo de dejar mis datos en el formulario de su página web.',
+    text.intro(lead.name),
+    text.business(lead.business),
+    text.phone(lead.phone),
+    text.service(lead.service),
+    text.note,
   ].join('\n')
 }
 
 /** Enlace de WhatsApp con el resumen de la solicitud ya escrito. */
-export function leadWhatsAppLink(lead: Lead): string {
-  return waLink(leadMessage(lead))
+export function leadWhatsAppLink(lead: Lead, t: Dictionary): string {
+  return waLink(leadMessage(lead, t))
 }

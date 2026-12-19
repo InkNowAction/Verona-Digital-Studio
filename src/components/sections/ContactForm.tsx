@@ -1,12 +1,16 @@
-import { useState, type ChangeEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
+import {
+  useState,
+  type ChangeEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react'
 import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../../data/services'
-import { SITE, cn, waLink } from '../../lib/site'
+import { useLanguage } from '../../i18n'
+import { cn, SITE, waLink } from '../../lib/site'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-
-const NOT_SURE = 'Aún no lo tengo claro'
-const SERVICE_OPTIONS: readonly string[] = [...SERVICES.map((service) => service.title), NOT_SURE]
 
 interface FormValues {
   name: string
@@ -16,21 +20,9 @@ interface FormValues {
 }
 
 type FormField = keyof FormValues
-type FormEvent = ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+type FieldEvent = ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
 
 const EMPTY_VALUES: FormValues = { name: '', business: '', service: '', message: '' }
-
-/** Arma el mensaje que llega a WhatsApp con todos los datos del formulario. */
-function buildMessage(values: FormValues): string {
-  const lines = [
-    `Hola, mi nombre es ${values.name.trim()}.`,
-    `Negocio: ${values.business.trim()}`,
-    `Servicio que me interesa: ${values.service}`,
-  ]
-  const message = values.message.trim()
-  if (message !== '') lines.push(`Mensaje: ${message}`)
-  return lines.join('\n')
-}
 
 const FIELD =
   'w-full rounded-xl border bg-navy-950/70 px-4 text-[15px] text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-500 focus:ring-4'
@@ -41,13 +33,16 @@ function Field({
   id,
   label,
   optional = false,
+  optionalText = '',
   error,
   children,
 }: {
   id: string
   label: string
   optional?: boolean
-  error: string
+  /** Texto que acompaña a la etiqueta de un campo opcional. */
+  optionalText?: string
+  error?: string
   children: ReactNode
 }) {
   return (
@@ -55,7 +50,7 @@ function Field({
       <label htmlFor={id} className="block text-sm font-semibold text-slate-200">
         {label}
         {optional ? (
-          <span className="font-medium text-slate-500"> (opcional)</span>
+          <span className="font-medium text-slate-500"> {optionalText}</span>
         ) : (
           <span className="text-electric-400" aria-hidden="true">
             {' '}
@@ -79,21 +74,35 @@ function Field({
  * ventanas emergentes nunca lo impiden.
  */
 export function ContactForm() {
+  const { t } = useLanguage()
+  const text = t.contactForm
   const [values, setValues] = useState<FormValues>(EMPTY_VALUES)
   const [attempted, setAttempted] = useState(false)
   const [sent, setSent] = useState(false)
 
-  const errors: Record<FormField, string> = {
-    name: values.name.trim().length >= 2 ? '' : 'Escribe tu nombre.',
-    business: values.business.trim().length >= 2 ? '' : 'Escribe el nombre de tu negocio.',
-    service: values.service !== '' ? '' : 'Elige el servicio que te interesa.',
-    message: '',
+  const serviceOptions = [...SERVICES.map((service) => t.services.items[service.id].title), text.notSure]
+
+  /** Arma el mensaje que llega a WhatsApp con todos los datos del formulario. */
+  const buildMessage = (current: FormValues): string => {
+    const lines = [
+      text.message.intro(current.name),
+      text.message.business(current.business),
+      text.message.service(current.service),
+    ]
+    if (current.message.trim() !== '') lines.push(text.message.note(current.message))
+    return lines.join('\n')
   }
-  const isValid = errors.name === '' && errors.business === '' && errors.service === ''
-  const errorFor = (field: FormField) => (attempted ? errors[field] : '')
+
+  const errors: Partial<Record<FormField, boolean>> = {
+    name: values.name.trim().length < 2,
+    business: values.business.trim().length < 2,
+    service: values.service === '',
+  }
+  const isValid = !errors.name && !errors.business && !errors.service
+  const errorFor = (field: FormField) => (attempted && errors[field] ? text.errors[field as keyof typeof text.errors] : '')
   const fieldClass = (field: FormField) => cn(FIELD, errorFor(field) ? FIELD_ERROR : FIELD_OK)
 
-  const update = (field: FormField) => (event: FormEvent) => {
+  const update = (field: FormField) => (event: FieldEvent) => {
     const { value } = event.target
     setValues((current) => ({ ...current, [field]: value }))
     setSent(false)
@@ -111,11 +120,6 @@ export function ContactForm() {
     window.open(waLink(buildMessage(values)), '_blank', 'noopener,noreferrer')
   }
 
-  /** Clic en el botón: si faltan datos, no se abre WhatsApp; solo se muestran los errores. */
-  const onClickSend = (event: MouseEvent<HTMLAnchorElement>): void => {
-    if (!trySend()) event.preventDefault()
-  }
-
   // Tecla Enter en un campo de texto: envía igual que el botón.
   const onEnter = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== 'Enter') return
@@ -130,16 +134,21 @@ export function ContactForm() {
     if (trySend()) openWhatsApp()
   }
 
+  /** Clic en el botón: si faltan datos, no se abre WhatsApp; solo se muestran los errores. */
+  const onClickSend = (event: MouseEvent<HTMLAnchorElement>): void => {
+    if (!trySend()) event.preventDefault()
+  }
+
   return (
     <form noValidate onSubmit={(event) => event.preventDefault()} className="mt-6 grid gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="contacto-nombre" label="Nombre" error={errorFor('name')}>
+        <Field id="contacto-nombre" label={text.name} error={errorFor('name')}>
           <input
             id="contacto-nombre"
             name="name"
             type="text"
             autoComplete="name"
-            placeholder="Tu nombre"
+            placeholder={text.namePlaceholder}
             value={values.name}
             onChange={update('name')}
             onKeyDown={onEnter}
@@ -149,13 +158,13 @@ export function ContactForm() {
           />
         </Field>
 
-        <Field id="contacto-negocio" label="Negocio" error={errorFor('business')}>
+        <Field id="contacto-negocio" label={text.business} error={errorFor('business')}>
           <input
             id="contacto-negocio"
             name="organization"
             type="text"
             autoComplete="organization"
-            placeholder="Nombre de tu negocio"
+            placeholder={text.businessPlaceholder}
             value={values.business}
             onChange={update('business')}
             onKeyDown={onEnter}
@@ -166,7 +175,7 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <Field id="contacto-servicio" label="Servicio" error={errorFor('service')}>
+      <Field id="contacto-servicio" label={text.service} error={errorFor('service')}>
         <div className="relative">
           <select
             id="contacto-servicio"
@@ -183,9 +192,9 @@ export function ContactForm() {
             )}
           >
             <option value="" disabled>
-              Elige una opción…
+              {text.servicePlaceholder}
             </option>
-            {SERVICE_OPTIONS.map((option) => (
+            {serviceOptions.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
@@ -198,12 +207,12 @@ export function ContactForm() {
         </div>
       </Field>
 
-      <Field id="contacto-mensaje" label="Mensaje" optional error={errorFor('message')}>
+      <Field id="contacto-mensaje" label={text.messageLabel} optional optionalText={text.optional} error={errorFor('message')}>
         <textarea
           id="contacto-mensaje"
           name="message"
           rows={4}
-          placeholder="Cuéntanos brevemente qué necesitas…"
+          placeholder={text.messagePlaceholder}
           value={values.message}
           onChange={update('message')}
           onKeyDown={onMessageKeyDown}
@@ -211,23 +220,21 @@ export function ContactForm() {
         />
       </Field>
 
+      {/* Con datos incompletos el enlace no lleva a WhatsApp (tampoco con clic central o derecho). */}
       <ActionLink
         variant="whatsapp"
         size="lg"
         external
-        // Con datos incompletos el enlace no lleva a WhatsApp (tampoco con clic central o derecho).
         href={isValid ? waLink(buildMessage(values)) : '#contacto'}
         onClick={onClickSend}
         className="mt-1 w-full"
       >
         <WhatsAppIcon className="size-5" />
-        Enviar por WhatsApp
+        {text.submit}
       </ActionLink>
 
       <p className="text-center text-xs leading-relaxed text-slate-500" aria-live="polite">
-        {sent
-          ? 'Se abrió WhatsApp en una pestaña nueva con tu mensaje listo. Presiona "Enviar" para que nos llegue.'
-          : `Al enviar se abrirá WhatsApp (${SITE.phoneDisplay}) con tu mensaje ya escrito.`}
+        {sent ? text.sentNote : text.readyNote(SITE.phoneDisplay)}
       </p>
     </form>
   )

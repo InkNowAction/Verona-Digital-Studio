@@ -1,0 +1,192 @@
+/** Textos de Preguntas frecuentes, Contacto (con su formulario), el pie y el mensaje general de WhatsApp. */
+export const faqContacto = {
+  es: {
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      titleA: 'Respuestas',
+      titleB: 'claras',
+      titleC: 'antes de empezar',
+      lead: 'Lo que más nos preguntan los negocios locales. Si falta la tuya, escríbenos por WhatsApp.',
+      items: {
+        'precio-inicial': {
+          question: '¿Qué incluye el precio inicial y qué pasa con el hosting y el dominio?',
+          answer:
+            'El precio inicial cubre el diseño y la publicación de tu sitio. El dominio va siempre a tu nombre. Antes de empezar te entregamos una propuesta donde queda escrito qué está incluido y qué se paga aparte (por ejemplo, el hosting), para que no haya sorpresas.',
+        },
+        'mejorar-web-actual': {
+          question: '¿Puedo mejorar mi web actual sin perder mi SEO o mis direcciones?',
+          answer:
+            'Sí. Primero revisamos qué páginas tienes y cómo te encuentran en Google. Al mejorar tu sitio conservamos tus direcciones o redirigimos cada una a su nueva página, para no perder lo que ya habías ganado.',
+        },
+        'presupuesto-google-ads': {
+          question: '¿Cómo funciona el presupuesto de Google Ads?',
+          answer:
+            'El presupuesto de anuncios (de $300 a $1,000 o más al mes) lo pagas tú directamente a Google con tu propia tarjeta en ads.google.com. Nosotros solo cobramos nuestro trabajo: nunca cobramos ese dinero ni usamos la tarjeta de la agencia.',
+        },
+        'tiempo-de-entrega': {
+          question: '¿Cuánto tarda en salir al aire una landing o un sitio?',
+          answer:
+            'Depende del tamaño del proyecto. Te damos una fecha exacta en la propuesta visual, antes de empezar, y la respetamos. Si lo necesitas antes, pregunta por la entrega exprés (sujeta a disponibilidad).',
+        },
+        'soporte-mensual': {
+          question: '¿Qué incluye el soporte o mantenimiento mensual y qué se cotiza aparte?',
+          answer:
+            'El manejo mensual de tus anuncios incluye revisión y mejoras cada semana, bloqueo de clics basura, ajustes de presupuesto y un reporte mensual claro. Los cambios puntuales en tu web o las funciones nuevas se cotizan por separado, siempre con precio antes de empezar.',
+        },
+        bilingue: {
+          question: '¿Ofrecen páginas y formularios bilingües (español/inglés) para Tampa Bay?',
+          answer:
+            'Sí. Podemos crear tu sitio y sus formularios en español, en inglés o en ambos idiomas, con un selector para que cada cliente elija el suyo.',
+        },
+      },
+    },
+    contact: {
+      eyebrow: 'Contacto',
+      titleA: 'Tu negocio merece estar en Google.',
+      titleB: 'Empieza hoy.',
+      lead: 'Escríbenos, cuéntanos tu idea y te mostramos una propuesta visual real antes de lanzar. Atendemos negocios locales y latinos en Tampa Bay y en todo EE. UU.',
+      whatsapp: 'Escríbenos por WhatsApp',
+      call: 'Llamar ahora',
+      location: 'Tampa Bay, Florida · Negocios locales y latinos en EE. UU.',
+      formTitle: 'Cuéntanos sobre tu proyecto',
+      formLead: 'Completa los datos y continúa directo por WhatsApp.',
+    },
+    contactForm: {
+      name: 'Nombre',
+      business: 'Negocio',
+      service: 'Servicio',
+      messageLabel: 'Mensaje',
+      optional: '(opcional)',
+      namePlaceholder: 'Tu nombre',
+      businessPlaceholder: 'Nombre de tu negocio',
+      servicePlaceholder: 'Elige una opción…',
+      messagePlaceholder: 'Cuéntanos brevemente qué necesitas…',
+      notSure: 'Aún no lo tengo claro',
+      errors: {
+        name: 'Escribe tu nombre.',
+        business: 'Escribe el nombre de tu negocio.',
+        service: 'Elige el servicio que te interesa.',
+      },
+      submit: 'Enviar por WhatsApp',
+      readyNote: (phone: string) =>
+        `Al enviar se abrirá WhatsApp (${phone}) con tu mensaje ya escrito.`,
+      sentNote:
+        'Se abrió WhatsApp en una pestaña nueva con tu mensaje listo. Presiona "Enviar" para que nos llegue.',
+      message: {
+        intro: (name: string) => `Hola, mi nombre es ${name}.`,
+        business: (value: string) => `Negocio: ${value}`,
+        service: (value: string) => `Servicio que me interesa: ${value}`,
+        note: (value: string) => `Mensaje: ${value}`,
+      },
+    },
+    footer: {
+      about:
+        'Creación de Sitios Web & Sistemas Digitales. Webs informativas, tiendas online, catálogos, sistemas de gestión y automatizaciones para negocios locales y latinos en EE. UU.',
+      navLabel: 'Navegación del pie',
+      navigation: 'Navegación',
+      services: 'Servicios',
+      contact: 'Contacto',
+      whatsapp: (phone: string) => `WhatsApp: ${phone}`,
+      legalLabel: 'Información legal',
+      cookiePreferences: 'Preferencias de cookies',
+    },
+    messages: {
+      default: 'Hola, me interesa información sobre una página web o sistema digital para mi negocio.',
+    },
+  },
+  en: {
+    faq: {
+      eyebrow: 'FAQ',
+      titleA: 'Clear',
+      titleB: 'answers',
+      titleC: 'before you start',
+      lead: 'What local businesses ask us most. If yours is missing, message us on WhatsApp.',
+      items: {
+        'precio-inicial': {
+          question: 'What does the initial price include, and what about hosting and the domain?',
+          answer:
+            'The initial price covers the design and publication of your website. The domain is always in your name. Before we start, we give you a proposal that states in writing what is included and what is paid separately (for example, hosting), so there are no surprises.',
+        },
+        'mejorar-web-actual': {
+          question: 'Can you improve my current website without losing my SEO or URLs?',
+          answer:
+            'Yes. First we review which pages you have and how customers find you on Google. When we improve your site we keep your addresses or redirect each one to its new page, so you do not lose what you had already earned.',
+        },
+        'presupuesto-google-ads': {
+          question: 'How does the Google Ads budget work?',
+          answer:
+            'The ad budget (from $300 to $1,000 or more per month) is paid by you directly to Google with your own card at ads.google.com. We only charge for our work: we never charge that money or use the agency card.',
+        },
+        'tiempo-de-entrega': {
+          question: 'How long does it take for a landing page or website to go live?',
+          answer:
+            'It depends on the size of the project. We give you an exact date in the visual proposal, before we start, and we stick to it. If you need it sooner, ask about express delivery (subject to availability).',
+        },
+        'soporte-mensual': {
+          question: 'What does monthly support or maintenance include, and what is quoted separately?',
+          answer:
+            'Monthly management of your ads includes review and improvements every week, junk-click blocking, budget adjustments and a clear monthly report. One-off changes to your website or new features are quoted separately, always with a price before we start.',
+        },
+        bilingue: {
+          question: 'Do you offer bilingual pages and forms (Spanish/English) for Tampa Bay?',
+          answer:
+            'Yes. We can build your site and its forms in Spanish, in English or in both languages, with a selector so each customer picks theirs.',
+        },
+      },
+    },
+    contact: {
+      eyebrow: 'Contact',
+      titleA: 'Your business deserves to be on Google.',
+      titleB: 'Start today.',
+      lead: 'Message us, tell us your idea and we will show you a real visual proposal before launch. We serve local and Latino businesses in Tampa Bay and across the U.S.',
+      whatsapp: 'Text us on WhatsApp',
+      call: 'Call now',
+      location: 'Tampa Bay, Florida · Local and Latino businesses across the U.S.',
+      formTitle: 'Tell us about your project',
+      formLead: 'Fill in your details and continue straight to WhatsApp.',
+    },
+    contactForm: {
+      name: 'Name',
+      business: 'Business',
+      service: 'Service',
+      messageLabel: 'Message',
+      optional: '(optional)',
+      namePlaceholder: 'Your name',
+      businessPlaceholder: 'Your business name',
+      servicePlaceholder: 'Choose an option…',
+      messagePlaceholder: 'Tell us briefly what you need…',
+      notSure: 'Not sure yet',
+      errors: {
+        name: 'Enter your name.',
+        business: 'Enter your business name.',
+        service: 'Choose the service you are interested in.',
+      },
+      submit: 'Send via WhatsApp',
+      readyNote: (phone: string) => `When you send, WhatsApp (${phone}) will open with your message already written.`,
+      sentNote: 'WhatsApp opened in a new tab with your message ready. Press "Send" so we receive it.',
+      message: {
+        intro: (name: string) => `Hi, my name is ${name}.`,
+        business: (value: string) => `Business: ${value}`,
+        service: (value: string) => `Service I am interested in: ${value}`,
+        note: (value: string) => `Message: ${value}`,
+      },
+    },
+    footer: {
+      about:
+        'Website Design & Digital Systems. Informational websites, online stores, catalogs, management systems and automations for local and Latino businesses across the U.S.',
+      navLabel: 'Footer navigation',
+      navigation: 'Navigation',
+      services: 'Services',
+      contact: 'Contact',
+      whatsapp: (phone: string) => `WhatsApp: ${phone}`,
+      legalLabel: 'Legal information',
+      cookiePreferences: 'Cookie preferences',
+    },
+    messages: {
+      default: "Hi, I'm interested in information about a website or digital system for my business.",
+    },
+  },
+}
+
+/** Ids de las preguntas frecuentes (sus textos están arriba). */
+export type FaqId = keyof typeof faqContacto.es.faq.items

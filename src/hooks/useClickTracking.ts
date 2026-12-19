@@ -21,8 +21,12 @@ export function useClickTracking(): void {
       if (!anchor) return
 
       const href = anchor.getAttribute('href') ?? ''
+      // Un enlace puede indicar de dónde viene el clic con data-track-origin
+      // (por ejemplo, las filas de Add-ons).
+      const origin = anchor.dataset.trackOrigin
+
       if (href.startsWith('https://wa.me/')) {
-        trackEvent('click_whatsapp', { link_text: linkLabel(anchor) })
+        trackEvent('click_whatsapp', { link_text: linkLabel(anchor), ...(origin ? { origin } : {}) })
       } else if (href.startsWith('tel:')) {
         trackEvent('click_call', { link_text: linkLabel(anchor) })
       }

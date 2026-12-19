@@ -1,14 +1,13 @@
-/** Secciones del sitio. El "id" debe coincidir con el id de cada <section>. */
+import type { NavId } from '../i18n/parts/inicio'
+
+/**
+ * Secciones del sitio, en el orden del menú. El "id" coincide con el de cada <section>.
+ * Los nombres del menú están en src/i18n/parts/inicio.ts (`nav.links`).
+ */
+export const NAV_IDS: readonly NavId[] = ['servicios', 'portafolio', 'demos', 'proceso', 'planes', 'contacto']
+
 export interface NavLink {
-  id: string
-  label: string
+  id: NavId
 }
 
-export const NAV_LINKS: readonly NavLink[] = [
-  { id: 'servicios', label: 'Servicios' },
-  { id: 'portafolio', label: 'Portafolio' },
-  { id: 'demos', label: 'Demos' },
-  { id: 'proceso', label: 'Proceso' },
-  { id: 'planes', label: 'Planes' },
-  { id: 'contacto', label: 'Contacto' },
-]
+export const NAV_LINKS: readonly NavLink[] = NAV_IDS.map((id) => ({ id }))

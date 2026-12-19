@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Check, Info } from 'lucide-react'
-import { ADS_BUDGET_NOTE, PLANS, TARGET_NICHES, type Plan } from '../../data/planes'
+import { PLANS, type Plan } from '../../data/planes'
+import { useLanguage } from '../../i18n'
 import { cn, waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -20,7 +21,9 @@ function renderNote(text: string): ReactNode {
 }
 
 function PlanCard({ plan, index }: { plan: Plan; index: number }) {
+  const { t } = useLanguage()
   const Icon = plan.icon
+  const text = t.plans.items[plan.id]
 
   return (
     <GlassCard
@@ -52,21 +55,21 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
               : 'border-navy-600 bg-navy-950/60 text-slate-300',
           )}
         >
-          {plan.tag}
+          {text.tag}
         </span>
       </div>
 
-      <h3 className="mt-6 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{plan.title}</h3>
+      <h3 className="mt-6 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
 
       <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <span className="text-3xl font-extrabold tracking-tight text-white">{plan.price}</span>
-        <span className="text-sm font-semibold text-slate-400">{plan.priceNote}</span>
+        <span className="text-sm font-semibold text-slate-400">{text.priceNote}</span>
       </p>
 
-      <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{plan.description}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
 
       <ul className="mt-5 space-y-2.5 text-sm text-slate-300">
-        {plan.features.map((feature) => (
+        {text.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2.5">
             <Check
               className={cn('mt-0.5 size-4 shrink-0', plan.recommended ? 'text-electric-300' : 'text-electric-400')}
@@ -82,11 +85,11 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         <ActionLink
           variant={plan.recommended ? 'whatsapp' : 'secondary'}
           external
-          href={waLink(plan.whatsappMessage)}
+          href={waLink(text.message)}
           className="w-full"
         >
           <WhatsAppIcon className={plan.recommended ? 'size-5' : 'size-4 text-whatsapp'} />
-          {plan.button}
+          {text.button}
         </ActionLink>
       </div>
     </GlassCard>
@@ -95,6 +98,8 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
 
 /** Planes y Google Ads: la publicidad en Google, explicada en resultados. */
 export function Plans() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="planes"
@@ -109,14 +114,14 @@ export function Plans() {
       <div className={CONTAINER}>
         <SectionHeading
           id="planes-titulo"
-          eyebrow="Planes y Google Ads"
+          eyebrow={t.plans.eyebrow}
           align="center"
           title={
             <>
-              Aparece <span className="text-gradient">arriba en Google</span> cuando te buscan
+              {t.plans.titleA} <span className="text-gradient">{t.plans.titleB}</span> {t.plans.titleC}
             </>
           }
-          lead="Tú ya tienes el negocio. Nosotros ayudamos a que más gente de tu zona te encuentre, te llame y te escriba. Elige cómo empezar."
+          lead={t.plans.lead}
         />
 
         <div className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-6">
@@ -134,18 +139,18 @@ export function Plans() {
             <Info className="size-5" strokeWidth={2} aria-hidden="true" />
           </span>
           <div>
-            <h3 className="text-base font-bold text-white">{ADS_BUDGET_NOTE.title}</h3>
+            <h3 className="text-base font-bold text-white">{t.plans.noteTitle}</h3>
             <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-slate-300">
-              {renderNote(ADS_BUDGET_NOTE.text)}
+              {renderNote(t.plans.noteText)}
             </p>
           </div>
         </div>
 
         {/* Negocios a los que servimos */}
         <div data-reveal="fade" className="mt-8 flex flex-col items-center gap-3 text-center">
-          <p className="text-sm font-semibold text-slate-400">Especialistas en negocios locales:</p>
-          <ul aria-label="Negocios que atendemos" className="flex flex-wrap justify-center gap-2.5">
-            {TARGET_NICHES.map((niche) => (
+          <p className="text-sm font-semibold text-slate-400">{t.plans.nichesLabel}</p>
+          <ul aria-label={t.plans.nichesLabelAria} className="flex flex-wrap justify-center gap-2.5">
+            {t.plans.niches.map((niche) => (
               <li
                 key={niche}
                 className="rounded-full border border-navy-600 bg-navy-800/70 px-4 py-2 text-sm font-semibold text-slate-200"

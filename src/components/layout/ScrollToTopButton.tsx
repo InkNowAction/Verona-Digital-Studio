@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
+import { useLanguage } from '../../i18n'
 import { cn } from '../../lib/site'
 import { trackEvent } from '../../lib/track'
 
@@ -9,6 +10,7 @@ const SHOW_AT = 400
 /** Botón flotante "Volver al inicio": aparece al bajar por la página y sube de forma suave. */
 export function ScrollToTopButton() {
   const [visible, setVisible] = useState(() => window.scrollY > SHOW_AT)
+  const { t } = useLanguage()
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > SHOW_AT)
@@ -26,7 +28,7 @@ export function ScrollToTopButton() {
     <button
       type="button"
       onClick={scrollToTop}
-      aria-label="Volver al inicio"
+      aria-label={t.common.backToTop}
       aria-hidden={visible ? undefined : true}
       tabIndex={visible ? 0 : -1}
       className={cn(

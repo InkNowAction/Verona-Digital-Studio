@@ -1,9 +1,14 @@
 import { useEffect } from 'react'
+import { CookieConsent } from './components/layout/CookieConsent'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { ScrollToTopButton } from './components/layout/ScrollToTopButton'
+import { LegalPage } from './components/LegalPage'
+import { Addons } from './components/sections/Addons'
 import { Contact } from './components/sections/Contact'
 import { Demos } from './components/sections/Demos'
+import { Faq } from './components/sections/Faq'
+import { Guarantees } from './components/sections/Guarantees'
 import { Hero } from './components/sections/Hero'
 import { Plans } from './components/sections/Plans'
 import { Portfolio } from './components/sections/Portfolio'
@@ -12,13 +17,17 @@ import { Reasons } from './components/sections/Reasons'
 import { Services } from './components/sections/Services'
 import { useClickTracking } from './hooks/useClickTracking'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
-import { isGracias, usePathname } from './lib/router'
+import { LanguageProvider, useLanguage } from './i18n'
+import { standalonePage, usePathname } from './lib/router'
 import { loadGoogleTag } from './lib/track'
 import { Gracias } from './pages/Gracias'
 
 /** Página principal (una sola pantalla larga). */
 function Landing() {
-  useRevealOnScroll()
+  // Al cambiar de idioma se vuelven a revisar los elementos con aparición suave,
+  // para que ninguno quede oculto.
+  const { lang } = useLanguage()
+  useRevealOnScroll(lang)
 
   return (
     <>
@@ -40,25 +49,42 @@ function Landing() {
         <Demos />
         <Process />
         <Plans />
+        <Guarantees />
+        <Addons />
+        <Faq />
         <Contact />
       </main>
 
       <Footer />
       <ScrollToTopButton />
+      <CookieConsent />
     </>
   )
 }
 
-export default function App() {
+function Site() {
   const pathname = usePathname()
 
   // Medición: cada clic en "Llamar" o "WhatsApp" se registra, en cualquier página.
   useClickTracking()
 
-  // Carga la etiqueta de Google Ads cuando tengas tu ID de conversión (src/lib/track.ts).
+  // Carga la etiqueta de Google Ads cuando tengas tu ID de conversión (src/lib/track.ts)
+  // y el visitante haya aceptado la medición en el aviso de cookies.
   useEffect(() => {
     loadGoogleTag()
   }, [])
 
-  return isGracias(pathname) ? <Gracias /> : <Landing />
+  // Página suelta (/gracias/, /privacidad/, /cookies/, /accesibilidad/, /sms/) o la principal.
+  const page = standalonePage(pathname)
+
+  return page === 'gracias' ? <Gracias /> : page ? <LegalPage page={page} /> : <Landing />
+}
+
+/** Raíz de la aplicación: el proveedor de idioma (es | en) envuelve todo el sitio. */
+export default function App() {
+  return (
+    <LanguageProvider>
+      <Site />
+    </LanguageProvider>
+  )
 }

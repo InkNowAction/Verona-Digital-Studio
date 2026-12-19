@@ -10,14 +10,22 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { hasMarketingConsent } from './consent'
+
 /** ← PEGA AQUÍ tu ID de conversión de Google Ads. Formato: 'AW-123456789' */
 export const GOOGLE_ADS_CONVERSION_ID = ''
 
 /** ← PEGA AQUÍ tu etiqueta de conversión (conversion label). Texto corto, ej. 'AbCdEfGh' */
 export const GOOGLE_ADS_CONVERSION_LABEL = ''
 
-export type TrackEventName = 'click_call' | 'click_whatsapp' | 'submit_lead' | 'click_scroll_top'
+export type TrackEventName =
+  | 'click_call'
+  | 'click_whatsapp'
+  | 'submit_lead'
+  | 'click_scroll_top'
+  | 'switch_language'
 export type TrackParams = Record<string, string | number | boolean>
+
 
 interface TrackingWindow {
   dataLayer?: unknown[]
@@ -30,11 +38,12 @@ function trackingWindow(): TrackingWindow {
 
 /**
  * Carga la etiqueta de Google (gtag.js) una sola vez.
- * No hace nada mientras falte el ID de conversión.
+ * No hace nada mientras falte el ID de conversión o el visitante no haya aceptado
+ * la medición en el aviso de cookies.
  */
 export function loadGoogleTag(): void {
   const source = trackingWindow()
-  if (GOOGLE_ADS_CONVERSION_ID === '' || source.gtag) return
+  if (GOOGLE_ADS_CONVERSION_ID === '' || source.gtag || !hasMarketingConsent()) return
 
   const dataLayer: unknown[] = (source.dataLayer ??= [])
   // Misma definición que usa el snippet oficial de Google.

@@ -14,10 +14,17 @@ export default defineConfig(({ mode }) => {
     build: {
       // Sin sourcemaps en producción: menos peso y sin exponer el código fuente.
       sourcemap: false,
-      // Dos páginas estáticas: el sitio y la página de gracias (/gracias/), que así
-      // funciona en cualquier hosting sin necesitar configuración del servidor.
+      // Páginas estáticas, cada una en su carpeta (inicio, gracias y las legales):
+      // así funcionan en cualquier hosting sin configurar el servidor.
       rollupOptions: {
-        input: { index: 'index.html', gracias: 'gracias/index.html' },
+        input: {
+          index: 'index.html',
+          gracias: 'gracias/index.html',
+          privacidad: 'privacidad/index.html',
+          cookies: 'cookies/index.html',
+          accesibilidad: 'accesibilidad/index.html',
+          sms: 'sms/index.html',
+        },
       },
     },
   }

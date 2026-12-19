@@ -1,25 +1,34 @@
 import { useEffect, useState } from 'react'
+import { LEGAL_IDS, type LegalId } from '../data/legal'
 
 /**
  * El sitio es estático y puede estar publicado en la raíz de un dominio ('/') o dentro
  * de una carpeta ('/mi-repo/'). Estas funciones averiguan la carpeta sobre la marcha.
  */
 
+/** Páginas sueltas del sitio, cada una en su propia carpeta: gracias, privacidad, cookies… */
+const PAGE_PATTERN = new RegExp(`(gracias|${LEGAL_IDS.join('|')})\\/?$`, 'i')
+
 /** Carpeta donde está publicado el sitio, con barra final: '/', '/mi-repo/'… */
 export function basePath(): string {
   const { pathname } = window.location
-  const base = pathname.replace(/gracias\/?$/i, '').replace(/index\.html$/, '')
+  const base = pathname.replace(PAGE_PATTERN, '').replace(/index\.html$/, '')
   return base.endsWith('/') ? base : `${base}/`
 }
 
 /** Dirección del inicio del sitio. */
 export const homeUrl = (): string => basePath()
 
-/** Dirección de la página de gracias: '/gracias/' o '/mi-repo/gracias/'. */
-export const graciasUrl = (): string => `${basePath()}gracias/`
+/** Dirección de una página suelta del sitio: '/cookies/' o '/mi-repo/cookies/'. */
+export function pageUrl(page: 'gracias' | LegalId): string {
+  return `${basePath()}${page}/`
+}
 
-/** ¿Estamos en la página de gracias? Vale con o sin barra final y en cualquier carpeta. */
-export const isGracias = (pathname: string): boolean => /\/gracias\/?$/i.test(pathname)
+/** ¿Qué página suelta se está viendo? null = la página principal. */
+export function standalonePage(pathname: string): 'gracias' | LegalId | null {
+  const match = PAGE_PATTERN.exec(pathname)
+  return match ? (match[1].toLowerCase() as 'gracias' | LegalId) : null
+}
 
 /** Ruta actual del sitio. Se actualiza al usar los botones atrás/adelante del navegador. */
 export function usePathname(): string {

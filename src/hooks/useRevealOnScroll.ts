@@ -3,10 +3,17 @@ import { useEffect } from 'react'
 /**
  * Activa la aparición suave de todos los elementos con el atributo "data-reveal"
  * cuando entran en pantalla. Solo se ejecuta una vez por elemento.
+ *
+ * `revision` es un valor que cambia cuando pueden aparecer elementos nuevos ya en pantalla
+ * (por ejemplo, el idioma). Entonces se revisan otra vez y los que todavía no se han
+ * mostrado y ya están a la vista se muestran de inmediato.
  */
-export function useRevealOnScroll(): void {
+export function useRevealOnScroll(revision: unknown): void {
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>('[data-reveal]')
+    // Solo los que todavía no se han mostrado: los visibles no deben ocultarse nunca.
+    const elements = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+      (element) => !element.classList.contains('is-in'),
+    )
     if (elements.length === 0) return
 
     const showAll = () => elements.forEach((element) => element.classList.add('is-in'))
@@ -29,5 +36,5 @@ export function useRevealOnScroll(): void {
 
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
-  }, [])
+  }, [revision])
 }

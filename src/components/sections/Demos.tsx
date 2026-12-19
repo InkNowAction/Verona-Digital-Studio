@@ -1,5 +1,6 @@
 import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
-import { DEMOS, demoQuoteLink, demoRequestLink, type Demo } from '../../data/demos'
+import { DEMOS, type Demo } from '../../data/demos'
+import { useLanguage } from '../../i18n'
 import { cn, displayHost, waLink } from '../../lib/site'
 import { lastRowLayout, revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -10,7 +11,9 @@ import { BrowserFrame } from '../visuals/Frames'
 
 /** Tarjeta de una demo, con vista previa, detalles y enlaces. */
 function DemoCard({ demo, index }: { demo: Demo; index: number }) {
+  const { t } = useLanguage()
   const hasUrl = demo.url.trim() !== ''
+  const text = t.demos.items[demo.id]
 
   return (
     <GlassCard
@@ -22,14 +25,14 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
       <div className="bg-linear-to-b from-navy-900/90 to-navy-900/30 px-4 pt-5 sm:px-5 sm:pt-6">
         <BrowserFrame
           url={hasUrl ? displayHost(demo.url) : undefined}
-          label="Vista previa"
+          label={t.demos.preview}
           className="rounded-b-none border-b-0"
         >
           <div className="relative aspect-[16/10] overflow-hidden">
             {demo.image ? (
               <img
                 src={demo.image}
-                alt={`Vista previa de la demo ${demo.title}`}
+                alt={t.demos.previewAlt(text.title)}
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -49,7 +52,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
       {/* Detalles */}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">{demo.niche}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">{text.niche}</p>
           <span
             className={cn(
               'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold',
@@ -62,15 +65,15 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
               className={cn('size-1.5 rounded-full', hasUrl ? 'bg-whatsapp' : 'bg-slate-400')}
               aria-hidden="true"
             />
-            {hasUrl ? 'Demo en línea' : 'Demo disponible'}
+            {hasUrl ? t.portfolio.online : t.portfolio.available}
           </span>
         </div>
 
-        <h3 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{demo.title}</h3>
-        <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{demo.description}</p>
+        <h3 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
 
         <ul className="mt-4 flex flex-wrap gap-2">
-          {demo.features.map((feature) => (
+          {text.features.map((feature) => (
             <li
               key={feature}
               className="rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-300"
@@ -84,16 +87,16 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
           {hasUrl ? (
             <ActionLink variant="primary" external href={demo.url} className="flex-1">
               <ExternalLink className="size-4" aria-hidden="true" />
-              Abrir demo
+              {t.demos.open}
             </ActionLink>
           ) : (
-            <ActionLink variant="whatsapp" external href={demoRequestLink(demo)} className="flex-1">
+            <ActionLink variant="whatsapp" external href={waLink(t.demos.requestMessage(text.title))} className="flex-1">
               <WhatsAppIcon className="size-4" />
-              Pedir demo
+              {t.demos.request}
             </ActionLink>
           )}
-          <ActionLink external href={demoQuoteLink(demo)}>
-            Cotizar
+          <ActionLink external href={waLink(t.demos.quoteMessage(text.title))}>
+            {t.common.quote}
             <ArrowRight
               className="size-4 text-slate-500 transition-all duration-300 ease-out group-hover/btn:translate-x-1 group-hover/btn:text-white"
               aria-hidden="true"
@@ -107,6 +110,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
 
 /** Catálogo de demos. Se llena solo con el contenido de src/data/demos.ts */
 export function Demos() {
+  const { t } = useLanguage()
   const count = DEMOS.length
   const layout = lastRowLayout(count)
 
@@ -124,14 +128,14 @@ export function Demos() {
       <div className={CONTAINER}>
         <SectionHeading
           id="demos-titulo"
-          eyebrow="Demos disponibles"
+          eyebrow={t.demos.eyebrow}
           align="center"
           title={
             <>
-              Mira cómo se vería tu negocio <span className="text-gradient">en línea</span>
+              {t.demos.titleA} <span className="text-gradient">{t.demos.titleB}</span>
             </>
           }
-          lead="Demos listas para explorar. Elige la que se parezca a tu giro y la adaptamos a tu marca: colores, logo, productos y texto."
+          lead={t.demos.lead}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
@@ -153,23 +157,19 @@ export function Demos() {
                 <Sparkles className="size-6" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-xl font-bold tracking-tight text-white">
-                  ¿No aparece tu tipo de negocio?
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-400">
-                  Cuéntanos a qué te dedicas y te mostramos cómo se vería tu negocio en línea.
-                </p>
+                <h3 className="text-xl font-bold tracking-tight text-white">{t.demos.ctaTitle}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{t.demos.ctaText}</p>
               </div>
             </div>
 
             <ActionLink
               variant="whatsapp"
               external
-              href={waLink('Hola, me gustaría ver una demo para mi tipo de negocio.')}
+              href={waLink(t.demos.ctaMessage)}
               className={cn('shrink-0', layout.action)}
             >
               <WhatsAppIcon className="size-4" />
-              Pedir mi demo
+              {t.demos.ctaButton}
               <ArrowRight
                 className="size-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
                 aria-hidden="true"

@@ -1,4 +1,5 @@
-import { REASONS } from '../../data/reasons'
+import { REASON_ICONS } from '../../data/reasons'
+import { useLanguage } from '../../i18n'
 import { revealDelay } from '../../lib/ui'
 
 /**
@@ -11,17 +12,16 @@ const CELL_BORDERS =
 
 /** Franja bajo el inicio: cuatro razones para elegir la agencia. */
 export function Reasons() {
+  const { t } = useLanguage()
+
   return (
-    <section
-      aria-label="Por qué elegir Verona Digital Studio"
-      className="relative border-y border-navy-700/60"
-    >
+    <section aria-label={t.reasons.label} className="relative border-y border-navy-700/60">
       <dl className="mx-auto grid w-full max-w-7xl grid-cols-2 lg:grid-cols-4">
-        {REASONS.map((reason, index) => {
-          const Icon = reason.icon
+        {t.reasons.items.map((reason, index) => {
+          const Icon = REASON_ICONS[index]
           return (
             <div
-              key={reason.title}
+              key={index}
               data-reveal="fade"
               style={revealDelay(index * 80)}
               className={`flex flex-col gap-3 px-4 py-6 sm:flex-row sm:items-start sm:gap-4 sm:px-7 sm:py-7 ${CELL_BORDERS}`}

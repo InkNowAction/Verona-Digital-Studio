@@ -4,9 +4,11 @@ import { NAV_LINKS } from '../../data/navigation'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useScrolled } from '../../hooks/useScrolled'
-import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
+import { useLanguage } from '../../i18n'
+import { TEL_LINK, cn, waLink } from '../../lib/site'
 import { LogoLockup } from '../icons/Logo'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
+import { LanguageToggle, LanguageToggleCompact } from './LanguageToggle'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER } from '../ui/Primitives'
 
@@ -17,6 +19,7 @@ export function Navbar() {
   const scrolled = useScrolled(16)
   const active = useScrollSpy(SECTION_IDS)
   const [open, setOpen] = useState(false)
+  const { t } = useLanguage()
   useLockBodyScroll(open)
 
   // Cierra el menú móvil al pasar a tamaño de escritorio.
@@ -60,10 +63,10 @@ export function Navbar() {
           : 'border-transparent bg-transparent',
       )}
     >
-      <nav aria-label="Navegación principal" className={cn(CONTAINER, 'flex h-16 items-center justify-between gap-3 lg:h-[74px]')}>
+      <nav aria-label={t.nav.label} className={cn(CONTAINER, 'flex h-16 items-center justify-between gap-3 lg:h-[74px]')}>
         <a
           href="#inicio"
-          aria-label={`${SITE.name} — ir al inicio`}
+          aria-label={t.nav.home}
           className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
         >
           <LogoLockup />
@@ -83,7 +86,7 @@ export function Navbar() {
                     isActive ? 'text-white' : 'text-slate-400 hover:text-white',
                   )}
                 >
-                  {link.label}
+                  {t.nav.links[link.id]}
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -98,15 +101,31 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Idioma: botón compacto en celular; selector "ES | EN" desde tablet */}
+          <LanguageToggleCompact className="hidden min-[360px]:grid sm:hidden" />
+          <LanguageToggle className="hidden sm:inline-flex" />
+
+          {/* En pantallas medianas el botón de WhatsApp se reduce a un icono para que quepa todo */}
+          <ActionLink
+            variant="whatsapp"
+            size="icon"
+            external
+            href={waLink(t.messages.default)}
+            aria-label={t.nav.quote}
+            className="hidden lg:inline-flex xl:hidden"
+          >
+            <WhatsAppIcon className="size-5" />
+          </ActionLink>
+
           <ActionLink
             variant="whatsapp"
             size="sm"
             external
-            href={waLink()}
-            className="max-sm:hidden"
+            href={waLink(t.messages.default)}
+            className="max-sm:hidden lg:hidden xl:inline-flex"
           >
             <WhatsAppIcon className="size-4" />
-            Cotizar por WhatsApp
+            {t.nav.quote}
           </ActionLink>
 
           {/* En pantallas pequeñas, el botón se reduce a un icono */}
@@ -114,8 +133,8 @@ export function Navbar() {
             variant="whatsapp"
             size="icon"
             external
-            href={waLink()}
-            aria-label="Cotizar por WhatsApp"
+            href={waLink(t.messages.default)}
+            aria-label={t.nav.quote}
             className="sm:hidden"
           >
             <WhatsAppIcon className="size-5" />
@@ -126,7 +145,7 @@ export function Navbar() {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="menu-movil"
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             className="grid size-10 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-white transition-colors duration-200 outline-none hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95 lg:hidden"
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
@@ -164,7 +183,7 @@ export function Navbar() {
                       isActive ? 'text-electric-400' : 'text-slate-200 hover:text-white',
                     )}
                   >
-                    {link.label}
+                    {t.nav.links[link.id]}
                     <ArrowRight className="size-4 text-slate-500" aria-hidden="true" />
                   </a>
                 </li>
@@ -177,17 +196,23 @@ export function Navbar() {
               variant="whatsapp"
               size="lg"
               external
-              href={waLink()}
+              href={waLink(t.messages.default)}
               onClick={() => setOpen(false)}
               className="w-full"
             >
               <WhatsAppIcon className="size-5" />
-              Cotizar por WhatsApp
+              {t.nav.quote}
             </ActionLink>
             <ActionLink size="lg" href={TEL_LINK} onClick={() => setOpen(false)} className="w-full">
               <Phone className="size-4" aria-hidden="true" />
-              Llamar al {SITE.phoneDisplay}
+              {t.nav.call}
             </ActionLink>
+          </div>
+
+          {/* Idioma dentro del menú del celular */}
+          <div className="mt-6 border-t border-navy-700/60 pt-5">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t.nav.language}</p>
+            <LanguageToggle className="mt-3" />
           </div>
         </div>
       </div>

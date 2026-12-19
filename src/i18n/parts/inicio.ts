@@ -1,0 +1,195 @@
+/**
+ * Textos del inicio: pestaña del navegador, menú, portada, formulario corto
+ * y la franja de razones para elegir la agencia. Cada bloque trae `es` e `en`.
+ */
+export const inicio = {
+  es: {
+    meta: {
+      lang: 'es',
+      title: 'Verona Digital Studio | Creación de Sitios Web y Sistemas Digitales en Tampa Bay, FL',
+      description:
+        'Agencia digital en Tampa Bay, FL: páginas web, tiendas online, catálogos, sistemas de gestión y automatizaciones con WhatsApp. Escríbenos al 813-593-7504.',
+    },
+    common: {
+      quote: 'Cotizar',
+      backToTop: 'Volver al inicio',
+      backHome: 'Volver al inicio',
+      legalInfo: 'Información legal',
+      otherLegal: 'Otras páginas legales',
+      lastUpdated: 'Última actualización:',
+      legalContact: (phone: string) => `¿Dudas? Escríbenos por WhatsApp al ${phone}.`,
+    },
+    nav: {
+      label: 'Navegación principal',
+      home: 'Verona Digital Studio — ir al inicio',
+      links: {
+        servicios: 'Servicios',
+        portafolio: 'Portafolio',
+        demos: 'Demos',
+        proceso: 'Proceso',
+        planes: 'Planes',
+        contacto: 'Contacto',
+      },
+      quote: 'Cotizar por WhatsApp',
+      call: 'Llamar al 813-593-7504',
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú',
+      language: 'Idioma',
+      switchToEn: 'Cambiar a inglés',
+      switchToEs: 'Cambiar a español',
+    },
+    hero: {
+      badge: 'Agencia digital · Tampa Bay, Florida',
+      subtitle: 'Creación de Sitios Web & Sistemas Digitales',
+      servicesLabel: 'Servicios principales',
+      services: [
+        'Webs Informativas',
+        'Sitios Empresariales',
+        'Catálogos',
+        'Tiendas Online',
+        'Sistemas de Gestión',
+        'Automatizaciones',
+      ],
+      whatsapp: 'Llámanos o escríbenos por WhatsApp',
+      callNow: 'Llamar ahora',
+      projects: 'Ver Proyectos',
+    },
+    leadForm: {
+      heading1: '¿Prefieres que te llamemos?',
+      heading2: 'Déjanos tus datos.',
+      name: 'Nombre',
+      business: 'Negocio',
+      phone: 'Teléfono',
+      service: 'Servicio',
+      namePlaceholder: 'Tu nombre',
+      businessPlaceholder: 'Tu negocio',
+      phonePlaceholder: 'Tu teléfono',
+      notSure: 'Aún no lo tengo claro',
+      submit: 'Quiero que me llamen',
+      privacy: 'Sin compromiso. Te respondemos lo antes posible.',
+      errors: {
+        name: 'Escribe tu nombre.',
+        business: 'Escribe el nombre de tu negocio.',
+        phone: 'Escribe un teléfono válido, ej. 813-555-0100.',
+        service: 'Elige el servicio que te interesa.',
+      },
+    },
+    reasons: {
+      label: 'Por qué elegir Verona Digital Studio',
+      items: [
+        {
+          title: 'Pensado para el celular',
+          description: 'Tus clientes te buscan desde el teléfono. Tu web se ve perfecta ahí.',
+        },
+        {
+          title: 'Listo para Google',
+          description: 'Estructura y contenido optimizados para que te encuentren.',
+        },
+        {
+          title: 'Atención en inglés y español',
+          description: 'Te atendemos en tu idioma de principio a fin, sin tecnicismos.',
+        },
+        {
+          title: 'Negocios locales y latinos',
+          description: 'Hecho para empresas de Tampa Bay y de toda la comunidad latina en EE. UU.',
+        },
+      ],
+    },
+  },
+  en: {
+    meta: {
+      lang: 'en',
+      title: 'Verona Digital Studio | Website Design & Digital Systems in Tampa Bay, FL',
+      description:
+        'Digital agency in Tampa Bay, FL: websites, online stores, catalogs, management systems and WhatsApp automations. Text us at 813-593-7504.',
+    },
+    common: {
+      quote: 'Get a quote',
+      backToTop: 'Back to top',
+      backHome: 'Back to home',
+      legalInfo: 'Legal information',
+      otherLegal: 'Other legal pages',
+      lastUpdated: 'Last updated:',
+      legalContact: (phone: string) => `Questions? Text us on WhatsApp at ${phone}.`,
+    },
+    nav: {
+      label: 'Main navigation',
+      home: 'Verona Digital Studio — go to the home page',
+      links: {
+        servicios: 'Services',
+        portafolio: 'Portfolio',
+        demos: 'Demos',
+        proceso: 'Process',
+        planes: 'Plans',
+        contacto: 'Contact',
+      },
+      quote: 'Get a quote on WhatsApp',
+      call: 'Call 813-593-7504',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      language: 'Language',
+      switchToEn: 'Switch to English',
+      switchToEs: 'Switch to Spanish',
+    },
+    hero: {
+      badge: 'Digital agency · Tampa Bay, Florida',
+      subtitle: 'Website Design & Digital Systems',
+      servicesLabel: 'Main services',
+      services: [
+        'Informational Websites',
+        'Business Websites',
+        'Digital Catalogs',
+        'Online Stores',
+        'Management Systems',
+        'Automations',
+      ],
+      whatsapp: 'Call or text us on WhatsApp',
+      callNow: 'Call now',
+      projects: 'View Projects',
+    },
+    leadForm: {
+      heading1: 'Prefer a call?',
+      heading2: 'Leave us your details.',
+      name: 'Name',
+      business: 'Business',
+      phone: 'Phone',
+      service: 'Service',
+      namePlaceholder: 'Your name',
+      businessPlaceholder: 'Your business',
+      phonePlaceholder: 'Your phone',
+      notSure: 'Not sure yet',
+      submit: 'Request a call',
+      privacy: 'No obligation. We reply as soon as possible.',
+      errors: {
+        name: 'Enter your name.',
+        business: 'Enter your business name.',
+        phone: 'Enter a valid phone, e.g. 813-555-0100.',
+        service: 'Choose the service you are interested in.',
+      },
+    },
+    reasons: {
+      label: 'Why choose Verona Digital Studio',
+      items: [
+        {
+          title: 'Built for mobile',
+          description: 'Your customers search for you on their phone. Your site looks perfect there.',
+        },
+        {
+          title: 'Ready for Google',
+          description: 'Structure and content optimized so customers can find you.',
+        },
+        {
+          title: 'Support in English & Spanish',
+          description: 'We work with you in your preferred language from start to finish, no jargon.',
+        },
+        {
+          title: 'Local and Latino businesses',
+          description: 'Made for businesses in Tampa Bay and the Latino community across the U.S.',
+        },
+      ],
+    },
+  },
+}
+
+/** Ids de las secciones del menú. */
+export type NavId = keyof typeof inicio.es.nav.links

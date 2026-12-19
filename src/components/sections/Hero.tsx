@@ -1,19 +1,11 @@
 import { ArrowRight, MapPin, Phone } from 'lucide-react'
+import { useLanguage } from '../../i18n'
 import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
 import { LeadForm } from '../LeadForm'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER } from '../ui/Primitives'
 import { HeroShowcase } from '../visuals/HeroShowcase'
-
-const KEY_SERVICES: readonly string[] = [
-  'Webs Informativas',
-  'Sitios Empresariales',
-  'Catálogos',
-  'Tiendas Online',
-  'Sistemas de Gestión',
-  'Automatizaciones',
-]
 
 /**
  * Inicio: título, llamadas a la acción y composición visual.
@@ -24,6 +16,8 @@ const KEY_SERVICES: readonly string[] = [
  * En escritorio se mantiene el orden original: título → servicios → botones.
  */
 export function Hero() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="inicio"
@@ -46,7 +40,7 @@ export function Hero() {
             <span className="grid size-6 place-items-center rounded-full bg-electric-400/15">
               <MapPin className="size-3.5 text-electric-400" aria-hidden="true" />
             </span>
-            Agencia digital · Tampa Bay, Florida
+            {t.hero.badge}
           </p>
 
           <h1
@@ -57,14 +51,14 @@ export function Hero() {
           </h1>
 
           <p className="animate-rise order-2 mt-2.5 bg-linear-to-r from-white to-[#38bdf8] bg-clip-text text-pretty text-lg font-bold leading-snug text-transparent [animation-delay:160ms] sm:mt-4 sm:text-[clamp(1.25rem,1.8vw,1.5rem)]">
-            Creación de Sitios Web &amp; Sistemas Digitales
+            {t.hero.subtitle}
           </p>
 
           {/* Llamadas a la acción */}
           <div className="animate-rise order-3 mt-4 flex flex-col gap-3 [animation-delay:320ms] sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:order-4">
             {/* Botón principal: WhatsApp + teléfono */}
             <a
-              href={waLink()}
+              href={waLink(t.messages.default)}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-4 rounded-2xl bg-whatsapp py-3 pl-3 pr-6 text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_40px_-14px_rgba(37,211,102,0.85)] transition-[transform,background-color,box-shadow] duration-300 ease-out outline-none hover:-translate-y-0.5 hover:bg-whatsapp-400 focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 active:scale-[0.98]"
@@ -74,7 +68,7 @@ export function Hero() {
               </span>
               <span className="flex flex-col text-left leading-tight">
                 <span className="text-xs font-semibold text-navy-950/75 min-[380px]:text-[13px]">
-                  Llámanos o escríbenos por WhatsApp
+                  {t.hero.whatsapp}
                 </span>
                 <span className="mt-0.5 text-[22px] font-extrabold tracking-tight tabular-nums">
                   {SITE.phoneDisplay}
@@ -86,10 +80,10 @@ export function Hero() {
             <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:contents">
               <ActionLink href={TEL_LINK} className="w-full sm:w-auto lg:hidden">
                 <Phone className="size-4" aria-hidden="true" />
-                Llamar ahora
+                {t.hero.callNow}
               </ActionLink>
               <ActionLink href="#portafolio" className="w-full sm:w-auto">
-                Ver Proyectos
+                {t.hero.projects}
                 <ArrowRight
                   className="size-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
                   aria-hidden="true"
@@ -104,10 +98,10 @@ export function Hero() {
           </div>
 
           <ul
-            aria-label="Servicios principales"
+            aria-label={t.hero.servicesLabel}
             className="animate-rise order-5 mt-6 flex flex-wrap gap-2.5 [animation-delay:240ms] lg:order-3 lg:max-w-[520px]"
           >
-            {KEY_SERVICES.map((item) => (
+            {t.hero.services.map((item) => (
               <li
                 key={item}
                 className="whitespace-nowrap rounded-full border border-navy-700 bg-navy-800/70 px-2.5 py-1.5 text-[13px] font-semibold text-slate-200 sm:px-3 sm:text-sm"

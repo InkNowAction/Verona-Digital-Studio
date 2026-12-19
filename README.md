@@ -25,21 +25,22 @@ Con el servidor encendido, el sitio se actualiza solo cada vez que guardas un ar
 
 ## Dónde se cambia cada cosa
 
-No hace falta tocar los componentes para editar el contenido: todo está en archivos de datos.
+No hace falta tocar los componentes para editar el contenido. Los textos del sitio están en
+`src/i18n/parts/`, cada archivo con su versión en español (`es`) e inglés (`en`); lo que no es
+texto (enlaces, iconos, precios) está en `src/data/`.
 
-| Quiero cambiar…                    | Archivo                                                    |
-| ---------------------------------- | ---------------------------------------------------------- |
-| **Los enlaces de mis demos**       | `src/data/demos.ts` (trae instrucciones dentro del archivo) |
-| Los 6 servicios                    | `src/data/services.ts`                                     |
-| El portafolio (Reyes Fish)         | `src/data/proyectos.ts`                                    |
-| Los 3 pasos de "Cómo trabajamos"   | `src/data/process.ts`                                      |
-| La franja de ventajas del inicio   | `src/data/reasons.ts`                                       |
-| Los enlaces del menú               | `src/data/navigation.ts`                                    |
-| **Los planes y Google Ads**        | `src/data/planes.ts` (precios, textos y mensajes de WhatsApp) |
-| Teléfono, WhatsApp, dominio, ciudad | `src/lib/site.ts`                                          |
-| Colores y tipografía               | `src/index.css`                                            |
-| Títulos y textos de cada sección   | `src/components/sections/`                                 |
-| Iconos e imagen para compartir     | `public/`                                                  |
+| Quiero cambiar…                      | Archivo                                                      |
+| ------------------------------------ | ----------------------------------------------------------- |
+| **Cualquier texto del sitio**        | `src/i18n/parts/` (cambia `es` y su pareja en `en`)          |
+| **Los enlaces de mis demos**         | `src/data/demos.ts` (trae instrucciones dentro del archivo)  |
+| Iconos y orden de los servicios      | `src/data/services.ts`                                      |
+| Enlace y capturas de Reyes Fish      | `src/data/proyectos.ts`                                     |
+| Orden de los pasos de "Cómo trabajamos" | `src/data/process.ts`                                   |
+| Orden de las secciones del menú      | `src/data/navigation.ts`                                    |
+| Precios de los planes                | `src/data/planes.ts`                                        |
+| Teléfono, WhatsApp, dominio, ciudad  | `src/lib/site.ts`                                           |
+| Colores y tipografía                 | `src/index.css`                                             |
+| Iconos e imagen para compartir       | `public/`                                                   |
 
 Al cambiar teléfono, WhatsApp o dominio, revisa también `index.html`, `public/robots.txt` y
 `public/sitemap.xml`.
@@ -103,10 +104,12 @@ public/                     Iconos, imagen al compartir, robots.txt, sitemap.xml
 src/
   App.tsx                   Une todas las secciones en orden
   index.css                 Colores, tipografía y estilos base
-  data/                     Contenido del sitio (servicios, demos, portafolio…)
+  i18n/                    Todos los textos del sitio, en español e inglés (carpeta parts/)
+  data/                     Estructura del contenido: enlaces, iconos, precios
   lib/site.ts               Teléfono, WhatsApp y dominio
   components/layout/        Menú superior, pie de página y botón flotante para volver al inicio
-  components/sections/      Inicio, Servicios, Portafolio, Demos, Proceso, Contacto
+  components/sections/      Inicio, Servicios, Portafolio, Demos, Proceso, Planes, Garantías,
+                            Add-ons, Preguntas frecuentes, Contacto
   components/visuals/       Ilustraciones (monitor, laptop, vistas previas de demos)
 Dockerfile, Caddyfile       Instrucciones para publicar en Railway
 ```

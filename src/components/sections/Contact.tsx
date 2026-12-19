@@ -1,4 +1,5 @@
 import { Globe, MapPin, Phone } from 'lucide-react'
+import { useLanguage } from '../../i18n'
 import { SITE, TEL_LINK, waLink } from '../../lib/site'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
@@ -7,6 +8,8 @@ import { ContactForm } from './ContactForm'
 
 /** Llamado a la acción final: WhatsApp, llamada directa y formulario. */
 export function Contact() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="contacto"
@@ -37,22 +40,22 @@ export function Contact() {
             <div className="flex flex-col lg:justify-center">
               <SectionHeading
                 id="contacto-titulo"
-                eyebrow="Contacto"
+                eyebrow={t.contact.eyebrow}
                 title={
                   <>
-                    Tu negocio merece estar en Google. <span className="text-gradient">Empieza hoy.</span>
+                    {t.contact.titleA} <span className="text-gradient">{t.contact.titleB}</span>
                   </>
                 }
-                lead="Escríbenos, cuéntanos tu idea y te mostramos una propuesta visual real antes de lanzar. Atendemos negocios locales y latinos en Tampa Bay y en todo EE. UU."
+                lead={t.contact.lead}
               />
 
               <div className="mt-8 grid gap-3">
-                <ActionLink variant="whatsapp" size="lg" external href={waLink()} className="w-full">
+                <ActionLink variant="whatsapp" size="lg" external href={waLink(t.messages.default)} className="w-full">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-navy-950/[0.12]">
                     <WhatsAppIcon className="size-5" />
                   </span>
                   <span className="flex flex-col items-start leading-tight">
-                    <span className="text-xs font-semibold text-navy-950/70">Escríbenos por WhatsApp</span>
+                    <span className="text-xs font-semibold text-navy-950/70">{t.contact.whatsapp}</span>
                     <span className="mt-0.5 text-xl font-extrabold tracking-tight tabular-nums">
                       {SITE.phoneDisplay}
                     </span>
@@ -61,7 +64,7 @@ export function Contact() {
 
                 <ActionLink size="lg" href={TEL_LINK} className="w-full">
                   <Phone className="size-4" aria-hidden="true" />
-                  Llamar ahora · {SITE.phoneDisplay}
+                  {t.contact.call} · {SITE.phoneDisplay}
                 </ActionLink>
               </div>
 
@@ -79,19 +82,15 @@ export function Contact() {
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 size-4 shrink-0 text-electric-400" aria-hidden="true" />
-                  <span>
-                    {SITE.location} · {SITE.audience}
-                  </span>
+                  <span>{t.contact.location}</span>
                 </li>
               </ul>
             </div>
 
             {/* Formulario */}
             <div className="rounded-2xl border border-navy-700 bg-navy-950/70 p-6 sm:p-8">
-              <h3 className="text-xl font-bold tracking-tight text-white">Cuéntanos sobre tu proyecto</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                Completa los datos y continúa directo por WhatsApp.
-              </p>
+              <h3 className="text-xl font-bold tracking-tight text-white">{t.contact.formTitle}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{t.contact.formLead}</p>
               <ContactForm />
             </div>
           </div>

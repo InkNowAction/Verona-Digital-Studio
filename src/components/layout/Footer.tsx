@@ -1,6 +1,10 @@
 import { Globe, MapPin, Phone } from 'lucide-react'
+import { LEGAL_IDS } from '../../data/legal'
 import { NAV_LINKS } from '../../data/navigation'
 import { SERVICES } from '../../data/services'
+import { useLanguage } from '../../i18n'
+import { OPEN_CONSENT_EVENT } from '../../lib/consent'
+import { pageUrl } from '../../lib/router'
 import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
 import { LogoLockup } from '../icons/Logo'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -11,6 +15,7 @@ const linkClass =
 
 /** Pie de página. */
 export function Footer() {
+  const { t } = useLanguage()
   const year = new Date().getFullYear()
 
   return (
@@ -26,8 +31,7 @@ export function Footer() {
             <LogoLockup markClassName="size-12 rounded-xl" />
           </a>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-slate-400">
-            {SITE.tagline}. Webs informativas, tiendas online, catálogos, sistemas de gestión y
-            automatizaciones para negocios locales y latinos en EE. UU.
+            {t.footer.about}
           </p>
           <p className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-slate-300">
             <MapPin className="size-4 text-electric-400" aria-hidden="true" />
@@ -36,13 +40,13 @@ export function Footer() {
         </div>
 
         {/* Navegación */}
-        <nav aria-label="Navegación del pie" className="md:col-span-2">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Navegación</h2>
+        <nav aria-label={t.footer.navLabel} className="md:col-span-2">
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">{t.footer.navigation}</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
             {NAV_LINKS.map((link) => (
               <li key={link.id}>
                 <a href={`#${link.id}`} className={linkClass}>
-                  {link.label}
+                  {t.nav.links[link.id]}
                 </a>
               </li>
             ))}
@@ -51,12 +55,12 @@ export function Footer() {
 
         {/* Servicios */}
         <div className="md:col-span-3">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Servicios</h2>
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">{t.footer.services}</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
             {SERVICES.map((service) => (
               <li key={service.id}>
                 <a href="#servicios" className={linkClass}>
-                  {service.title}
+                  {t.services.items[service.id].title}
                 </a>
               </li>
             ))}
@@ -65,17 +69,17 @@ export function Footer() {
 
         {/* Contacto */}
         <div className="md:col-span-3">
-          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">Contacto</h2>
+          <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">{t.footer.contact}</h2>
           <ul className="mt-4 space-y-3 text-[15px]">
             <li>
               <a
-                href={waLink()}
+                href={waLink(t.messages.default)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 font-bold text-whatsapp transition-colors duration-200 outline-none hover:text-whatsapp-400 focus-visible:ring-2 focus-visible:ring-electric-400"
               >
                 <WhatsAppIcon className="size-4 shrink-0" />
-                WhatsApp: {SITE.phoneDisplay}
+                {t.footer.whatsapp(SITE.phoneDisplay)}
               </a>
             </li>
             <li>
@@ -97,6 +101,27 @@ export function Footer() {
             </li>
           </ul>
         </div>
+      </div>
+
+      {/* Información legal y preferencias de cookies */}
+      <div className="border-t border-navy-700/60">
+        <nav
+          aria-label={t.footer.legalLabel}
+          className={cn(CONTAINER, 'flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-5 text-sm')}
+        >
+          {LEGAL_IDS.map((id) => (
+            <a key={id} href={pageUrl(id)} className={linkClass}>
+              {t.legal[id].title}
+            </a>
+          ))}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+            className={cn(linkClass, 'cursor-pointer')}
+          >
+            {t.footer.cookiePreferences}
+          </button>
+        </nav>
       </div>
 
       <div className="border-t border-navy-700/60">

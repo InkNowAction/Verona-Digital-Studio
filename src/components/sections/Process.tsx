@@ -1,9 +1,12 @@
 import { PROCESS_STEPS } from '../../data/process'
+import { useLanguage } from '../../i18n'
 import { revealDelay } from '../../lib/ui'
 import { CONTAINER, SectionHeading } from '../ui/Primitives'
 
 /** "Cómo trabajamos": los 3 pasos, unidos por una línea en pantallas grandes. */
 export function Process() {
+  const { t } = useLanguage()
+
   return (
     <section
       id="proceso"
@@ -17,20 +20,21 @@ export function Process() {
       <div className={CONTAINER}>
         <SectionHeading
           id="proceso-titulo"
-          eyebrow="Cómo trabajamos"
+          eyebrow={t.process.eyebrow}
           align="center"
           title={
             <>
-              De la idea a tu web publicada, en <span className="text-gradient">3 pasos</span>
+              {t.process.titleA} <span className="text-gradient">{t.process.titleB}</span>
             </>
           }
-          lead="Un proceso simple y sin complicaciones: tú te enfocas en tu negocio y nosotros en tu presencia en línea."
+          lead={t.process.lead}
         />
 
         <ol className="mt-12 grid gap-5 sm:gap-6 lg:mt-16 lg:grid-cols-3 lg:gap-8">
           {PROCESS_STEPS.map((step, index) => {
             const Icon = step.icon
             const isLast = index === PROCESS_STEPS.length - 1
+            const text = t.process.items[index]
 
             return (
               <li key={step.number} className="relative">
@@ -61,8 +65,8 @@ export function Process() {
                     </span>
                   </div>
 
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-white">{step.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{step.description}</p>
+                  <h3 className="mt-6 text-xl font-bold tracking-tight text-white">{text.title}</h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
                 </div>
               </li>
             )

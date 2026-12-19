@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { ArrowRight, Check, ExternalLink, LayoutGrid, Search } from 'lucide-react'
-import { DEMOS, demoRequestLink, type Demo } from '../../data/demos'
-import { LIVE_PROJECTS, projectQuoteLink, type LiveProject } from '../../data/proyectos'
-import { cn, displayHost } from '../../lib/site'
+import { DEMOS, type Demo } from '../../data/demos'
+import { LIVE_PROJECTS, type LiveProject } from '../../data/proyectos'
+import { useLanguage } from '../../i18n'
+import { cn, displayHost, waLink } from '../../lib/site'
 import { lastRowLayout, revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
@@ -27,6 +28,9 @@ function FloatingTag({ icon, children, className }: { icon: ReactNode; children:
 
 /** Tarjeta grande de un proyecto real, con capturas en computadora y celular. */
 function FeaturedProject({ project }: { project: LiveProject }) {
+  const { t } = useLanguage()
+  const text = t.portfolio.project
+
   return (
     <GlassCard
       data-reveal=""
@@ -40,21 +44,21 @@ function FeaturedProject({ project }: { project: LiveProject }) {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-whatsapp opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex size-2 rounded-full bg-whatsapp" />
             </span>
-            Proyecto en vivo
+            {t.portfolio.live}
           </span>
           <span className="rounded-full border border-navy-600 bg-navy-900/70 px-3 py-1 text-xs font-semibold text-slate-300">
-            {project.niche}
+            {text.niche}
           </span>
         </div>
 
         <h3 className="mt-6 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
-          {project.title}
+          {text.title}
         </h3>
-        <p className="mt-2 text-lg font-semibold text-electric-400">{project.headline}</p>
-        <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{project.description}</p>
+        <p className="mt-2 text-lg font-semibold text-electric-400">{text.headline}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
 
         <ul className="mt-6 grid gap-x-4 gap-y-3 text-sm text-slate-200 min-[420px]:grid-cols-2">
-          {project.features.map((feature) => (
+          {text.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5">
               <Check className="mt-0.5 size-4 shrink-0 text-electric-400" strokeWidth={2.5} aria-hidden="true" />
               <span>{feature}</span>
@@ -65,11 +69,11 @@ function FeaturedProject({ project }: { project: LiveProject }) {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
           <ActionLink variant="primary" external href={project.url}>
             <ExternalLink className="size-4" aria-hidden="true" />
-            {project.urlLabel}
+            {text.visit}
           </ActionLink>
-          <ActionLink variant="whatsapp" external href={projectQuoteLink(project)}>
+          <ActionLink variant="whatsapp" external href={waLink(t.portfolio.quoteMessage)}>
             <WhatsAppIcon className="size-4" />
-            Quiero algo así
+            {t.portfolio.likeThis}
           </ActionLink>
         </div>
       </div>
@@ -82,7 +86,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
           <BrowserFrame url={displayHost(project.url)}>
             <img
               src={project.imageDesktop}
-              alt={`${project.imageAlt} — vista de escritorio`}
+              alt={text.imageAltDesktop}
               width={1600}
               height={875}
               loading="lazy"
@@ -92,7 +96,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
           </BrowserFrame>
 
           <div className="absolute -bottom-16 right-[3%] z-20 w-[24%] sm:right-[4%]">
-            <PhoneFrame src={project.imageMobile} alt={`${project.imageAlt} — vista de celular`} />
+            <PhoneFrame src={project.imageMobile} alt={text.imageAltMobile} />
           </div>
 
           <FloatingTag
@@ -103,7 +107,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
               </span>
             }
           >
-            Pedidos por WhatsApp
+            {t.portfolio.whatsappOrders}
           </FloatingTag>
 
           <FloatingTag
@@ -114,7 +118,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
               </span>
             }
           >
-            Listo para Google
+            {t.portfolio.readyForGoogle}
           </FloatingTag>
         </div>
       </div>
@@ -124,7 +128,9 @@ function FeaturedProject({ project }: { project: LiveProject }) {
 
 /** Tarjeta compacta de una demo, para la parte baja del Portafolio. */
 function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
+  const { t } = useLanguage()
   const hasUrl = demo.url.trim() !== ''
+  const text = t.demos.items[demo.id]
 
   return (
     <GlassCard
@@ -136,7 +142,7 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
         {demo.image ? (
           <img
             src={demo.image}
-            alt={`Vista previa de la demo ${demo.title}`}
+            alt={t.demos.previewAlt(text.title)}
             width={320}
             height={240}
             loading="lazy"
@@ -156,18 +162,18 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
           )}
         >
           <span className={cn('size-1.5 rounded-full', hasUrl ? 'bg-whatsapp' : 'bg-electric-400')} aria-hidden="true" />
-          {hasUrl ? 'Demo en línea' : 'Demo disponible'}
+          {hasUrl ? t.portfolio.online : t.portfolio.available}
         </span>
-        <h4 className="mt-2 text-lg font-bold tracking-tight text-white">{demo.title}</h4>
-        <p className="mt-0.5 text-sm text-slate-400">{demo.niche}</p>
+        <h4 className="mt-2 text-lg font-bold tracking-tight text-white">{text.title}</h4>
+        <p className="mt-0.5 text-sm text-slate-400">{text.niche}</p>
         <ActionLink
           variant="ghost"
           size="sm"
           external={hasUrl}
-          href={hasUrl ? demo.url : demoRequestLink(demo)}
+          href={hasUrl ? demo.url : waLink(t.demos.requestMessage(text.title))}
           className="-ml-4 mt-2 text-electric-400 hover:bg-electric-400/10 hover:text-electric-300"
         >
-          {hasUrl ? 'Abrir demo' : 'Pedir demo'}
+          {hasUrl ? t.portfolio.open : t.portfolio.request}
           <ArrowRight className="size-4" aria-hidden="true" />
         </ActionLink>
       </div>
@@ -177,6 +183,7 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
 
 /** Portafolio: proyectos reales + demos destacadas. */
 export function Portfolio() {
+  const { t } = useLanguage()
   const highlightedDemos = DEMOS.filter((demo) => demo.inPortfolio)
   const layout = lastRowLayout(highlightedDemos.length)
 
@@ -194,13 +201,13 @@ export function Portfolio() {
       <div className={CONTAINER}>
         <SectionHeading
           id="portafolio-titulo"
-          eyebrow="Portafolio"
+          eyebrow={t.portfolio.eyebrow}
           title={
             <>
-              Un proyecto real, ya publicado y <span className="text-gradient">funcionando</span>
+              {t.portfolio.titleA} <span className="text-gradient">{t.portfolio.titleB}</span>
             </>
           }
-          lead="Así se ve un negocio cuando da el paso a internet: catálogo claro, pedidos por WhatsApp y presencia en Google."
+          lead={t.portfolio.lead}
         />
 
         <div className="mt-12 space-y-6 lg:mt-16">
@@ -213,11 +220,9 @@ export function Portfolio() {
           <div className="mt-14 lg:mt-20">
             <div data-reveal="">
               <h3 className="text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-[1.75rem]">
-                ¿Tu negocio es de otro giro?
+                {t.portfolio.otherTitle}
               </h3>
-              <p className="mt-2 text-[15px] text-slate-400">
-                También hay demos listas para adaptar a tu tipo de negocio.
-              </p>
+              <p className="mt-2 text-[15px] text-slate-400">{t.portfolio.otherLead}</p>
             </div>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
@@ -240,14 +245,12 @@ export function Portfolio() {
                     <LayoutGrid className="size-6" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <div>
-                    <h4 className="text-lg font-bold tracking-tight text-white">Explora todas las demos</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-400">
-                      Catálogo completo, listo para adaptar a tu negocio.
-                    </p>
+                    <h4 className="text-lg font-bold tracking-tight text-white">{t.portfolio.exploreTitle}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-400">{t.portfolio.exploreText}</p>
                   </div>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-electric-400">
-                  Ver demos
+                  {t.portfolio.exploreLink}
                   <ArrowRight
                     className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
                     aria-hidden="true"
