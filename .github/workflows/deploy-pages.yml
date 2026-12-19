@@ -1,8 +1,8 @@
 # Publica el sitio en GitHub Pages (repositorio público o con Pages activado).
 #
 # 1. En GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
-# 2. Lanza este flujo a mano desde la pestaña "Actions".
-# 3. Para que corra solo con cada cambio en main, descomenta las dos líneas de "push".
+# 2. Corre solo cada vez que llegan cambios a main.
+# 3. También puedes lanzarlo a mano desde la pestaña "Actions".
 #
 # Con dominio propio: el archivo CNAME ya trae verona-digital-studio.com. Apunta el dominio
 # a GitHub Pages (Settings → Pages te muestra los registros DNS) y activa "Enforce HTTPS".
@@ -10,9 +10,9 @@
 name: Publicar en GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-  # push:
-  #   branches: [main]
 
 # Permisos que piden las acciones oficiales de Pages.
 permissions:

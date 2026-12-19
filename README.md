@@ -63,7 +63,8 @@ El repositorio ya trae lo que pide un hosting estático: `.nojekyll`, el `CNAME`
 **Repositorio público → GitHub Pages (gratis)**
 
 1. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Lanza el flujo "Publicar en GitHub Pages" desde la pestaña **Actions**.
+2. El flujo "Publicar en GitHub Pages" corre solo con cada cambio que llega a `main`.
+   También puedes lanzarlo a mano desde la pestaña **Actions**.
 3. Configura el DNS de tu dominio: registro `A` para `verona-digital-studio.com` y `CNAME`
    para `www`. GitHub te muestra los valores exactos en **Settings → Pages**.
 4. Cuando el DNS responda, activa **Enforce HTTPS**.
