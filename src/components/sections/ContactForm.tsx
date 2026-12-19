@@ -1,0 +1,228 @@
+import { useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { SERVICES } from '../../data/services'
+import { SITE, cn, waLink } from '../../lib/site'
+import { WhatsAppIcon } from '../icons/WhatsAppIcon'
+import { ActionLink } from '../ui/ActionLink'
+
+const NOT_SURE = 'Aún no lo tengo claro'
+const SERVICE_OPTIONS: readonly string[] = [...SERVICES.map((service) => service.title), NOT_SURE]
+
+interface FormValues {
+  name: string
+  business: string
+  service: string
+  message: string
+}
+
+type FormField = keyof FormValues
+type FormEvent = ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+
+const EMPTY_VALUES: FormValues = { name: '', business: '', service: '', message: '' }
+
+/** Arma el mensaje que llega a WhatsApp con todos los datos del formulario. */
+function buildMessage(values: FormValues): string {
+  const lines = [
+    `Hola, mi nombre es ${values.name.trim()}.`,
+    `Negocio: ${values.business.trim()}`,
+    `Servicio que me interesa: ${values.service}`,
+  ]
+  const message = values.message.trim()
+  if (message !== '') lines.push(`Mensaje: ${message}`)
+  return lines.join('\n')
+}
+
+const FIELD =
+  'w-full rounded-xl border bg-navy-950/70 px-4 text-[15px] text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-500 focus:ring-4'
+const FIELD_OK = 'border-navy-600 hover:border-navy-500 focus:border-electric-400/80 focus:ring-electric-400/15'
+const FIELD_ERROR = 'border-red-400/80 focus:border-red-300/80 focus:ring-red-400/15'
+
+function Field({
+  id,
+  label,
+  optional = false,
+  error,
+  children,
+}: {
+  id: string
+  label: string
+  optional?: boolean
+  error: string
+  children: ReactNode
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-semibold text-slate-200">
+        {label}
+        {optional ? (
+          <span className="font-medium text-slate-500"> (opcional)</span>
+        ) : (
+          <span className="text-electric-400" aria-hidden="true">
+            {' '}
+            *
+          </span>
+        )}
+      </label>
+      <div className="mt-2">{children}</div>
+      {error ? (
+        <p id={`${id}-error`} role="alert" className="mt-2 text-xs font-semibold text-red-300">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/**
+ * Formulario de contacto. Al enviarlo se abre WhatsApp con todos los datos
+ * ya escritos. El botón es un enlace real, así que los bloqueadores de
+ * ventanas emergentes nunca lo impiden.
+ */
+export function ContactForm() {
+  const [values, setValues] = useState<FormValues>(EMPTY_VALUES)
+  const [attempted, setAttempted] = useState(false)
+  const [sent, setSent] = useState(false)
+
+  const errors: Record<FormField, string> = {
+    name: values.name.trim().length >= 2 ? '' : 'Escribe tu nombre.',
+    business: values.business.trim().length >= 2 ? '' : 'Escribe el nombre de tu negocio.',
+    service: values.service !== '' ? '' : 'Elige el servicio que te interesa.',
+    message: '',
+  }
+  const isValid = errors.name === '' && errors.business === '' && errors.service === ''
+  const errorFor = (field: FormField) => (attempted ? errors[field] : '')
+  const fieldClass = (field: FormField) => cn(FIELD, errorFor(field) ? FIELD_ERROR : FIELD_OK)
+
+  const update = (field: FormField) => (event: FormEvent) => {
+    const { value } = event.target
+    setValues((current) => ({ ...current, [field]: value }))
+    setSent(false)
+  }
+
+  /** Marca el intento y devuelve si el formulario es válido. */
+  const trySend = (): boolean => {
+    setAttempted(true)
+    if (!isValid) return false
+    setSent(true)
+    return true
+  }
+
+  const openWhatsApp = (): void => {
+    window.open(waLink(buildMessage(values)), '_blank', 'noopener,noreferrer')
+  }
+
+  // Tecla Enter en un campo de texto: envía igual que el botón.
+  const onEnter = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== 'Enter') return
+    event.preventDefault()
+    if (trySend()) openWhatsApp()
+  }
+
+  // Ctrl + Enter (o Cmd + Enter) dentro del mensaje: también envía.
+  const onMessageKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== 'Enter' || (!event.ctrlKey && !event.metaKey)) return
+    event.preventDefault()
+    if (trySend()) openWhatsApp()
+  }
+
+  return (
+    <form noValidate onSubmit={(event) => event.preventDefault()} className="mt-6 grid gap-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id="contacto-nombre" label="Nombre" error={errorFor('name')}>
+          <input
+            id="contacto-nombre"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder="Tu nombre"
+            value={values.name}
+            onChange={update('name')}
+            onKeyDown={onEnter}
+            aria-invalid={errorFor('name') !== ''}
+            aria-describedby={errorFor('name') ? 'contacto-nombre-error' : undefined}
+            className={cn(fieldClass('name'), 'h-12')}
+          />
+        </Field>
+
+        <Field id="contacto-negocio" label="Negocio" error={errorFor('business')}>
+          <input
+            id="contacto-negocio"
+            name="organization"
+            type="text"
+            autoComplete="organization"
+            placeholder="Nombre de tu negocio"
+            value={values.business}
+            onChange={update('business')}
+            onKeyDown={onEnter}
+            aria-invalid={errorFor('business') !== ''}
+            aria-describedby={errorFor('business') ? 'contacto-negocio-error' : undefined}
+            className={cn(fieldClass('business'), 'h-12')}
+          />
+        </Field>
+      </div>
+
+      <Field id="contacto-servicio" label="Servicio" error={errorFor('service')}>
+        <div className="relative">
+          <select
+            id="contacto-servicio"
+            name="service"
+            autoComplete="off"
+            value={values.service}
+            onChange={update('service')}
+            aria-invalid={errorFor('service') !== ''}
+            aria-describedby={errorFor('service') ? 'contacto-servicio-error' : undefined}
+            className={cn(
+              fieldClass('service'),
+              'h-12 cursor-pointer appearance-none pr-11',
+              values.service === '' && 'text-slate-500',
+            )}
+          >
+            <option value="" disabled>
+              Elige una opción…
+            </option>
+            {SERVICE_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          <ChevronDown
+            className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+            aria-hidden="true"
+          />
+        </div>
+      </Field>
+
+      <Field id="contacto-mensaje" label="Mensaje" optional error={errorFor('message')}>
+        <textarea
+          id="contacto-mensaje"
+          name="message"
+          rows={4}
+          placeholder="Cuéntanos brevemente qué necesitas…"
+          value={values.message}
+          onChange={update('message')}
+          onKeyDown={onMessageKeyDown}
+          className={cn(fieldClass('message'), 'resize-none py-3 leading-relaxed')}
+        />
+      </Field>
+
+      <ActionLink
+        variant="whatsapp"
+        size="lg"
+        external
+        href={waLink(buildMessage(values))}
+        onClick={trySend}
+        className="mt-1 w-full"
+      >
+        <WhatsAppIcon className="size-5" />
+        Enviar por WhatsApp
+      </ActionLink>
+
+      <p className="text-center text-xs leading-relaxed text-slate-500" aria-live="polite">
+        {sent
+          ? 'Se abrió WhatsApp en una pestaña nueva con tu mensaje listo. Presiona "Enviar" para que nos llegue.'
+          : `Al enviar se abrirá WhatsApp (${SITE.phoneDisplay}) con tu mensaje ya escrito.`}
+      </p>
+    </form>
+  )
+}

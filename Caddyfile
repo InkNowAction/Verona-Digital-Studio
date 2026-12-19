@@ -1,0 +1,32 @@
+# Configuración de Caddy para Railway (patrón recomendado en su guía de React).
+
+{
+	admin off          # No se necesita la API de administración.
+	persist_config off # El almacenamiento no es persistente.
+	auto_https off     # Railway gestiona el HTTPS; activarlo aquí causaría errores.
+}
+
+# Escucha en el puerto que asigna Railway (PORT).
+:{$PORT:3000} {
+	# Vite compila el sitio en la carpeta "dist".
+	root * dist
+
+	# Compresión de respuestas.
+	encode zstd gzip
+
+	# Los archivos de /assets llevan un hash en su nombre: nunca cambian,
+	# así que el navegador puede guardarlos en caché durante un año.
+	@hashed path /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# Si la ruta no existe, se sirve index.html (navegación del lado del cliente).
+	try_files {path} /index.html
+
+	file_server
+}

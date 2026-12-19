@@ -1,0 +1,6 @@
+# Permitir a todos los buscadores indexar el sitio.
+User-agent: *
+Allow: /
+
+# Mapa del sitio.
+Sitemap: https://verona-digital-studio.com/sitemap.xml

@@ -1,0 +1,11 @@
+# Todo lo que NO necesita la imagen de Docker ( Railway ).
+node_modules
+dist
+.git
+.gitignore
+.dockerignore
+README.md
+.vscode
+.idea
+*.local
+*.log
