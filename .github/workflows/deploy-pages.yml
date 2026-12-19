@@ -1,0 +1,69 @@
+# Publica el sitio en GitHub Pages (repositorio público o con Pages activado).
+#
+# 1. En GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# 2. Lanza este flujo a mano desde la pestaña "Actions".
+# 3. Para que corra solo con cada cambio en main, descomenta las dos líneas de "push".
+#
+# Con dominio propio: el archivo CNAME ya trae verona-digital-studio.com. Apunta el dominio
+# a GitHub Pages (Settings → Pages te muestra los registros DNS) y activa "Enforce HTTPS".
+
+name: Publicar en GitHub Pages
+
+on:
+  workflow_dispatch:
+  # push:
+  #   branches: [main]
+
+# Permisos que piden las acciones oficiales de Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# No publica dos despliegues a la vez.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # El tsconfig.json de la raíz solo remite a otros archivos;
+      # la revisión real del código está en tsconfig.app.json.
+      - name: Revisar TypeScript
+        run: npx tsc --noEmit -p tsconfig.app.json
+
+      - name: Compilar el sitio
+        run: npm run build
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Guardar los archivos del sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

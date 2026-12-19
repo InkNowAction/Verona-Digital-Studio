@@ -54,6 +54,30 @@ Al cambiar teléfono, WhatsApp o dominio, revisa también `index.html`, `public/
 4. Guarda. La demo aparece sola en la sección "Demos" (y en "Portafolio" si dejas
    `inPortfolio: true`).
 
+## Publicar con dominio propio: dos caminos
+
+El repositorio ya trae lo que pide un hosting estático: `.nojekyll`, el `CNAME` con el dominio
+`verona-digital-studio.com` y un respaldo `404.html` que evita el error 404 al recargar
+`/gracias` en GitHub Pages.
+
+**Repositorio público → GitHub Pages (gratis)**
+
+1. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Lanza el flujo "Publicar en GitHub Pages" desde la pestaña **Actions**.
+3. Configura el DNS de tu dominio: registro `A` para `verona-digital-studio.com` y `CNAME`
+   para `www`. GitHub te muestra los valores exactos en **Settings → Pages**.
+4. Cuando el DNS responda, activa **Enforce HTTPS**.
+
+**Repositorio privado → Cloudflare Pages, Vercel o Railway**
+
+1. Conecta el repositorio desde el panel del hosting, sin cambiar su visibilidad.
+2. Comando de compilación: `npm run build`. Carpeta que se publica: `dist`.
+3. Asigna tu dominio propio en el panel y espera a que el certificado SSL quede activo.
+
+> Para probar el sitio dentro de una subcarpeta, crea un archivo `.env` con
+> `VITE_BASE_PATH=/nombre-de-la-carpeta/` antes de compilar. Para un dominio propio no hace
+> falta: la base ya es `/`.
+
 ## Publicar en Railway
 
 El repositorio ya trae el `Dockerfile` y el `Caddyfile` que Railway necesita.
