@@ -18,7 +18,7 @@ import { waLink } from '../lib/site'
  *       → Sin enlace (""): el botón dice "Pedir demo por WhatsApp".
  *  4. (Opcional) Captura de pantalla: guarda la imagen en la carpeta
  *     "public/demos" y escribe la ruta en "image",
- *     por ejemplo:  image: '/demos/mi-demo.webp'
+ *     por ejemplo:  image: 'demos/mi-demo.webp'  (sin barra inicial)
  *     Si la dejas así:  image: '',  se genera una vista previa automática.
  *  5. Guarda el archivo. El sitio se actualiza solo.
  *
@@ -106,11 +106,11 @@ export const DEMOS: readonly Demo[] = [
     id: 'taller-mecanico',
     title: 'Taller Mecánico',
     niche: 'Talleres y automoción',
-    headline: 'Web de servicios y cotizaciones para talleres mecánicos',
+    headline: 'Web de servicios y citas para talleres mecánicos',
     description:
-      'Diseño pensado para talleres: servicios, marcas atendidas, ubicación y cotización directa por WhatsApp.',
-    features: ['Catálogo de servicios', 'Cotización por WhatsApp', 'Ubicación y horarios'],
-    url: '',
+      'Servicios con precios claros, citas por WhatsApp, opiniones de clientes y ubicación. Todo para que te elijan antes de abrir el capó.',
+    features: ['Servicios y precios claros', 'Citas por WhatsApp', 'Opiniones de clientes'],
+    url: 'https://mobile-first-momento.lovable.app/',
     image: '',
     accent: '#FBBF24',
     icon: 'taller',
@@ -118,19 +118,64 @@ export const DEMOS: readonly Demo[] = [
     inPortfolio: true,
   },
   {
-    id: 'salon-unas-barberia',
-    title: 'Salón de Uñas / Barbería',
+    id: 'barberia',
+    title: 'Barbería',
     niche: 'Belleza y cuidado personal',
-    headline: 'Web de citas para salones de uñas y barberías',
+    headline: 'Web de reservas en línea para barberías',
     description:
-      'Presencia elegante para tu salón: menú de servicios, galería de estilos y citas agendadas por WhatsApp.',
-    features: ['Menú de servicios con precios', 'Galería de trabajos', 'Citas por WhatsApp'],
-    url: '',
+      'Reserva en segundos: el cliente elige servicio, barbero, día y hora, y recibe su confirmación al instante.',
+    features: ['Reserva de cita en línea', 'Cortes y precios claros', 'Galería de estilos'],
+    url: 'https://silla-lista-barberia.lovable.app',
     image: '',
-    accent: '#F472B6',
+    accent: '#E8B87A',
     icon: 'belleza',
     layout: 'citas',
     inPortfolio: true,
+  },
+  {
+    id: 'jardineria',
+    title: 'Jardinería y Mantenimiento de Patios',
+    niche: 'Jardinería y paisajismo',
+    headline: 'Web de servicios y planes de mantenimiento para jardineros',
+    description:
+      'Muestra tus servicios con el antes y después de tus trabajos y recibe pedidos de estimado gratis por WhatsApp.',
+    features: ['Antes y después de tus trabajos', 'Planes de mantenimiento', 'Estimados por WhatsApp'],
+    url: 'https://screenshot-shape-shifter-539.lovable.app',
+    image: '',
+    accent: '#34D399',
+    icon: 'jardin',
+    layout: 'servicios',
+    inPortfolio: false,
+  },
+  {
+    id: 'auto-detailing',
+    title: 'Lavado y Detailing de Autos',
+    niche: 'Lavado y detailing de autos',
+    headline: 'Web de servicios y precios para detailing de autos',
+    description:
+      'Paquetes de lavado con precios de referencia, galería de resultados y contacto rápido por WhatsApp o teléfono.',
+    features: ['Paquetes con precios', 'Galería de resultados', 'Precio por WhatsApp'],
+    url: 'https://tampa-shine-auto-care.lovable.app',
+    image: '',
+    accent: '#60A5FA',
+    icon: 'autos',
+    layout: 'servicios',
+    inPortfolio: false,
+  },
+  {
+    id: 'remodelacion-casas',
+    title: 'Remodelación de Casas',
+    niche: 'Remodelaciones y contratistas',
+    headline: 'Web de cotizaciones para remodelación de casas',
+    description:
+      'Cocinas, baños y pisos con proyectos terminados, un proceso explicado paso a paso y cotización gratis por WhatsApp.',
+    features: ['Proyectos con antes y después', 'Proceso paso a paso', 'Cotización gratis por WhatsApp'],
+    url: 'https://suncoast-renovation-chat.lovable.app',
+    image: '',
+    accent: '#D9A05B',
+    icon: 'construccion',
+    layout: 'servicios',
+    inPortfolio: false,
   },
 
   // ── Agrega aquí tus nuevas demos ──────────────────────────────────────────

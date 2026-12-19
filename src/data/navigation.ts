@@ -9,5 +9,6 @@ export const NAV_LINKS: readonly NavLink[] = [
   { id: 'portafolio', label: 'Portafolio' },
   { id: 'demos', label: 'Demos' },
   { id: 'proceso', label: 'Proceso' },
+  { id: 'planes', label: 'Planes' },
   { id: 'contacto', label: 'Contacto' },
 ]

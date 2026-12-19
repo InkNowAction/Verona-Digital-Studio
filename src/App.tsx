@@ -1,16 +1,23 @@
-import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp'
+import { useEffect } from 'react'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
+import { ScrollToTopButton } from './components/layout/ScrollToTopButton'
 import { Contact } from './components/sections/Contact'
 import { Demos } from './components/sections/Demos'
 import { Hero } from './components/sections/Hero'
+import { Plans } from './components/sections/Plans'
 import { Portfolio } from './components/sections/Portfolio'
 import { Process } from './components/sections/Process'
 import { Reasons } from './components/sections/Reasons'
 import { Services } from './components/sections/Services'
+import { useClickTracking } from './hooks/useClickTracking'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
+import { isGracias, usePathname } from './lib/router'
+import { loadGoogleTag } from './lib/track'
+import { Gracias } from './pages/Gracias'
 
-export default function App() {
+/** Página principal (una sola pantalla larga). */
+function Landing() {
   useRevealOnScroll()
 
   return (
@@ -32,11 +39,26 @@ export default function App() {
         <Portfolio />
         <Demos />
         <Process />
+        <Plans />
         <Contact />
       </main>
 
       <Footer />
-      <FloatingWhatsApp />
+      <ScrollToTopButton />
     </>
   )
+}
+
+export default function App() {
+  const pathname = usePathname()
+
+  // Medición: cada clic en "Llamar" o "WhatsApp" se registra, en cualquier página.
+  useClickTracking()
+
+  // Carga la etiqueta de Google Ads cuando tengas tu ID de conversión (src/lib/track.ts).
+  useEffect(() => {
+    loadGoogleTag()
+  }, [])
+
+  return isGracias(pathname) ? <Gracias /> : <Landing />
 }

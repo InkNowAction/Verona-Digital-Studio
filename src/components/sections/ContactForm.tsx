@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from 'react'
+import { useState, type ChangeEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../../data/services'
 import { SITE, cn, waLink } from '../../lib/site'
@@ -111,6 +111,11 @@ export function ContactForm() {
     window.open(waLink(buildMessage(values)), '_blank', 'noopener,noreferrer')
   }
 
+  /** Clic en el botón: si faltan datos, no se abre WhatsApp; solo se muestran los errores. */
+  const onClickSend = (event: MouseEvent<HTMLAnchorElement>): void => {
+    if (!trySend()) event.preventDefault()
+  }
+
   // Tecla Enter en un campo de texto: envía igual que el botón.
   const onEnter = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== 'Enter') return
@@ -210,8 +215,9 @@ export function ContactForm() {
         variant="whatsapp"
         size="lg"
         external
-        href={waLink(buildMessage(values))}
-        onClick={trySend}
+        // Con datos incompletos el enlace no lleva a WhatsApp (tampoco con clic central o derecho).
+        href={isValid ? waLink(buildMessage(values)) : '#contacto'}
+        onClick={onClickSend}
         className="mt-1 w-full"
       >
         <WhatsAppIcon className="size-5" />

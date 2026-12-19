@@ -1,5 +1,6 @@
-import { ArrowRight, MapPin } from 'lucide-react'
-import { SITE, cn, waLink } from '../../lib/site'
+import { ArrowRight, MapPin, Phone } from 'lucide-react'
+import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
+import { LeadForm } from '../LeadForm'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER } from '../ui/Primitives'
@@ -14,13 +15,20 @@ const KEY_SERVICES: readonly string[] = [
   'Automatizaciones',
 ]
 
-/** Inicio: título, llamada a la acción y composición visual. */
+/**
+ * Inicio: título, llamadas a la acción y composición visual.
+ *
+ * En celular (pensado para las campañas de Google) lo primero que se ve, sin hacer scroll, es:
+ * título → botón de WhatsApp → botón "Llamar ahora" → formulario corto.
+ * La lista de servicios y la ilustración van después.
+ * En escritorio se mantiene el orden original: título → servicios → botones.
+ */
 export function Hero() {
   return (
     <section
       id="inicio"
       aria-labelledby="inicio-titulo"
-      className="relative isolate overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-24 lg:pt-40"
+      className="relative isolate overflow-hidden pb-14 pt-[4.5rem] sm:pt-32 lg:pb-24 lg:pt-40"
     >
       {/* Fondo decorativo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -32,8 +40,9 @@ export function Hero() {
 
       <div className={cn(CONTAINER, 'grid items-center gap-12 lg:grid-cols-12 lg:gap-8')}>
         {/* Texto */}
-        <div className="lg:col-span-6">
-          <p className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-navy-600/80 bg-navy-800/70 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-slate-200 backdrop-blur">
+        <div className="flex flex-col lg:col-span-6">
+          {/* Etiqueta de ubicación */}
+          <p className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-navy-700 bg-navy-800/70 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-slate-200 backdrop-blur sm:self-start">
             <span className="grid size-6 place-items-center rounded-full bg-electric-400/15">
               <MapPin className="size-3.5 text-electric-400" aria-hidden="true" />
             </span>
@@ -42,30 +51,17 @@ export function Hero() {
 
           <h1
             id="inicio-titulo"
-            className="animate-rise mt-6 text-[clamp(2.75rem,7.4vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.035em] text-white [animation-delay:80ms] md:text-[clamp(4rem,9.4vw,4.75rem)] lg:text-[clamp(4.5rem,7.4vw,5.25rem)]"
+            className="animate-rise order-1 mt-5 text-[clamp(1.625rem,8.4vw,2.75rem)] font-extrabold leading-[1.03] tracking-tight text-white [animation-delay:80ms] sm:mt-6 lg:text-[clamp(2.75rem,4.4vw,3.5rem)]"
           >
-            <span className="block">VERONA</span>
-            <span className="text-gradient block pb-[0.06em]">DIGITAL</span>
-            <span className="block">STUDIO</span>
+            Verona Digital Studio
           </h1>
 
-          <p className="animate-rise mt-6 text-pretty text-xl font-medium leading-snug text-slate-300 [animation-delay:160ms] sm:text-2xl">
-            Creación de Sitios Web <span className="text-electric-400">&amp;</span> Sistemas Digitales
+          <p className="animate-rise order-2 mt-2.5 bg-linear-to-r from-white to-[#38bdf8] bg-clip-text text-pretty text-lg font-bold leading-snug text-transparent [animation-delay:160ms] sm:mt-4 sm:text-[clamp(1.25rem,1.8vw,1.5rem)]">
+            Creación de Sitios Web &amp; Sistemas Digitales
           </p>
 
-          <ul
-            aria-label="Servicios principales"
-            className="animate-rise mt-6 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm font-medium text-slate-300 [animation-delay:240ms] sm:grid-cols-3 sm:text-[15px]"
-          >
-            {KEY_SERVICES.map((item) => (
-              <li key={item} className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-electric-400" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="animate-rise mt-8 flex flex-col gap-4 [animation-delay:320ms] sm:flex-row sm:items-center">
+          {/* Llamadas a la acción */}
+          <div className="animate-rise order-3 mt-4 flex flex-col gap-3 [animation-delay:320ms] sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:order-4">
             {/* Botón principal: WhatsApp + teléfono */}
             <a
               href={waLink()}
@@ -77,7 +73,7 @@ export function Hero() {
                 <WhatsAppIcon className="size-6" />
               </span>
               <span className="flex flex-col text-left leading-tight">
-                <span className="text-[13px] font-semibold text-navy-950/75">
+                <span className="text-xs font-semibold text-navy-950/75 min-[380px]:text-[13px]">
                   Llámanos o escríbenos por WhatsApp
                 </span>
                 <span className="mt-0.5 text-[22px] font-extrabold tracking-tight tabular-nums">
@@ -86,14 +82,40 @@ export function Hero() {
               </span>
             </a>
 
-            <ActionLink href="#portafolio" className="w-full sm:w-auto">
-              Ver Proyectos
-              <ArrowRight
-                className="size-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
-                aria-hidden="true"
-              />
-            </ActionLink>
+            {/* Desde tablet los dos botones se colocan junto al de WhatsApp */}
+            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:contents">
+              <ActionLink href={TEL_LINK} className="w-full sm:w-auto lg:hidden">
+                <Phone className="size-4" aria-hidden="true" />
+                Llamar ahora
+              </ActionLink>
+              <ActionLink href="#portafolio" className="w-full sm:w-auto">
+                Ver Proyectos
+                <ArrowRight
+                  className="size-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
+                  aria-hidden="true"
+                />
+              </ActionLink>
+            </div>
           </div>
+
+          {/* Formulario corto: solo en celular y tableta */}
+          <div className="animate-rise order-4 mt-3 [animation-delay:400ms] lg:hidden">
+            <LeadForm />
+          </div>
+
+          <ul
+            aria-label="Servicios principales"
+            className="animate-rise order-5 mt-6 flex flex-wrap gap-2.5 [animation-delay:240ms] lg:order-3 lg:max-w-[520px]"
+          >
+            {KEY_SERVICES.map((item) => (
+              <li
+                key={item}
+                className="whitespace-nowrap rounded-full border border-navy-700 bg-navy-800/70 px-2.5 py-1.5 text-[13px] font-semibold text-slate-200 sm:px-3 sm:text-sm"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Composición visual */}

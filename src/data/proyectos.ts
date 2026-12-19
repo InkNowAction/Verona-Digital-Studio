@@ -1,4 +1,7 @@
 import { waLink } from '../lib/site'
+// Capturas de Reyes Fish, importadas como archivos del proyecto (Vite las empaqueta).
+import reyesFishDesktop from '../assets/portfolio/reyes-fish-desktop.webp'
+import reyesFishMobile from '../assets/portfolio/reyes-fish-mobile.webp'
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
@@ -7,9 +10,9 @@ import { waLink } from '../lib/site'
  *  Aquí van los proyectos de clientes que ya están publicados en internet.
  *  Para agregar uno, copia el bloque de Reyes Fish y cambia los datos.
  *
- *  Capturas: guarda las imágenes en "public/portfolio" y escribe la ruta aquí.
- *   - imageDesktop: vista de computadora (ej.: '/portfolio/mi-proyecto-desktop.webp')
- *   - imageMobile:  vista de celular     (ej.: '/portfolio/mi-proyecto-mobile.webp')
+ *  Capturas: guarda las imágenes en "src/assets/portfolio" e impórtalas arriba (como las de Reyes Fish).
+ *   - imageDesktop: vista de computadora
+ *   - imageMobile:  vista de celular
  * ═══════════════════════════════════════════════════════════════════════════
  */
 export interface LiveProject {
@@ -49,8 +52,8 @@ export const LIVE_PROJECTS: readonly LiveProject[] = [
     ],
     url: 'https://www.reyesfish.com',
     urlLabel: 'Visitar reyesfish.com',
-    imageDesktop: '/portfolio/reyes-fish-desktop.webp',
-    imageMobile: '/portfolio/reyes-fish-mobile.webp',
+    imageDesktop: reyesFishDesktop,
+    imageMobile: reyesFishMobile,
     imageAlt: 'Catálogo de productos de la tienda online de Reyes Fish, visto en una computadora y en un celular',
   },
 ]

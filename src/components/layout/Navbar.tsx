@@ -39,7 +39,19 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [open])
 
+  const closeMenu = () => setOpen(false)
+
   return (
+    <>
+      {/* Fondo oscuro detrás del menú: tocar afuera lo cierra */}
+      {open ? (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs"
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+      ) : null}
+
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300',
@@ -100,10 +112,11 @@ export function Navbar() {
           {/* En pantallas pequeñas, el botón se reduce a un icono */}
           <ActionLink
             variant="whatsapp"
+            size="icon"
             external
             href={waLink()}
             aria-label="Cotizar por WhatsApp"
-            className="size-10 px-0 sm:hidden"
+            className="sm:hidden"
           >
             <WhatsAppIcon className="size-5" />
           </ActionLink>
@@ -125,8 +138,9 @@ export function Navbar() {
       <div
         id="menu-movil"
         inert={!open}
+        onClick={(event) => event.stopPropagation()}
         className={cn(
-          'overflow-hidden transition-[max-height,opacity] duration-300 ease-out lg:hidden',
+          'relative z-50 overflow-hidden transition-[max-height,opacity] duration-300 ease-out lg:hidden',
           open ? 'max-h-[calc(100dvh-4rem)] opacity-100' : 'max-h-0 opacity-0',
         )}
       >
@@ -178,5 +192,6 @@ export function Navbar() {
         </div>
       </div>
     </header>
+    </>
   )
 }

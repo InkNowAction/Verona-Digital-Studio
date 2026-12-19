@@ -149,9 +149,14 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
       </div>
 
       <div className="min-w-0 flex-1">
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-electric-400">
-          <span className="size-1.5 rounded-full bg-electric-400" aria-hidden="true" />
-          Demo disponible
+        <span
+          className={cn(
+            'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em]',
+            hasUrl ? 'text-whatsapp' : 'text-electric-400',
+          )}
+        >
+          <span className={cn('size-1.5 rounded-full', hasUrl ? 'bg-whatsapp' : 'bg-electric-400')} aria-hidden="true" />
+          {hasUrl ? 'Demo en línea' : 'Demo disponible'}
         </span>
         <h4 className="mt-2 text-lg font-bold tracking-tight text-white">{demo.title}</h4>
         <p className="mt-0.5 text-sm text-slate-400">{demo.niche}</p>

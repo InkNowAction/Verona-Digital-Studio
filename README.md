@@ -1,0 +1,87 @@
+# Verona Digital Studio — Sitio web oficial
+
+Página web de **Verona Digital Studio**: creación de sitios web y sistemas digitales para
+negocios locales y latinos en Tampa Bay, FL.
+
+Hecha con **React + Vite + TypeScript + Tailwind CSS** (más `lucide-react` para los iconos) y
+preparada para publicarse en Railway.
+
+## Ver el sitio en tu computadora
+
+Necesitas Node.js 22.12 o más nuevo.
+
+```bash
+npm install     # solo la primera vez
+npm run dev     # abre http://localhost:5173
+```
+
+Con el servidor encendido, el sitio se actualiza solo cada vez que guardas un archivo.
+
+| Comando           | Qué hace                                                        |
+| ----------------- | --------------------------------------------------------------- |
+| `npm run dev`     | Sitio en modo desarrollo en `http://localhost:5173`.            |
+| `npm run build`   | Revisa TypeScript y crea la versión final en la carpeta `dist/`. |
+| `npm run preview` | Muestra la versión final (`dist/`) como se verá publicada.      |
+
+## Dónde se cambia cada cosa
+
+No hace falta tocar los componentes para editar el contenido: todo está en archivos de datos.
+
+| Quiero cambiar…                    | Archivo                                                    |
+| ---------------------------------- | ---------------------------------------------------------- |
+| **Los enlaces de mis demos**       | `src/data/demos.ts` (trae instrucciones dentro del archivo) |
+| Los 6 servicios                    | `src/data/services.ts`                                     |
+| El portafolio (Reyes Fish)         | `src/data/proyectos.ts`                                    |
+| Los 3 pasos de "Cómo trabajamos"   | `src/data/process.ts`                                      |
+| La franja de ventajas del inicio   | `src/data/reasons.ts`                                       |
+| Los enlaces del menú               | `src/data/navigation.ts`                                    |
+| **Los planes y Google Ads**        | `src/data/planes.ts` (precios, textos y mensajes de WhatsApp) |
+| Teléfono, WhatsApp, dominio, ciudad | `src/lib/site.ts`                                          |
+| Colores y tipografía               | `src/index.css`                                            |
+| Títulos y textos de cada sección   | `src/components/sections/`                                 |
+| Iconos e imagen para compartir     | `public/`                                                  |
+
+Al cambiar teléfono, WhatsApp o dominio, revisa también `index.html`, `public/robots.txt` y
+`public/sitemap.xml`.
+
+### Agregar una demo
+
+1. Abre `src/data/demos.ts`.
+2. Copia uno de los bloques `{ ... }` de la lista `DEMOS` y pégalo al final.
+3. Cambia el nombre, el giro, la descripción y pega el enlace en `url`.
+   - Con enlace: el botón dice "Abrir demo".
+   - Sin enlace (`url: ''`): el botón dice "Pedir demo por WhatsApp".
+4. Guarda. La demo aparece sola en la sección "Demos" (y en "Portafolio" si dejas
+   `inPortfolio: true`).
+
+## Publicar en Railway
+
+El repositorio ya trae el `Dockerfile` y el `Caddyfile` que Railway necesita.
+
+1. Sube el repositorio a GitHub.
+2. En Railway: **New Project → Deploy from GitHub repo** y elige este repositorio.
+3. Railway detecta el `Dockerfile`, compila el sitio y lo publica. No hay que configurar nada:
+   el puerto lo asigna Railway automáticamente.
+4. En el servicio: **Settings → Networking** para generar la dirección de Railway o conectar
+   tu dominio `verona-digital-studio.com` (Railway te indica qué registrar en tu proveedor de dominio).
+
+Desde ahí, cada cambio que subas a GitHub se publica solo.
+
+> Alternativa más simple: al crear el proyecto en Railway puedes elegir el tipo **Website**.
+> Publica la carpeta `dist/` directamente, sin Docker, y también admite tu dominio.
+
+## Estructura
+
+```
+index.html                  SEO, datos para Google e imagen al compartir enlaces
+public/                     Iconos, imagen al compartir, robots.txt, sitemap.xml
+src/
+  App.tsx                   Une todas las secciones en orden
+  index.css                 Colores, tipografía y estilos base
+  data/                     Contenido del sitio (servicios, demos, portafolio…)
+  lib/site.ts               Teléfono, WhatsApp y dominio
+  components/layout/        Menú superior, pie de página y botón flotante para volver al inicio
+  components/sections/      Inicio, Servicios, Portafolio, Demos, Proceso, Contacto
+  components/visuals/       Ilustraciones (monitor, laptop, vistas previas de demos)
+Dockerfile, Caddyfile       Instrucciones para publicar en Railway
+```

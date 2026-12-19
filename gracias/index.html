@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Página de gracias (/gracias/): archivo propio para que funcione en cualquier hosting estático. -->
+    <title>¡Gracias por contactarnos! | Verona Digital Studio</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#060D1A" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Iconos (al compilar, Vite los convierte a rutas relativas) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  </head>
+  <body style="background-color: #060d1a">
+    <div id="root"></div>
+
+    <noscript>
+      <div style="max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #ffffff">
+        <h1 style="margin: 0 0 0.5rem; font-size: 2rem; line-height: 1.2">¡Gracias por contactarnos!</h1>
+        <p style="margin: 0 0 1.5rem; color: #94a3b8; line-height: 1.6">Recibimos tus datos. Te contactaremos lo antes posible.</p>
+        <p style="margin: 0">
+          <a
+            style="color: #25d366; font-weight: 700"
+            href="https://wa.me/18135937504?text=Hola%2C%20me%20interesa%20informaci%C3%B3n%20sobre%20una%20p%C3%A1gina%20web%20o%20sistema%20digital%20para%20mi%20negocio."
+          >
+            WhatsApp: 813-593-7504
+          </a>
+        </p>
+      </div>
+    </noscript>
+
+    <!-- El mismo código del sitio: detecta que está en /gracias/ y muestra esta página. -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

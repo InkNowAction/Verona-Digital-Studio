@@ -3,7 +3,7 @@ import { cn } from '../../lib/site'
 
 type ActionLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   variant?: 'whatsapp' | 'primary' | 'secondary' | 'ghost'
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'icon'
   /** Abre el enlace en una pestaña nueva (WhatsApp, sitios externos). */
   external?: boolean
 }
@@ -25,7 +25,18 @@ const SIZES = {
   sm: 'h-10 px-4 text-sm',
   md: 'h-12 px-6 text-[15px]',
   lg: 'h-14 px-7 text-base',
+  /** Botón redondo de solo icono (sin relleno lateral, para que el icono no se aplaste). */
+  icon: 'size-10',
 } as const
+
+/** Clases de un botón. Sirve para ActionLink y para un <button> que deba verse igual. */
+export function actionClasses(
+  variant: NonNullable<ActionLinkProps['variant']> = 'secondary',
+  size: NonNullable<ActionLinkProps['size']> = 'md',
+  className?: string,
+): string {
+  return cn(BASE, VARIANTS[variant], SIZES[size], className)
+}
 
 /** Botón basado en un enlace real <a> (funciona sin JavaScript y sin bloqueadores de pop-ups). */
 export function ActionLink({
@@ -38,7 +49,7 @@ export function ActionLink({
 }: ActionLinkProps) {
   return (
     <a
-      className={cn(BASE, VARIANTS[variant], SIZES[size], className)}
+      className={actionClasses(variant, size, className)}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       {...rest}
     >
