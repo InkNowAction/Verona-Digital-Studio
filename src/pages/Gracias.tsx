@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, type ReactNode } from 'react'
 import { ArrowRight, Check, Phone } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { LogoLockup } from '../components/icons/Logo'
@@ -19,8 +19,14 @@ export function Gracias() {
   const lead = routeState<{ lead?: Lead }>().lead ?? null
   const firstName = lead?.name.split(/\s+/)[0] ?? ''
 
-  useEffect(() => {
+  // El título sigue al idioma y se cambia antes de que el navegador vuelva a pintar.
+  useLayoutEffect(() => {
     document.title = text.metaTitle
+  }, [text.metaTitle])
+
+  // Solo al entrar a la página o cuando cambia la solicitud: cambiar de idioma no debe
+  // volver a mandar la conversión a Google.
+  useEffect(() => {
     window.scrollTo(0, 0)
     // Los buscadores no deben mostrar esta página en sus resultados.
     const robots = document.querySelector('meta[name="robots"]')
@@ -40,7 +46,7 @@ export function Gracias() {
     return () => {
       robots?.setAttribute('content', 'index, follow')
     }
-  }, [lead, text.metaTitle])
+  }, [lead])
 
   const summary: readonly [string, ReactNode][] = [
     [text.business, lead?.business],

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { LEGAL_IDS, type LegalId } from '../data/legal'
 import { useLanguage } from '../i18n'
@@ -14,10 +14,17 @@ export function LegalPage({ page }: { page: LegalId }) {
   const { t } = useLanguage()
   const doc = t.legal[page]
 
-  useEffect(() => {
+  // El título y la descripción de la página siguen al idioma y se cambian antes de que el
+  // navegador vuelva a pintar.
+  useLayoutEffect(() => {
     document.title = `${doc.title} | ${SITE.name}`
+    document.querySelector('meta[name="description"]')?.setAttribute('content', doc.description)
+  }, [doc])
+
+  // Al entrar o al cambiar de página legal se vuelve arriba; cambiar de idioma, no.
+  useEffect(() => {
     window.scrollTo(0, 0)
-  }, [doc.title])
+  }, [page])
 
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden px-5 py-6 sm:px-8">

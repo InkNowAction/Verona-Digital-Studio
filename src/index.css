@@ -116,6 +116,9 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    /* Red de seguridad, no un parche. Medido el 20/12/2026 de 320 a 1280 px y en los dos idiomas:
+       sin esta regla nada se sale del ancho de la pantalla, así que no oculta contenido ni controles.
+       Si algo desborda, se arregla en su propio componente y no aquí. */
     overflow-x: clip;
   }
 

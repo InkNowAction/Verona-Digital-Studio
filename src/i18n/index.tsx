@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { trackEvent } from '../lib/track'
 import { standalonePage } from '../lib/router'
 import { DICTIONARIES, type Dictionary, type Language } from './translations'
@@ -43,16 +43,33 @@ function detectLanguage(): Language {
   return savedLanguage() ?? browserLanguage()
 }
 
+/** Cambia el contenido de una meta etiqueta; si no existe todavía, la crea. */
+function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
+  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute(attr, key)
+    document.head.append(tag)
+  }
+  tag.setAttribute('content', content)
+}
+
 /**
- * Aplica el idioma a la pestaña. El título y la descripción solo se ponen en la página
- * principal: las páginas sueltas (gracias, legales) escriben el suyo propio.
+ * Aplica el idioma a la pestaña: el atributo lang, el título y las meta etiquetas que dependen
+ * del idioma (descripción, Open Graph y Twitter). El título y las metas solo se ponen en la
+ * página principal: las páginas sueltas (gracias, legales) escriben el suyo propio.
  */
 function applyToDocument(lang: Language) {
   const t = DICTIONARIES[lang]
   document.documentElement.lang = t.meta.lang
   if (standalonePage(window.location.pathname)) return
   document.title = t.meta.title
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
+  upsertMeta('name', 'description', t.meta.description)
+  upsertMeta('property', 'og:title', t.meta.ogTitle)
+  upsertMeta('property', 'og:description', t.meta.ogDescription)
+  upsertMeta('property', 'og:locale', t.meta.locale)
+  upsertMeta('name', 'twitter:title', t.meta.ogTitle)
+  upsertMeta('name', 'twitter:description', t.meta.ogDescription)
 }
 
 /**
@@ -63,11 +80,16 @@ function applyToDocument(lang: Language) {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(detectLanguage)
 
-  useEffect(() => {
+  // Al entrar: se aplica antes del primer pintado, para que la pestaña no muestre un instante
+  // el español del HTML si el visitante ya tenía otro idioma guardado. Al cambiar de idioma
+  // no hace falta esperar a ningún efecto: setLang lo aplica en el mismo instante del clic.
+  useLayoutEffect(() => {
     applyToDocument(lang)
-  }, [lang])
+  }, [])
 
   const setLang = useCallback((next: Language) => {
+    // Antes de que React vuelva a pintar: la pestaña cambia en el mismo instante del clic.
+    applyToDocument(next)
     setLangState(next)
     try {
       window.localStorage.setItem(STORAGE_KEY, next)

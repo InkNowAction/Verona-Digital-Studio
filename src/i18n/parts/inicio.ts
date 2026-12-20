@@ -9,6 +9,10 @@ export const inicio = {
       title: 'Verona Digital Studio | Creación de Sitios Web y Sistemas Digitales en Tampa Bay, FL',
       description:
         'Agencia digital en Tampa Bay, FL: páginas web 100% mobile-first, tiendas online, catálogos, sistemas de gestión y automatizaciones con WhatsApp. Escríbenos al 813-593-7504.',
+      locale: 'es_US',
+      ogTitle: 'Verona Digital Studio — Creación de Sitios Web & Sistemas Digitales',
+      ogDescription:
+        'Páginas web, tiendas online, catálogos y sistemas digitales para negocios locales y latinos en EE. UU. Escríbenos por WhatsApp al 813-593-7504.',
     },
     common: {
       quote: 'Cotizar',
@@ -68,6 +72,7 @@ export const inicio = {
       notSure: 'Aún no lo tengo claro',
       submit: 'Quiero que me llamen',
       privacy: 'Sin compromiso. Te respondemos lo antes posible.',
+      honeypot: 'No escribas nada en este campo',
       errors: {
         name: 'Escribe tu nombre.',
         business: 'Escribe el nombre de tu negocio.',
@@ -103,6 +108,10 @@ export const inicio = {
       title: 'Verona Digital Studio | Website Design & Digital Systems in Tampa Bay, FL',
       description:
         'Digital agency in Tampa Bay, FL: 100% mobile-first websites, online stores, catalogs, management systems and WhatsApp automations. Text us at 813-593-7504.',
+      locale: 'en_US',
+      ogTitle: 'Verona Digital Studio — Website Design & Digital Systems',
+      ogDescription:
+        'Websites, online stores, catalogs and digital systems for local and Latino businesses in the U.S. Text us on WhatsApp at 813-593-7504.',
     },
     common: {
       quote: 'Get a quote',
@@ -162,6 +171,7 @@ export const inicio = {
       notSure: 'Not sure yet',
       submit: 'Request a call',
       privacy: 'No obligation. We reply as soon as possible.',
+      honeypot: 'Do not type anything in this field',
       errors: {
         name: 'Enter your name.',
         business: 'Enter your business name.',

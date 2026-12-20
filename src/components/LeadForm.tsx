@@ -33,6 +33,8 @@ export function LeadForm() {
   const { t } = useLanguage()
   const [values, setValues] = useState<LeadValues>(EMPTY)
   const [attempted, setAttempted] = useState(false)
+  // Campo trampa: debe seguir vacío. Si trae texto, quien rellenó el formulario es un robot.
+  const [trap, setTrap] = useState('')
 
   const serviceOptions = [...SERVICES.map((service) => t.services.items[service.id].title), t.leadForm.notSure]
   const errors: LeadErrors = validateLead(values)
@@ -47,6 +49,9 @@ export function LeadForm() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    // Campo trampa con contenido: no se crea la solicitud ni se navega. Sin avisos, para no
+    // delatar dónde está la trampa.
+    if (trap.trim() !== '') return
     setAttempted(true)
     // Lleva el cursor al primer campo incompleto.
     if (firstField) {
@@ -139,6 +144,21 @@ export function LeadForm() {
             aria-hidden="true"
           />
         </div>
+      </div>
+
+      {/* Campo trampa contra robots. Invisible para las personas; los lectores de pantalla sí lo
+          encuentran y su etiqueta pide dejarlo vacío. Fuera del recorrido con Tab y del autocompletado. */}
+      <div className="sr-only">
+        <label htmlFor="lead-sitio-web">{t.leadForm.honeypot}</label>
+        <input
+          id="lead-sitio-web"
+          name="website"
+          type="text"
+          autoComplete="off"
+          tabIndex={-1}
+          value={trap}
+          onChange={(event) => setTrap(event.target.value)}
+        />
       </div>
 
       <button type="submit" className={actionClasses('whatsapp', 'md', 'mt-3 w-full')}>

@@ -96,6 +96,12 @@ Desde ahí, cada cambio que subas a GitHub se publica solo.
 > Alternativa más simple: al crear el proyecto en Railway puedes elegir el tipo **Website**.
 > Publica la carpeta `dist/` directamente, sin Docker, y también admite tu dominio.
 
+## Seguridad
+
+El sitio es estático: no tiene servidor propio ni base de datos, y los formularios no envían datos a
+ningún servidor (abren WhatsApp). Lo que se revisó, la política CSP recomendada, las cabeceras que
+GitHub Pages no permite enviar y el checklist para un futuro backend están en [SECURITY.md](SECURITY.md).
+
 ## Estructura
 
 ```
@@ -112,4 +118,5 @@ src/
                             Add-ons, Preguntas frecuentes, Contacto
   components/visuals/       Ilustraciones (monitor, laptop, vistas previas de demos)
 Dockerfile, Caddyfile       Instrucciones para publicar en Railway
+SECURITY.md                  Revisiones de seguridad, CSP y checklist para un futuro backend
 ```
