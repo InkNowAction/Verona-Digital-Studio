@@ -62,6 +62,8 @@ export const faqContacto = {
       servicePlaceholder: 'Elige una opción…',
       messagePlaceholder: 'Cuéntanos brevemente qué necesitas…',
       notSure: 'Aún no lo tengo claro',
+      selectedAddons: 'Mejoras que te interesan',
+      addonsLine: (list: string) => `Mejoras que me interesan: ${list}`,
       errors: {
         name: 'Escribe tu nombre.',
         business: 'Escribe el nombre de tu negocio.',
@@ -156,6 +158,8 @@ export const faqContacto = {
       servicePlaceholder: 'Choose an option…',
       messagePlaceholder: 'Tell us briefly what you need…',
       notSure: 'Not sure yet',
+      selectedAddons: 'Upgrades you are interested in',
+      addonsLine: (list: string) => `Upgrades I am interested in: ${list}`,
       errors: {
         name: 'Enter your name.',
         business: 'Enter your business name.',

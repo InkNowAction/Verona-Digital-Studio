@@ -9,6 +9,7 @@ import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../../data/services'
 import { useLanguage } from '../../i18n'
 import { cn, SITE, waLink } from '../../lib/site'
+import { useSelectedAddons } from '../../lib/selected-addons'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
 
@@ -79,6 +80,8 @@ export function ContactForm() {
   const [values, setValues] = useState<FormValues>(EMPTY_VALUES)
   const [attempted, setAttempted] = useState(false)
   const [sent, setSent] = useState(false)
+  // Mejoras marcadas en la tabla de Add-ons: se muestran y se incluyen en el mensaje.
+  const selectedAddons = useSelectedAddons()
 
   const serviceOptions = [...SERVICES.map((service) => t.services.items[service.id].title), text.notSure]
 
@@ -90,6 +93,9 @@ export function ContactForm() {
       text.message.service(current.service),
     ]
     if (current.message.trim() !== '') lines.push(text.message.note(current.message))
+    if (selectedAddons.length > 0) {
+      lines.push(text.addonsLine(selectedAddons.map((id) => t.addons.items[id].title).join(', ')))
+    }
     return lines.join('\n')
   }
 
@@ -219,6 +225,24 @@ export function ContactForm() {
           className={cn(fieldClass('message'), 'resize-none py-3 leading-relaxed')}
         />
       </Field>
+
+      {selectedAddons.length > 0 ? (
+        <div className="rounded-xl border border-electric-400/30 bg-electric-400/[0.07] p-4">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">
+            {text.selectedAddons}
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {selectedAddons.map((id) => (
+              <li
+                key={id}
+                className="rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-200"
+              >
+                {t.addons.items[id].title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       {/* Con datos incompletos el enlace no lleva a WhatsApp (tampoco con clic central o derecho). */}
       <ActionLink

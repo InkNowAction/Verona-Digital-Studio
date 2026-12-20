@@ -100,10 +100,13 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Idioma: botón compacto en celular; selector "ES | EN" desde tablet */}
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          {/* Idioma: botón compacto en celular; selector "ES | EN" desde tablet.
+              Ojo: LanguageToggle y ActionLink ya traen `inline-flex` en sus clases y en el CSS compilado
+              `.inline-flex` queda después de `.hidden`, así que un `hidden` suelto no los oculta
+              (así salían duplicados en el celular). Para ocultarlos se usa `max-*:hidden`. */}
           <LanguageToggleCompact className="hidden min-[360px]:grid sm:hidden" />
-          <LanguageToggle className="hidden sm:inline-flex" />
+          <LanguageToggle className="max-sm:hidden" />
 
           {/* En pantallas medianas el botón de WhatsApp se reduce a un icono para que quepa todo */}
           <ActionLink
@@ -112,7 +115,7 @@ export function Navbar() {
             external
             href={waLink(t.messages.default)}
             aria-label={t.nav.quote}
-            className="hidden lg:inline-flex xl:hidden"
+            className="max-lg:hidden xl:hidden"
           >
             <WhatsAppIcon className="size-5" />
           </ActionLink>
@@ -128,14 +131,15 @@ export function Navbar() {
             {t.nav.quote}
           </ActionLink>
 
-          {/* En pantallas pequeñas, el botón se reduce a un icono */}
+          {/* En pantallas pequeñas, el botón se reduce a un icono. Con el menú abierto se oculta
+              (ocupando el mismo espacio, para que no se mueva el botón de cerrar) porque el panel trae el suyo */}
           <ActionLink
             variant="whatsapp"
             size="icon"
             external
             href={waLink(t.messages.default)}
             aria-label={t.nav.quote}
-            className="sm:hidden"
+            className={open ? 'invisible sm:hidden' : 'sm:hidden'}
           >
             <WhatsAppIcon className="size-5" />
           </ActionLink>
@@ -209,8 +213,8 @@ export function Navbar() {
             </ActionLink>
           </div>
 
-          {/* Idioma dentro del menú del celular */}
-          <div className="mt-6 border-t border-navy-700/60 pt-5">
+          {/* Idioma dentro del menú: solo debajo de 360 px, donde el botón compacto de la barra no cabe */}
+          <div className="mt-6 border-t border-navy-700/60 pt-5 min-[360px]:hidden">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t.nav.language}</p>
             <LanguageToggle className="mt-3" />
           </div>

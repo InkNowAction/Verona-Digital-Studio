@@ -1,25 +1,30 @@
-import { ArrowRight } from 'lucide-react'
-import { ADDON_IDS } from '../../data/addons'
+import { Check, Plus } from 'lucide-react'
+import { ADDONS } from '../../data/addons'
 import { useLanguage } from '../../i18n'
-import { waLink } from '../../lib/site'
+import { cn, waLink } from '../../lib/site'
+import { clearAddons, isAddonSelected, toggleAddon, useSelectedAddons } from '../../lib/selected-addons'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER, SectionHeading } from '../ui/Primitives'
 
 const COLUMN = 'pb-4 text-xs font-bold uppercase tracking-[0.18em] text-electric-400'
+const CHIP =
+  'rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-200'
 
 /**
  * Tabla de Add-ons. En computadora es una tabla; en celular cada fila se apila
- * como una tarjeta, sin scroll horizontal.
+ * como una tarjeta, sin scroll horizontal. Cada mejora se puede marcar, y las
+ * marcadas aparecen en el formulario de contacto.
  */
 export function Addons() {
   const { t } = useLanguage()
+  const selected = useSelectedAddons()
 
   return (
     <section
       id="addons"
       aria-labelledby="addons-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden border-y border-navy-700/60 bg-navy-900/40 py-20 sm:py-24 lg:py-32"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-navy-900/40 py-20 sm:py-24 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-[-8%] top-[-10%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />
@@ -51,52 +56,112 @@ export function Addons() {
                 <th scope="col" className={`${COLUMN} pr-6`}>
                   {t.addons.colScope}
                 </th>
-                <th scope="col" className={COLUMN}>
-                  {t.addons.colCta}
-                </th>
+                <th scope="col" className={COLUMN} />
               </tr>
             </thead>
 
             <tbody className="space-y-3 md:space-y-0">
-              {ADDON_IDS.map((id) => {
-                const addon = t.addons.items[id]
+              {ADDONS.map((addon) => {
+                const text = t.addons.items[addon.id]
+                const isSelected = isAddonSelected(addon.id)
 
                 return (
                   <tr
-                    key={id}
+                    key={addon.id}
                     className="block rounded-2xl border border-navy-700/80 bg-navy-800/70 p-5 backdrop-blur-md transition-colors duration-300 hover:border-electric-400/40 md:table-row md:rounded-none md:border-0 md:border-b md:border-navy-700/60 md:bg-transparent md:p-0 md:backdrop-blur-none"
                   >
                     <th
                       scope="row"
-                      className="block text-base font-bold tracking-tight text-white md:table-cell md:py-5 md:pr-6 md:align-middle"
+                      className="block md:table-cell md:py-5 md:pr-6 md:align-middle"
                     >
-                      {addon.title}
+                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        <span className="text-base font-bold tracking-tight text-white">{text.title}</span>
+                        {addon.price ? (
+                          <span className="rounded-full border border-electric-400/40 bg-electric-400/10 px-2.5 py-0.5 text-xs font-bold text-electric-300">
+                            {addon.price}
+                          </span>
+                        ) : null}
+                      </span>
                     </th>
                     <td className="mt-2 block max-w-xl text-sm leading-relaxed text-slate-400 md:table-cell md:py-5 md:pr-6 md:align-middle">
-                      {addon.scope}
+                      {text.scope}
                     </td>
                     <td className="mt-4 block md:table-cell md:py-5 md:text-right md:align-middle">
-                      {/* data-track-origin: registra que el clic vino de una fila de Add-ons */}
-                      <ActionLink
-                        size="sm"
-                        external
-                        href={waLink(addon.message)}
-                        data-track-origin="addon_row"
-                        className="w-full sm:w-auto"
-                      >
-                        <WhatsAppIcon className="size-4 text-whatsapp" />
-                        {t.common.quote}
-                        <ArrowRight
-                          className="size-4 text-slate-500 transition-all duration-300 ease-out group-hover/btn:translate-x-1 group-hover/btn:text-white"
-                          aria-hidden="true"
-                        />
-                      </ActionLink>
+                      <span className="flex items-center gap-2 md:justify-end">
+                        <button
+                          type="button"
+                          aria-pressed={isSelected}
+                          onClick={() => toggleAddon(addon.id)}
+                          className={cn(
+                            'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
+                            isSelected
+                              ? 'border-electric-400 bg-electric-400 text-navy-950'
+                              : 'border-navy-500 bg-white/[0.04] text-white hover:border-electric-400/60 hover:bg-electric-400/10',
+                          )}
+                        >
+                          {isSelected ? (
+                            <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
+                          ) : (
+                            <Plus className="size-4" aria-hidden="true" />
+                          )}
+                          {isSelected ? t.addons.added : t.addons.add}
+                        </button>
+                        {/* data-track-origin: registra que el clic vino de una fila de Add-ons */}
+                        <ActionLink
+                          size="icon"
+                          external
+                          href={waLink(text.message)}
+                          aria-label={t.addons.quoteOnWa}
+                          data-track-origin="addon_row"
+                          className="shrink-0"
+                        >
+                          <WhatsAppIcon className="size-4 text-whatsapp" />
+                        </ActionLink>
+                      </span>
                     </td>
                   </tr>
                 )
               })}
             </tbody>
           </table>
+        </div>
+
+        {/* Resumen de lo marcado */}
+        <div
+          data-reveal="fade"
+          className="mt-6 rounded-2xl border border-navy-700/80 bg-navy-950/40 p-5 sm:p-6"
+        >
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">
+            {t.addons.selectedLead}
+          </p>
+          {selected.length > 0 ? (
+            <>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {selected.map((id) => (
+                  <li key={id} className={CHIP}>
+                    {t.addons.items[id].title}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href="#contacto"
+                  className="rounded-full text-sm font-bold text-electric-400 outline-none underline underline-offset-4 hover:text-electric-300 focus-visible:ring-2 focus-visible:ring-electric-400"
+                >
+                  {t.addons.toForm}
+                </a>
+                <button
+                  type="button"
+                  onClick={clearAddons}
+                  className="cursor-pointer rounded text-sm font-semibold text-slate-400 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400"
+                >
+                  {t.addons.clear}
+                </button>
+              </div>
+            </>
+          ) : (
+            <p className="mt-3 text-sm text-slate-400">{t.addons.selectedNone}</p>
+          )}
         </div>
       </div>
     </section>

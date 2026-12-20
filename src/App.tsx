@@ -10,11 +10,14 @@ import { Demos } from './components/sections/Demos'
 import { Faq } from './components/sections/Faq'
 import { Guarantees } from './components/sections/Guarantees'
 import { Hero } from './components/sections/Hero'
+import { Metrics } from './components/sections/Metrics'
+import { Packages } from './components/sections/Packages'
 import { Plans } from './components/sections/Plans'
 import { Portfolio } from './components/sections/Portfolio'
 import { Process } from './components/sections/Process'
 import { Reasons } from './components/sections/Reasons'
 import { Services } from './components/sections/Services'
+import { Testimonials } from './components/sections/Testimonials'
 import { useClickTracking } from './hooks/useClickTracking'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 import { LanguageProvider, useLanguage } from './i18n'
@@ -48,9 +51,12 @@ function Landing() {
         <Portfolio />
         <Demos />
         <Process />
-        <Plans />
+        <Packages />
         <Guarantees />
         <Addons />
+        <Plans />
+        <Metrics />
+        <Testimonials />
         <Faq />
         <Contact />
       </main>

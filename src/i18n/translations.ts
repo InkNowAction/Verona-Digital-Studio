@@ -6,27 +6,35 @@
  *  para que sean fáciles de editar (src/i18n/parts/):
  *    inicio.ts                  pestaña, menú, portada, formulario corto, razones
  *    servicios.ts               las 6 tarjetas de Servicios
+ *    paquetes.ts                paquetes de sitio web con sus límites
  *    portafolio.ts              proyecto real y tarjetas del Portafolio
  *    demos.ts                   las 6 demos
  *    proceso-planes.ts          "Cómo trabajamos" y Planes y Google Ads
- *    garantias-addons.ts        Propiedad y garantías y la tabla de Add-ons
+ *    garantias.ts               franja de sellos de confianza
+ *    addons.ts                  tabla de Add-ons
+ *    prueba-social.ts           métricas y testimonios (van datos reales)
  *    faq-contacto.ts            Preguntas frecuentes, Contacto, formulario, pie
  *    gracias-cookies.ts         página de gracias y aviso de cookies
  *    legal-privacidad-cookies.ts / legal-accesibilidad-sms.ts   páginas legales
  *
  *  Para cambiar un texto: edítalo en `es` y también su pareja en `en`.
  *  Si falta una clave en `en`, TypeScript marca error al compilar.
+ *
+ *  Los precios y lo que no es texto están en src/data/ (paquetes.ts, addons.ts…).
  * ═══════════════════════════════════════════════════════════════════════════
  */
+import { addons } from './parts/addons'
 import { demos } from './parts/demos'
 import { faqContacto } from './parts/faq-contacto'
 import { graciasCookies } from './parts/gracias-cookies'
-import { garantiasAddons } from './parts/garantias-addons'
+import { garantias } from './parts/garantias'
 import { inicio } from './parts/inicio'
 import { legalAccesibilidadSms } from './parts/legal-accesibilidad-sms'
 import { legalPrivacidadCookies } from './parts/legal-privacidad-cookies'
+import { paquetes } from './parts/paquetes'
 import { portafolio } from './parts/portafolio'
 import { procesoPlanes } from './parts/proceso-planes'
+import { pruebaSocial } from './parts/prueba-social'
 import { servicios } from './parts/servicios'
 
 export type Language = 'es' | 'en'
@@ -38,10 +46,14 @@ const legalEn: typeof legalEs = { ...legalPrivacidadCookies.en, ...legalAccesibi
 export const es = {
   ...inicio.es,
   services: servicios.es,
+  packages: paquetes.es,
   portfolio: portafolio.es,
   demos: demos.es,
   ...procesoPlanes.es,
-  ...garantiasAddons.es,
+  guarantees: garantias.es,
+  addons: addons.es,
+  metrics: pruebaSocial.es.metrics,
+  testimonials: pruebaSocial.es.testimonials,
   ...faqContacto.es,
   gracias: graciasCookies.es.gracias,
   cookieConsent: graciasCookies.es.cookieConsent,
@@ -54,10 +66,14 @@ export type Dictionary = typeof es
 export const en: Dictionary = {
   ...inicio.en,
   services: servicios.en,
+  packages: paquetes.en,
   portfolio: portafolio.en,
   demos: demos.en,
   ...procesoPlanes.en,
-  ...garantiasAddons.en,
+  guarantees: garantias.en,
+  addons: addons.en,
+  metrics: pruebaSocial.en.metrics,
+  testimonials: pruebaSocial.en.testimonials,
   ...faqContacto.en,
   gracias: graciasCookies.en.gracias,
   cookieConsent: graciasCookies.en.cookieConsent,

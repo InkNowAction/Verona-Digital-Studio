@@ -8,7 +8,7 @@ export const inicio = {
       lang: 'es',
       title: 'Verona Digital Studio | Creación de Sitios Web y Sistemas Digitales en Tampa Bay, FL',
       description:
-        'Agencia digital en Tampa Bay, FL: páginas web, tiendas online, catálogos, sistemas de gestión y automatizaciones con WhatsApp. Escríbenos al 813-593-7504.',
+        'Agencia digital en Tampa Bay, FL: páginas web 100% mobile-first, tiendas online, catálogos, sistemas de gestión y automatizaciones con WhatsApp. Escríbenos al 813-593-7504.',
     },
     common: {
       quote: 'Cotizar',
@@ -41,6 +41,7 @@ export const inicio = {
     hero: {
       badge: 'Agencia digital · Tampa Bay, Florida',
       subtitle: 'Creación de Sitios Web & Sistemas Digitales',
+      mobileFirst: 'Sitios 100% mobile-first, hechos para cargar rápido y convertir desde el celular.',
       servicesLabel: 'Servicios principales',
       services: [
         'Webs Informativas',
@@ -101,7 +102,7 @@ export const inicio = {
       lang: 'en',
       title: 'Verona Digital Studio | Website Design & Digital Systems in Tampa Bay, FL',
       description:
-        'Digital agency in Tampa Bay, FL: websites, online stores, catalogs, management systems and WhatsApp automations. Text us at 813-593-7504.',
+        'Digital agency in Tampa Bay, FL: 100% mobile-first websites, online stores, catalogs, management systems and WhatsApp automations. Text us at 813-593-7504.',
     },
     common: {
       quote: 'Get a quote',
@@ -134,6 +135,7 @@ export const inicio = {
     hero: {
       badge: 'Digital agency · Tampa Bay, Florida',
       subtitle: 'Website Design & Digital Systems',
+      mobileFirst: '100% mobile-first sites, built to load fast and convert on phones.',
       servicesLabel: 'Main services',
       services: [
         'Informational Websites',

@@ -15,6 +15,8 @@ export const addons = {
     added: 'Agregado',
     quoteOnWa: 'Cotizar esta mejora por WhatsApp',
     selectedLead: 'Para tu cotización:',
+    selectedNone: 'Todavía no has marcado ninguna mejora.',
+    toForm: 'Pídelas en tu cotización',
     clear: 'Quitar todas',
     items: {
       'entrega-expres': {
@@ -82,6 +84,8 @@ export const addons = {
     added: 'Added',
     quoteOnWa: 'Get a quote for this upgrade on WhatsApp',
     selectedLead: 'For your quote:',
+    selectedNone: 'You have not selected any upgrades yet.',
+    toForm: 'Ask for them in your quote',
     clear: 'Remove all',
     items: {
       'entrega-expres': {

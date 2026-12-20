@@ -1,15 +1,15 @@
-import { CreditCard, KeyRound, Target, TrendingUp, type LucideIcon } from 'lucide-react'
-import type { GuaranteeId } from '../i18n/parts/garantias-addons'
+import { KeyRound, PenTool, ShieldCheck, Zap, type LucideIcon } from 'lucide-react'
+import type { GuaranteeId } from '../i18n/parts/garantias'
 
 export interface Guarantee {
   id: GuaranteeId
   icon: LucideIcon
 }
 
-/** Propiedad y garantías. Los textos están en src/i18n/parts/garantias-addons.ts. */
+/** Los 4 sellos de la franja "Propiedad y garantías". Sus textos están en src/i18n/parts/garantias.ts. */
 export const GUARANTEES: readonly Guarantee[] = [
-  { id: 'dominio-y-codigo', icon: KeyRound },
-  { id: 'cuentas-directas', icon: CreditCard },
-  { id: 'ruta-de-mejora', icon: TrendingUp },
-  { id: 'enfoque-en-resultados', icon: Target },
+  { id: 'tuyo', icon: KeyRound },
+  { id: 'diseno', icon: PenTool },
+  { id: 'rapido', icon: Zap },
+  { id: 'transparente', icon: ShieldCheck },
 ]

@@ -1,61 +1,44 @@
-import { GUARANTEES, type Guarantee } from '../../data/guarantees'
+import { GUARANTEES } from '../../data/guarantees'
 import { useLanguage } from '../../i18n'
 import { revealDelay } from '../../lib/ui'
-import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
 
-function GuaranteeCard({ guarantee, index }: { guarantee: Guarantee; index: number }) {
-  const { t } = useLanguage()
-  const Icon = guarantee.icon
-  const text = t.guarantees.items[guarantee.id]
+/**
+ * Líneas divisorias de la franja: 2 columnas en móvil y tablet, 4 en escritorio.
+ * Con 2 columnas, las de la derecha llevan borde izquierdo y las dos últimas
+ * además borde superior. Con 4 columnas, solo borde izquierdo (salvo la primera).
+ */
+const CELL_BORDERS =
+  'border-navy-700/60 max-lg:[&:nth-child(even)]:border-l max-lg:[&:nth-child(n+3)]:border-t lg:border-l lg:first:border-l-0'
 
-  return (
-    <GlassCard
-      data-reveal=""
-      style={revealDelay((index % 4) * 90)}
-      className="group h-full rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-electric-400/40 hover:shadow-[0_28px_60px_-28px_rgba(0,212,255,0.5)] sm:p-7"
-    >
-      <span className="grid size-[52px] place-items-center rounded-xl bg-electric-400/10 text-electric-400 ring-1 ring-electric-400/25 ring-inset shadow-[0_0_28px_-6px_rgba(0,212,255,0.6)] transition-colors duration-300 group-hover:bg-electric-400/15">
-        <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-      </span>
-      <h3 className="mt-6 text-xl font-bold tracking-tight text-white">{text.title}</h3>
-      <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
-    </GlassCard>
-  )
-}
-
-/** Propiedad y garantías: reglas claras sobre lo que es del cliente. */
+/** Franja de sellos de confianza, justo debajo de los paquetes. */
 export function Guarantees() {
   const { t } = useLanguage()
 
   return (
-    <section
-      id="garantias"
-      aria-labelledby="garantias-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden py-20 sm:py-24 lg:py-32"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[-10%] top-[-10%] size-[520px] rounded-full bg-electric-400/[0.07] blur-[150px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] size-[480px] rounded-full bg-sky-600/[0.08] blur-[140px]" />
-      </div>
+    <section id="garantias" aria-label={t.guarantees.label} className="relative isolate border-y border-navy-700/60">
+      <dl className="mx-auto grid w-full max-w-7xl grid-cols-2 lg:grid-cols-4">
+        {GUARANTEES.map((guarantee, index) => {
+          const Icon = guarantee.icon
+          const text = t.guarantees.items[guarantee.id]
 
-      <div className={CONTAINER}>
-        <SectionHeading
-          id="garantias-titulo"
-          eyebrow={t.guarantees.eyebrow}
-          title={
-            <>
-              {t.guarantees.titleA} <span className="text-gradient">{t.guarantees.titleB}</span>
-            </>
-          }
-          lead={t.guarantees.lead}
-        />
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
-          {GUARANTEES.map((guarantee, index) => (
-            <GuaranteeCard key={guarantee.id} guarantee={guarantee} index={index} />
-          ))}
-        </div>
-      </div>
+          return (
+            <div
+              key={guarantee.id}
+              data-reveal="fade"
+              style={revealDelay(index * 80)}
+              className={`flex flex-col gap-3 px-4 py-6 sm:flex-row sm:items-start sm:gap-4 sm:px-7 sm:py-7 ${CELL_BORDERS}`}
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-electric-400/10 text-electric-400 ring-1 ring-electric-400/25 ring-inset">
+                <Icon className="size-[22px]" strokeWidth={1.75} aria-hidden="true" />
+              </span>
+              <div>
+                <dt className="text-[15px] font-bold leading-snug text-white">{text.title}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-slate-400">{text.description}</dd>
+              </div>
+            </div>
+          )
+        })}
+      </dl>
     </section>
   )
 }

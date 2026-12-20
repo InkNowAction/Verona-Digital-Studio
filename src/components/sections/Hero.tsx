@@ -54,6 +54,11 @@ export function Hero() {
             {t.hero.subtitle}
           </p>
 
+          {/* Enfoque mobile-first, dicho de forma explícita */}
+          <p className="animate-rise order-2 mt-2 text-[15px] font-semibold text-slate-300 [animation-delay:200ms]">
+            {t.hero.mobileFirst}
+          </p>
+
           {/* Llamadas a la acción */}
           <div className="animate-rise order-3 mt-4 flex flex-col gap-3 [animation-delay:320ms] sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:order-4">
             {/* Botón principal: WhatsApp + teléfono */}
