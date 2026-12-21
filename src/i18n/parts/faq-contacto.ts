@@ -70,6 +70,7 @@ export const faqContacto = {
         service: 'Elige el servicio que te interesa.',
       },
       submit: 'Enviar por WhatsApp',
+      honeypot: 'No escribas nada en este campo',
       readyNote: (phone: string) =>
         `Al enviar se abrirá WhatsApp (${phone}) con tu mensaje ya escrito.`,
       sentNote:
@@ -166,6 +167,7 @@ export const faqContacto = {
         service: 'Choose the service you are interested in.',
       },
       submit: 'Send via WhatsApp',
+      honeypot: 'Do not type anything in this field',
       readyNote: (phone: string) => `When you send, WhatsApp (${phone}) will open with your message already written.`,
       sentNote: 'WhatsApp opened in a new tab with your message ready. Press "Send" so we receive it.',
       message: {

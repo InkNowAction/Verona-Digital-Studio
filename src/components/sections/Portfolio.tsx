@@ -37,7 +37,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
       className="overflow-hidden rounded-3xl bg-navy-800/80 backdrop-blur-md lg:grid lg:grid-cols-12"
     >
       {/* Datos del proyecto */}
-      <div className="flex flex-col p-6 sm:p-9 lg:col-span-5 lg:p-11">
+      <div className="flex min-w-0 flex-col p-6 sm:p-9 lg:col-span-5 lg:p-11">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-whatsapp/30 bg-whatsapp/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-whatsapp">
             <span className="relative flex size-2">
@@ -66,7 +66,9 @@ function FeaturedProject({ project }: { project: LiveProject }) {
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+        {/* mt-auto: los botones quedan al pie de la columna. flex-wrap: si no caben los dos en una
+            fila, el segundo baja en vez de invadir la columna de las capturas. */}
+        <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:flex-wrap lg:flex-col xl:flex-row">
           <ActionLink variant="primary" external href={project.url}>
             <ExternalLink className="size-4" aria-hidden="true" />
             {text.visit}
@@ -79,7 +81,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
       </div>
 
       {/* Capturas del proyecto */}
-      <div className="relative flex items-center border-t border-navy-700/60 bg-linear-to-br from-navy-900/80 to-navy-950/40 px-5 pb-24 pt-6 sm:px-8 sm:pb-28 sm:pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:px-10">
+      <div className="relative flex min-w-0 items-center border-t border-navy-700/60 bg-linear-to-br from-navy-900/80 to-navy-950/40 px-5 pb-24 pt-6 sm:px-8 sm:pb-28 sm:pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:px-10">
         <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0 opacity-70" />
 
         <div className="relative mx-auto w-full max-w-[640px]">
@@ -136,7 +138,7 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
     <GlassCard
       data-reveal=""
       style={revealDelay(index * 100)}
-      className="flex items-center gap-4 rounded-2xl bg-navy-800/80 p-4 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-electric-400/40 sm:gap-5 sm:p-5"
+      className="flex min-w-0 items-center gap-4 rounded-2xl bg-navy-800/80 p-4 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-electric-400/40 sm:gap-5 sm:p-5"
     >
       <div className="aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-lg ring-1 ring-navy-600 sm:w-[124px]">
         {demo.image ? (
@@ -168,10 +170,10 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
         <p className="mt-0.5 text-sm text-slate-400">{text.niche}</p>
         <ActionLink
           variant="ghost"
-          size="sm"
+          size="link"
           external={hasUrl}
           href={hasUrl ? demo.url : waLink(t.demos.requestMessage(text.title))}
-          className="-ml-4 mt-2 text-electric-400 hover:bg-electric-400/10 hover:text-electric-300"
+          className="mt-2 text-electric-400 hover:bg-electric-400/10 hover:text-electric-300"
         >
           {hasUrl ? t.portfolio.open : t.portfolio.request}
           <ArrowRight className="size-4" aria-hidden="true" />
@@ -236,7 +238,7 @@ export function Portfolio() {
                 data-reveal=""
                 style={revealDelay(highlightedDemos.length * 100)}
                 className={cn(
-                  'group relative flex flex-col gap-6 rounded-2xl border border-dashed border-navy-500 bg-navy-800/40 p-4 outline-none transition-colors duration-300 hover:border-electric-400/50 focus-visible:ring-2 focus-visible:ring-electric-400 sm:justify-between sm:p-5 lg:justify-between',
+                  'group relative flex min-w-0 flex-col gap-6 rounded-2xl border border-dashed border-navy-500 bg-navy-800/40 p-4 outline-none transition-colors duration-300 hover:border-electric-400/50 focus-visible:ring-2 focus-visible:ring-electric-400 sm:justify-between sm:p-5 lg:justify-between',
                   layout.container,
                 )}
               >

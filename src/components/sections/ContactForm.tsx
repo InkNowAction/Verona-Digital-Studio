@@ -78,6 +78,8 @@ export function ContactForm() {
   const { t } = useLanguage()
   const text = t.contactForm
   const [values, setValues] = useState<FormValues>(EMPTY_VALUES)
+  // Campo trampa: debe seguir vacío. Si trae texto, quien rellenó el formulario es un robot.
+  const [trap, setTrap] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [sent, setSent] = useState(false)
   // Mejoras marcadas en la tabla de Add-ons: se muestran y se incluyen en el mensaje.
@@ -116,6 +118,9 @@ export function ContactForm() {
 
   /** Marca el intento y devuelve si el formulario es válido. */
   const trySend = (): boolean => {
+    // Campo trampa con contenido: no se marca el intento ni se abre WhatsApp. Sin avisos, para no
+    // delatar dónde está la trampa.
+    if (trap.trim() !== '') return false
     setAttempted(true)
     if (!isValid) return false
     setSent(true)
@@ -244,12 +249,27 @@ export function ContactForm() {
         </div>
       ) : null}
 
+      {/* Campo trampa contra robots. Invisible para las personas; los lectores de pantalla sí lo
+          encuentran y su etiqueta pide dejarlo vacío. Fuera del recorrido con Tab y del autocompletado. */}
+      <div className="sr-only">
+        <label htmlFor="contacto-sitio-web">{text.honeypot}</label>
+        <input
+          id="contacto-sitio-web"
+          name="website"
+          type="text"
+          autoComplete="off"
+          tabIndex={-1}
+          value={trap}
+          onChange={(event) => setTrap(event.target.value)}
+        />
+      </div>
+
       {/* Con datos incompletos el enlace no lleva a WhatsApp (tampoco con clic central o derecho). */}
       <ActionLink
         variant="whatsapp"
         size="lg"
         external
-        href={isValid ? waLink(buildMessage(values)) : '#contacto'}
+        href={isValid && trap.trim() === '' ? waLink(buildMessage(values)) : '#contacto'}
         onClick={onClickSend}
         className="mt-1 w-full"
       >

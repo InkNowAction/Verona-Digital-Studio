@@ -19,7 +19,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
     <GlassCard
       data-reveal=""
       style={revealDelay((index % 3) * 90)}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-electric-400/40 hover:shadow-[0_28px_60px_-28px_rgba(0,212,255,0.5)]"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-electric-400/40 hover:shadow-[0_28px_60px_-28px_rgba(0,212,255,0.5)]"
     >
       {/* Vista previa dentro de una ventana de navegador */}
       <div className="bg-linear-to-b from-navy-900/90 to-navy-900/30 px-4 pt-5 sm:px-5 sm:pt-6">
@@ -83,9 +83,11 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
           ))}
         </ul>
 
-        <div className="mt-auto flex items-center gap-3 pt-7">
+        {/* flex-wrap + flex-auto: si los dos botones no caben en el ancho de la tarjeta, el segundo
+            baja a su propia fila (a todo el ancho) en vez de salirse de la tarjeta. */}
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-7">
           {hasUrl ? (
-            <ActionLink variant="primary" external href={demo.url} className="flex-1">
+            <ActionLink variant="primary" external href={demo.url} className="flex-auto">
               <ExternalLink className="size-4" aria-hidden="true" />
               {t.demos.open}
             </ActionLink>
@@ -95,7 +97,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
               {t.demos.request}
             </ActionLink>
           )}
-          <ActionLink external href={waLink(t.demos.quoteMessage(text.title))}>
+          <ActionLink external href={waLink(t.demos.quoteMessage(text.title))} className="flex-auto">
             {t.common.quote}
             <ArrowRight
               className="size-4 text-slate-500 transition-all duration-300 ease-out group-hover/btn:translate-x-1 group-hover/btn:text-white"

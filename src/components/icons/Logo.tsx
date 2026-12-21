@@ -1,33 +1,7 @@
 import { cn } from '../../lib/site'
-import { useUid } from '../../lib/ui'
 // Logo de Verona Digital Studio: la animación (video corto en bucle) y la imagen fija de respaldo.
 import logoAnimado from '../Logo/logo gif.mp4'
 import logoFijo from '../Logo/logo.jpeg'
-
-/** Icono de marca: una "V" sobre un cuadrado con degradado cian. */
-export function LogoMark({ className }: { className?: string }) {
-  const gradientId = useUid('vds-logo')
-
-  return (
-    <svg viewBox="0 0 48 48" className={cn('shrink-0', className)} aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#00D4FF" />
-          <stop offset="1" stopColor="#38BDF8" />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="12" fill={`url(#${gradientId})`} />
-      <path
-        d="M14 15 24 33.5 34 15"
-        fill="none"
-        stroke="#060D1A"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
 
 /**
  * El video y la imagen traen la "V" arriba y el nombre debajo. Aquí se recortan para mostrar

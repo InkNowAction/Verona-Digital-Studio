@@ -30,9 +30,10 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
       data-reveal=""
       style={revealDelay((index % 3) * 110)}
       className={cn(
-        'group relative flex h-full flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 sm:p-7',
+        // min-w-0: sin esto una etiqueta larga obliga a la columna a crecer y la tarjeta sale de la pantalla.
+        'group relative flex h-full min-w-0 flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 sm:p-7',
         plan.recommended
-          ? 'order-first border-electric-400/60 shadow-[0_0_70px_-28px_rgba(0,212,255,0.8)] hover:border-electric-400 lg:order-none lg:-my-3 lg:py-9'
+          ? 'order-first border-electric-400/60 shadow-[0_0_70px_-28px_rgba(0,212,255,0.8)] hover:border-electric-400 lg:order-none'
           : 'hover:border-electric-400/40 hover:shadow-[0_28px_60px_-28px_rgba(0,212,255,0.5)]',
       )}
     >
@@ -138,7 +139,7 @@ export function Plans() {
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-electric-400/15 text-electric-300 ring-1 ring-electric-400/30 ring-inset">
             <Info className="size-5" strokeWidth={2} aria-hidden="true" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h3 className="text-base font-bold text-white">{t.plans.noteTitle}</h3>
             <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-slate-300">
               {renderNote(t.plans.noteText)}
