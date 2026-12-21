@@ -79,7 +79,7 @@ export const procesoPlanes = {
       },
       noteTitle: 'Sobre el presupuesto de anuncios',
       noteText:
-        'El presupuesto en anuncios ($300–$1,000+ al mes) lo pagas directamente a Google con tu propia tarjeta en ads.google.com. Nunca lo cobramos junto con nuestros honorarios ni usamos la tarjeta de la agencia.',
+        'El presupuesto de anuncios ($300–$1,000+ al mes) se paga directamente a Google en ads.google.com y se mantiene separado de nuestros honorarios.',
       nichesLabel: 'Especialistas en negocios locales:',
       nichesLabelAria: 'Negocios que atendemos',
       niches: ['Salones', 'Barberías', 'Auto Detailing', 'Contratistas', 'Remodelaciones', 'HVAC'],
@@ -164,7 +164,7 @@ export const procesoPlanes = {
       },
       noteTitle: 'About the ad budget',
       noteText:
-        "The ad budget ($300–$1,000+ per month) is paid by you directly to Google with your own card at ads.google.com. We never charge it together with our fees, and we never use the agency's card.",
+        'The ad budget ($300–$1,000+ per month) is paid directly to Google at ads.google.com and remains separate from our fees.',
       nichesLabel: 'We specialize in local businesses:',
       nichesLabelAria: 'Industries we serve',
       niches: ['Salons', 'Barbershops', 'Auto Detailing', 'Contractors', 'Home Remodeling', 'HVAC'],

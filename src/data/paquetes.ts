@@ -20,8 +20,8 @@ export interface SitePackage {
  *   Ajusta cada cifra a tu tarifa real antes de publicar. "Custom" se cotiza a medida.
  */
 export const PACKAGES: readonly SitePackage[] = [
-  { id: 'starter', icon: Rocket, price: '$499' },
-  { id: 'growth', icon: Sparkles, price: '$1,290', anchorPrice: '', popular: true },
-  { id: 'ecommerce', icon: ShoppingCart, price: '$2,490' },
+  { id: 'starter', icon: Rocket, price: '$399' },
+  { id: 'growth', icon: Sparkles, price: '$899', anchorPrice: '', popular: true },
+  { id: 'ecommerce', icon: ShoppingCart, price: '$1,899' },
   { id: 'custom', icon: Blocks, price: '' },
 ]

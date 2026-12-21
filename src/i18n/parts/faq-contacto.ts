@@ -21,7 +21,7 @@ export const faqContacto = {
         'presupuesto-google-ads': {
           question: '¿Cómo funciona el presupuesto de Google Ads?',
           answer:
-            'El presupuesto de anuncios (de $300 a $1,000 o más al mes) lo pagas tú directamente a Google con tu propia tarjeta en ads.google.com. Nosotros solo cobramos nuestro trabajo: nunca cobramos ese dinero ni usamos la tarjeta de la agencia.',
+            'El presupuesto de anuncios ($300–$1,000+ al mes) se paga directamente a Google en ads.google.com y se mantiene separado de nuestros honorarios.',
         },
         'tiempo-de-entrega': {
           question: '¿Cuánto tarda en salir al aire una landing o un sitio?',
@@ -118,7 +118,7 @@ export const faqContacto = {
         'presupuesto-google-ads': {
           question: 'How does the Google Ads budget work?',
           answer:
-            'The ad budget (from $300 to $1,000 or more per month) is paid by you directly to Google with your own card at ads.google.com. We only charge for our work: we never charge that money or use the agency card.',
+            'The ad budget ($300–$1,000+ per month) is paid directly to Google at ads.google.com and remains separate from our fees.',
         },
         'tiempo-de-entrega': {
           question: 'How long does it take for a landing page or website to go live?',

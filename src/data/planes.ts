@@ -16,7 +16,7 @@ export interface Plan {
 }
 
 export const PLANS: readonly Plan[] = [
-  { id: 'setup-inicial', price: '$300 – $600', icon: Rocket },
+  { id: 'setup-inicial', price: '$200 – $400', icon: Rocket },
   { id: 'combo-web-ads', price: 'Personalizado', icon: Sparkles, recommended: true },
-  { id: 'manejo-mensual', price: '$350 – $600', icon: RefreshCw },
+  { id: 'manejo-mensual', price: '$150 – $300', icon: RefreshCw },
 ]
