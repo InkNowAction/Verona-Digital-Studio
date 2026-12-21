@@ -29,22 +29,11 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
           className="rounded-b-none border-b-0"
         >
           <div className="relative aspect-[16/10] overflow-hidden">
-            {demo.image ? (
-              <img
-                src={demo.image}
-                alt={t.demos.previewAlt(text.title)}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-            ) : (
-              <DemoPreview
-                accent={demo.accent}
-                icon={demo.icon}
-                layout={demo.layout}
-                className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-            )}
+            <DemoPreview
+              imageSrc={demo.image}
+              alt={t.demos.previewAlt(text.title)}
+              className="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            />
           </div>
         </BrowserFrame>
       </div>

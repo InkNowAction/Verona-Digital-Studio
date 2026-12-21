@@ -141,19 +141,11 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
       className="flex min-w-0 items-center gap-4 rounded-2xl bg-navy-800/80 p-4 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-electric-400/40 sm:gap-5 sm:p-5"
     >
       <div className="aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-lg ring-1 ring-navy-600 sm:w-[124px]">
-        {demo.image ? (
-          <img
-            src={demo.image}
-            alt={t.demos.previewAlt(text.title)}
-            width={320}
-            height={240}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover object-top"
-          />
-        ) : (
-          <DemoPreview accent={demo.accent} icon={demo.icon} layout={demo.layout} className="size-full" />
-        )}
+        <DemoPreview
+          imageSrc={demo.image}
+          alt={t.demos.previewAlt(text.title)}
+          className="size-full"
+        />
       </div>
 
       <div className="min-w-0 flex-1">
