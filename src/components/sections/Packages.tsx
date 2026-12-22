@@ -19,21 +19,18 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
   return (
     <GlassCard
       data-reveal=""
+      lift
+      accent={pkg.popular}
       style={revealDelay((index % 2) * 110)}
-      className={cn(
-        'group relative flex h-full flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 sm:p-8',
-        pkg.popular
-          ? 'border-electric-400/60 shadow-[0_0_70px_-28px_rgba(0,212,255,0.8)] hover:border-electric-400'
-          : 'hover:border-electric-400/40 hover:shadow-[0_28px_60px_-28px_rgba(0,212,255,0.5)]',
-      )}
+      className="group relative flex h-full flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md sm:p-8"
     >
       <div className="flex items-start justify-between gap-3">
         <span
           className={cn(
             ICON_BOX,
             pkg.popular
-              ? 'bg-electric-400 text-navy-950 ring-electric-300/60 shadow-[0_0_32px_-6px_rgba(0,212,255,0.8)]'
-              : 'bg-electric-400/10 text-electric-400 ring-electric-400/25 shadow-[0_0_28px_-6px_rgba(0,212,255,0.6)] transition-colors duration-300 group-hover:bg-electric-400/15',
+              ? 'bg-electric-400 text-navy-950 ring-electric-300/60 shadow-[0_0_24px_-8px_rgba(0,212,255,0.55)]'
+              : 'bg-electric-400/10 text-electric-400 ring-electric-400/25 transition-colors duration-300 group-hover:bg-electric-400/15',
           )}
         >
           <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
@@ -52,9 +49,9 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
       {/* Precio: el de referencia (si lo hay) se muestra tachado */}
       <p className="mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         {pkg.anchorPrice ? (
-          <span className="text-lg font-bold text-slate-500 line-through">{pkg.anchorPrice}</span>
+          <span className="text-lg font-bold text-slate-500 line-through tabular-nums">{pkg.anchorPrice}</span>
         ) : null}
-        <span className="text-3xl font-extrabold tracking-tight text-white">{price}</span>
+        <span className="text-3xl font-extrabold tracking-tight text-white tabular-nums">{price}</span>
       </p>
       <p className="mt-3 inline-flex rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-300">
         {text.limit}

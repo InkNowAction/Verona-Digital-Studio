@@ -15,8 +15,9 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
   return (
     <GlassCard
       data-reveal=""
+      lift
       style={revealDelay((index % 3) * 90)}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:border-electric-400/40 hover:shadow-[0_28px_60px_-28px_rgba(0,212,255,0.5)]"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
     >
       <div className="flex items-start justify-between p-6 pb-0 sm:p-7 sm:pb-0">
         <span className="grid size-[52px] place-items-center rounded-xl bg-electric-400/10 text-electric-400 ring-1 ring-electric-400/25 ring-inset shadow-[0_0_28px_-6px_rgba(0,212,255,0.6)] transition-colors duration-300 group-hover:bg-electric-400/15">

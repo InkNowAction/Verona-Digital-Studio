@@ -51,7 +51,7 @@ export function Process() {
                 <div
                   data-reveal=""
                   style={revealDelay(index * 130)}
-                  className="edge group relative flex h-full flex-col rounded-2xl border border-navy-700 bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-electric-400/40 sm:p-8"
+                  className="edge group relative flex h-full flex-col rounded-2xl border border-white/10 bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.8)] sm:p-8"
                 >
                   <div className="flex items-start justify-between">
                     <span className="grid size-[52px] place-items-center rounded-xl bg-electric-400/10 text-electric-400 ring-1 ring-electric-400/25 ring-inset transition-colors duration-300 group-hover:bg-electric-400/15">

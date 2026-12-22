@@ -53,7 +53,7 @@ export function Faq() {
                   'rounded-2xl border transition-colors duration-300',
                   isOpen
                     ? 'border-electric-400/40 bg-navy-800/80'
-                    : 'border-navy-700/70 bg-navy-800/50 hover:border-navy-500',
+                    : 'border-white/10 bg-navy-800/50 hover:border-white/25',
                 )}
               >
                 <h3>

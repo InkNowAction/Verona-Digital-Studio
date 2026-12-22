@@ -70,7 +70,7 @@ export function LeadForm() {
       id="formulario-rapido"
       noValidate
       onSubmit={onSubmit}
-      className="rounded-2xl border border-navy-700/80 bg-navy-800/70 p-4 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.95)] backdrop-blur-md"
+      className="rounded-2xl border border-white/10 bg-navy-800/70 p-4 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.95)] backdrop-blur-md"
     >
       <p className="text-sm font-semibold text-white">
         {t.leadForm.heading1}{' '}

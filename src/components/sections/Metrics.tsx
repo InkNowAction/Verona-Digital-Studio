@@ -20,7 +20,7 @@ export function Metrics() {
       <dl className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-center gap-x-14 gap-y-6 px-5 py-10 sm:px-8">
         {items.map((item) => (
           <div key={item.label} className="flex flex-col text-center">
-            <dd className="order-1 text-4xl font-extrabold leading-none tracking-tight text-white sm:text-5xl">
+            <dd className="order-1 text-4xl font-extrabold leading-none tracking-tight text-white tabular-nums sm:text-5xl">
               {item.value}
             </dd>
             <dt className="order-2 mt-2 text-sm font-semibold text-slate-400">{item.label}</dt>

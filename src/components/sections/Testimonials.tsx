@@ -41,8 +41,9 @@ export function Testimonials() {
             <li key={index} className="h-full">
               <GlassCard
                 data-reveal=""
+                lift
                 style={revealDelay((index % 3) * 90)}
-                className="flex h-full flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-electric-400/40 sm:p-7"
+                className="flex h-full flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md sm:p-7"
               >
                 <Quote className="size-7 text-electric-400" aria-hidden="true" />
                 <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-slate-200">

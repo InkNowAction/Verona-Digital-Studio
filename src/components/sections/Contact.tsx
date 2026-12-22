@@ -88,7 +88,7 @@ export function Contact() {
             </div>
 
             {/* Formulario */}
-            <div className="rounded-2xl border border-navy-700 bg-navy-950/70 p-6 sm:p-8">
+            <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-6 sm:p-8">
               <h3 className="text-xl font-bold tracking-tight text-white">{t.contact.formTitle}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{t.contact.formLead}</p>
               <ContactForm />

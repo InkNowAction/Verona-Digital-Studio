@@ -45,7 +45,7 @@ export function Addons() {
 
         <div
           data-reveal="fade"
-          className="mt-12 rounded-2xl border border-navy-700/80 bg-navy-950/40 p-3 sm:p-5 lg:mt-16 lg:p-6"
+          className="mt-12 rounded-2xl border border-white/10 bg-navy-950/40 p-3 sm:p-5 lg:mt-16 lg:p-6"
         >
           <table className="w-full border-separate border-spacing-0 text-left">
             <thead className="hidden md:table-header-group">
@@ -68,7 +68,7 @@ export function Addons() {
                 return (
                   <tr
                     key={addon.id}
-                    className="block rounded-2xl border border-navy-700/80 bg-navy-800/70 p-5 backdrop-blur-md transition-colors duration-300 hover:border-electric-400/40 md:table-row md:rounded-none md:border-0 md:border-b md:border-navy-700/60 md:bg-transparent md:p-0 md:backdrop-blur-none"
+                    className="block rounded-2xl border border-white/10 bg-navy-800/70 p-5 backdrop-blur-md transition-colors duration-300 hover:border-white/20 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-0 md:backdrop-blur-none"
                   >
                     <th
                       scope="row"
@@ -77,7 +77,7 @@ export function Addons() {
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                         <span className="text-base font-bold tracking-tight text-white">{text.title}</span>
                         {addon.price ? (
-                          <span className="rounded-full border border-electric-400/40 bg-electric-400/10 px-2.5 py-0.5 text-xs font-bold text-electric-300">
+                          <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-bold text-slate-200 tabular-nums">
                             {addon.price}
                           </span>
                         ) : null}
@@ -96,7 +96,7 @@ export function Addons() {
                             'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
                             isSelected
                               ? 'border-electric-400 bg-electric-400 text-navy-950'
-                              : 'border-navy-500 bg-white/[0.04] text-white hover:border-electric-400/60 hover:bg-electric-400/10',
+                              : 'border-white/20 bg-white/[0.04] text-white hover:border-white/35 hover:bg-white/[0.07]',
                           )}
                         >
                           {isSelected ? (
@@ -129,7 +129,7 @@ export function Addons() {
         {/* Resumen de lo marcado */}
         <div
           data-reveal="fade"
-          className="mt-6 rounded-2xl border border-navy-700/80 bg-navy-950/40 p-5 sm:p-6"
+          className="mt-6 rounded-2xl border border-white/10 bg-navy-950/40 p-5 sm:p-6"
         >
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">
             {t.addons.selectedLead}

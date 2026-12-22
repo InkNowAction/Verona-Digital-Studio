@@ -28,13 +28,13 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   return (
     <GlassCard
       data-reveal=""
+      lift
+      accent={plan.recommended}
       style={revealDelay((index % 3) * 110)}
       className={cn(
         // min-w-0: sin esto una etiqueta larga obliga a la columna a crecer y la tarjeta sale de la pantalla.
-        'group relative flex h-full min-w-0 flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1.5 sm:p-7',
-        plan.recommended
-          ? 'order-first border-electric-400/60 shadow-[0_0_70px_-28px_rgba(0,212,255,0.8)] hover:border-electric-400 lg:order-none'
-          : 'hover:border-electric-400/40 hover:shadow-[0_28px_60px_-28px_rgba(0,212,255,0.5)]',
+        'group relative flex h-full min-w-0 flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md sm:p-7',
+        plan.recommended && 'order-first lg:order-none',
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -42,8 +42,8 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
           className={cn(
             'grid size-[52px] place-items-center rounded-xl ring-1 ring-inset',
             plan.recommended
-              ? 'bg-electric-400 text-navy-950 ring-electric-300/60 shadow-[0_0_32px_-6px_rgba(0,212,255,0.8)]'
-              : 'bg-electric-400/10 text-electric-400 ring-electric-400/25 shadow-[0_0_28px_-6px_rgba(0,212,255,0.6)] transition-colors duration-300 group-hover:bg-electric-400/15',
+              ? 'bg-electric-400 text-navy-950 ring-electric-300/60 shadow-[0_0_24px_-8px_rgba(0,212,255,0.55)]'
+              : 'bg-electric-400/10 text-electric-400 ring-electric-400/25 transition-colors duration-300 group-hover:bg-electric-400/15',
           )}
         >
           <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
@@ -63,7 +63,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
       <h3 className="mt-6 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
 
       <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="text-3xl font-extrabold tracking-tight text-white">{plan.price}</span>
+        <span className="text-3xl font-extrabold tracking-tight text-white tabular-nums">{plan.price}</span>
         <span className="text-sm font-semibold text-slate-400">{text.priceNote}</span>
       </p>
 

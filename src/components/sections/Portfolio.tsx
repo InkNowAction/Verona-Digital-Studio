@@ -137,8 +137,9 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
   return (
     <GlassCard
       data-reveal=""
+      lift
       style={revealDelay(index * 100)}
-      className="flex min-w-0 items-center gap-4 rounded-2xl bg-navy-800/80 p-4 backdrop-blur-md transition-[transform,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-electric-400/40 sm:gap-5 sm:p-5"
+      className="flex min-w-0 items-center gap-4 rounded-2xl bg-navy-800/80 p-4 backdrop-blur-md sm:gap-5 sm:p-5"
     >
       <div className="aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-lg ring-1 ring-navy-600 sm:w-[124px]">
         <DemoPreview

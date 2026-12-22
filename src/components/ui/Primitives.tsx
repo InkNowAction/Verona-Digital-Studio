@@ -1,17 +1,36 @@
 import type { HTMLAttributes, MouseEvent, ReactNode } from 'react'
 import { cn } from '../../lib/site'
 
+type GlassCardProps = HTMLAttributes<HTMLDivElement> & {
+  /** Tarjeta destacada de su sección: borde y brillo con el acento principal. */
+  accent?: boolean
+  /** Elevación sutil al pasar el cursor, para tarjetas que se pueden abrir o recorrer. */
+  lift?: boolean
+}
+
+// Superficie de las tarjetas, definida una sola vez: micro-borde claro sobre el relleno oscuro
+// que pone cada sección. Con "accent" el borde y el brillo pasan al color de acento.
+const CARD_SURFACE = {
+  base: 'border border-white/10',
+  accent: 'border border-electric-400/50 shadow-[0_0_60px_-24px_rgba(0,212,255,0.45)]',
+} as const
+
+// Elevación al pasar el cursor: sube 4 px, el borde se aclara y la sombra la separa del fondo.
+// motion-safe: con "reducir movimiento" activado la tarjeta no se desplaza.
+const CARD_LIFT = {
+  base: 'transition-[transform,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.8)]',
+  accent:
+    'transition-[transform,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-electric-400 hover:shadow-[0_0_60px_-24px_rgba(0,212,255,0.6)]',
+} as const
+
 /**
- * Tarjeta de cristal con dos detalles:
+ * Tarjeta de cristal: superficie oscura con micro-borde y dos detalles de luz.
  *  - ".spotlight": brillo que sigue al cursor.
  *  - ".edge": línea de luz en el borde superior.
  * Ambos estilos están definidos en index.css.
  */
-export function GlassCard({
-  onMouseMove,
-  className,
-  ...rest
-}: HTMLAttributes<HTMLDivElement>) {
+export function GlassCard({ accent = false, lift = false, onMouseMove, className, ...rest }: GlassCardProps) {
+  const tone = accent ? 'accent' : 'base'
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect()
     event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`)
@@ -19,7 +38,13 @@ export function GlassCard({
     onMouseMove?.(event)
   }
 
-  return <div onMouseMove={handleMouseMove} className={cn('spotlight edge relative', className)} {...rest} />
+  return (
+    <div
+      onMouseMove={handleMouseMove}
+      className={cn('spotlight edge relative', CARD_SURFACE[tone], lift && CARD_LIFT[tone], className)}
+      {...rest}
+    />
+  )
 }
 
 /** Ancho máximo común de todas las secciones. */
