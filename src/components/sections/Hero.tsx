@@ -118,7 +118,7 @@ export function Hero() {
         </div>
 
         {/* Composición visual */}
-        <div className="-mx-5 lg:col-span-6 lg:mx-0">
+        <div className="-mx-5 min-w-0 lg:col-span-6 lg:mx-0">
           <HeroShowcase className="animate-rise mx-auto w-full max-w-[600px] [animation-delay:420ms] motion-reduce:animate-none" />
         </div>
       </div>
