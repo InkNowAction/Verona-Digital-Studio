@@ -36,7 +36,7 @@ export function Hero() {
         {/* Texto */}
         <div className="flex flex-col lg:col-span-6">
           {/* Etiqueta de ubicación */}
-          <p className="animate-rise inline-flex items-center gap-2.5 rounded-full border border-navy-700 bg-navy-800/70 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-slate-200 backdrop-blur sm:self-start">
+          <p className="animate-fade inline-flex items-center gap-2.5 rounded-full border border-navy-700 bg-navy-800/70 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-slate-200 backdrop-blur sm:self-start">
             <span className="grid size-6 place-items-center rounded-full bg-electric-400/15">
               <MapPin className="size-3.5 text-electric-400" aria-hidden="true" />
             </span>
@@ -45,30 +45,30 @@ export function Hero() {
 
           <h1
             id="inicio-titulo"
-            className="animate-rise order-1 mt-5 text-[clamp(1.625rem,8.4vw,2.75rem)] font-extrabold leading-[1.03] tracking-tight text-white [animation-delay:80ms] sm:mt-6 lg:text-[clamp(2.75rem,4.4vw,3.5rem)]"
+            className="animate-rise order-1 mt-5 text-[clamp(1.625rem,8.4vw,2.75rem)] font-extrabold leading-[1.03] tracking-tight text-white sm:mt-6 lg:text-[clamp(2.75rem,4.4vw,3.5rem)]"
           >
             Verona Digital Studio
           </h1>
 
-          <p className="animate-rise order-2 mt-2.5 bg-linear-to-r from-white to-[#38bdf8] bg-clip-text text-pretty text-lg font-bold leading-snug text-transparent [animation-delay:160ms] sm:mt-4 sm:text-[clamp(1.25rem,1.8vw,1.5rem)]">
+          <p className="animate-rise-sm order-2 mt-2.5 bg-linear-to-r from-white to-[#38bdf8] bg-clip-text text-pretty text-lg font-bold leading-snug text-transparent [animation-delay:100ms] sm:mt-4 sm:text-[clamp(1.25rem,1.8vw,1.5rem)]">
             {t.hero.subtitle}
           </p>
 
           {/* Enfoque mobile-first, dicho de forma explícita */}
-          <p className="animate-rise order-2 mt-2 text-[15px] font-semibold text-slate-300 [animation-delay:200ms]">
+          <p className="animate-rise-sm order-2 mt-2 text-[15px] font-semibold text-slate-300 [animation-delay:180ms]">
             {t.hero.mobileFirst}
           </p>
 
           {/* Llamadas a la acción */}
-          <div className="animate-rise order-3 mt-4 flex flex-col gap-3 [animation-delay:320ms] sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:order-4">
+          <div className="animate-rise-sm order-3 mt-4 flex flex-col gap-3 [animation-delay:280ms] sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:order-4">
             {/* Botón principal: WhatsApp + teléfono */}
             <a
               href={waLink(t.messages.default)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-4 rounded-2xl bg-whatsapp py-3 pl-3 pr-6 text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_40px_-14px_rgba(37,211,102,0.85)] transition-[transform,background-color,box-shadow] duration-300 ease-out outline-none hover:-translate-y-0.5 hover:bg-whatsapp-400 focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex items-center gap-4 rounded-2xl bg-whatsapp py-3 pl-3 pr-6 text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_40px_-14px_rgba(37,211,102,0.85)] transition-[transform,background-color,box-shadow] duration-200 ease-out-strong active:duration-[160ms] outline-none motion-safe:hover:-translate-y-0.5 hover:bg-whatsapp-400 focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 motion-safe:active:scale-[0.98]"
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-950/[0.12] transition-transform duration-300 ease-out group-hover:scale-105">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-950/[0.12] transition-transform duration-200 ease-out-strong motion-safe:group-hover:scale-105">
                 <WhatsAppIcon className="size-6" />
               </span>
               <span className="flex flex-col text-left leading-tight">
@@ -90,7 +90,7 @@ export function Hero() {
               <ActionLink href="#portafolio" className="w-full sm:w-auto">
                 {t.hero.projects}
                 <ArrowRight
-                  className="size-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
+                  className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1"
                   aria-hidden="true"
                 />
               </ActionLink>
@@ -98,13 +98,13 @@ export function Hero() {
           </div>
 
           {/* Formulario corto: solo en celular y tableta */}
-          <div className="animate-rise order-4 mt-3 [animation-delay:400ms] lg:hidden">
+          <div className="animate-rise-sm order-4 mt-3 [animation-delay:360ms] lg:hidden">
             <LeadForm />
           </div>
 
           <ul
             aria-label={t.hero.servicesLabel}
-            className="animate-rise order-5 mt-6 flex flex-wrap gap-2.5 [animation-delay:240ms] lg:order-3 lg:max-w-[520px]"
+            className="animate-fade order-5 mt-6 flex flex-wrap gap-2.5 [animation-delay:420ms] lg:[animation-delay:200ms] lg:order-3 lg:max-w-[520px]"
           >
             {t.hero.services.map((item) => (
               <li
@@ -119,7 +119,7 @@ export function Hero() {
 
         {/* Composición visual */}
         <div className="-mx-5 min-w-0 lg:col-span-6 lg:mx-0">
-          <HeroShowcase className="animate-rise mx-auto w-full max-w-[600px] [animation-delay:420ms] motion-reduce:animate-none" />
+          <HeroShowcase className="animate-fade mx-auto w-full max-w-[600px] [animation-delay:200ms] motion-reduce:animate-none" />
         </div>
       </div>
     </section>

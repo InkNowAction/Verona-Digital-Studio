@@ -31,10 +31,16 @@
   --animate-float: float 8s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out 1.4s infinite;
   --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  /* Entrada del inicio: el título sube 22 px, el texto de apoyo 12 px y los adornos solo aparecen. */
   --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise-sm: rise-sm 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-grow: grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-arc-a: arc-a 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
   --animate-arc-b: arc-b 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+
+  /* Curva de salida fuerte (la misma de rise, grow y arc) para botones y micro-interacciones. */
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 
   @keyframes float {
     0%,
@@ -66,6 +72,26 @@
     to {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes rise-sm {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
     }
   }
 

@@ -99,7 +99,7 @@ function DemoDetails({ demo, featured = false }: { demo: Demo; featured?: boolea
         <ActionLink external href={waLink(t.demos.quoteMessage(text.title))} className="flex-auto">
           {t.common.quote}
           <ArrowRight
-            className="size-4 text-slate-500 transition-all duration-300 ease-out motion-safe:group-hover/btn:translate-x-1 group-hover/btn:text-white"
+            className="size-4 text-slate-500 transition-[transform,color] duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1 group-hover/btn:text-white"
             aria-hidden="true"
           />
         </ActionLink>
@@ -199,7 +199,7 @@ export function Demos() {
               <WhatsAppIcon className="size-4" />
               {t.demos.ctaButton}
               <ArrowRight
-                className="size-4 transition-transform duration-300 ease-out motion-safe:group-hover/btn:translate-x-1"
+                className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1"
                 aria-hidden="true"
               />
             </ActionLink>

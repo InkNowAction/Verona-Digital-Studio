@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react'
-import { ArrowRight, Check, ExternalLink, LayoutGrid, Search } from 'lucide-react'
+import { ArrowRight, Check, ExternalLink, LayoutGrid } from 'lucide-react'
 import { DEMOS, type Demo } from '../../data/demos'
 import { LIVE_PROJECTS, type LiveProject } from '../../data/proyectos'
 import { useLanguage } from '../../i18n'
@@ -10,21 +9,6 @@ import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
 import { DemoPreview } from '../visuals/DemoPreview'
 import { BrowserFrame, PhoneFrame } from '../visuals/Frames'
-
-/** Etiqueta flotante sobre las capturas del proyecto. */
-function FloatingTag({ icon, children, className }: { icon: ReactNode; children: ReactNode; className: string }) {
-  return (
-    <div
-      className={cn(
-        'absolute z-20 items-center gap-2.5 rounded-xl border border-navy-600 bg-navy-900/95 px-3.5 py-2.5 text-sm font-semibold text-white shadow-[0_18px_40px_-16px_rgba(0,0,0,0.9)] backdrop-blur',
-        className,
-      )}
-    >
-      {icon}
-      {children}
-    </div>
-  )
-}
 
 /** Tarjeta grande de un proyecto real, con capturas en computadora y celular. */
 function FeaturedProject({ project }: { project: LiveProject }) {
@@ -100,28 +84,6 @@ function FeaturedProject({ project }: { project: LiveProject }) {
           <div className="absolute -bottom-16 right-[3%] z-20 w-[24%] sm:right-[4%]">
             <PhoneFrame src={project.imageMobile} alt={text.imageAltMobile} />
           </div>
-
-          <FloatingTag
-            className="-left-3 top-[38%] hidden sm:flex"
-            icon={
-              <span className="grid size-7 place-items-center rounded-full bg-whatsapp text-white">
-                <WhatsAppIcon className="size-4" />
-              </span>
-            }
-          >
-            {t.portfolio.whatsappOrders}
-          </FloatingTag>
-
-          <FloatingTag
-            className="-right-3 top-[6%] hidden md:flex"
-            icon={
-              <span className="grid size-7 place-items-center rounded-full bg-electric-400/15 text-electric-400">
-                <Search className="size-4" />
-              </span>
-            }
-          >
-            {t.portfolio.readyForGoogle}
-          </FloatingTag>
         </div>
       </div>
     </GlassCard>
@@ -247,7 +209,7 @@ export function Portfolio() {
                 <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-electric-400">
                   {t.portfolio.exploreLink}
                   <ArrowRight
-                    className="size-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                    className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover:translate-x-1"
                     aria-hidden="true"
                   />
                 </span>

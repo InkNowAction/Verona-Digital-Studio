@@ -12,7 +12,7 @@ type ActionLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 // pasa a dos líneas y el botón crece, en vez de salirse de su tarjeta o de la pantalla.
 // (cn() solo concatena clases: un "w-full" de quien lo usa no podía con el texto sin salto.)
 const BASE =
-  'group/btn relative inline-flex min-w-0 cursor-pointer items-center justify-center gap-2.5 rounded-full text-center font-bold leading-snug tracking-[-0.01em] text-balance transition-[transform,background-color,border-color,box-shadow,color] duration-300 ease-out select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 motion-safe:active:scale-[0.98]'
+  'group/btn relative inline-flex min-w-0 cursor-pointer items-center justify-center gap-2.5 rounded-full text-center font-bold leading-snug tracking-[-0.01em] text-balance transition-[transform,background-color,border-color,box-shadow,color] duration-200 ease-out-strong active:duration-[160ms] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 motion-safe:active:scale-[0.98]'
 
 // Brillo suave solo en los botones rellenos (whatsapp, primary). Los secundarios llevan un borde
 // fino claro, sin tinte de acento. motion-safe: con "reducir movimiento" no se elevan.

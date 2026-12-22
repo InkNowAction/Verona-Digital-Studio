@@ -28,6 +28,8 @@ function barPath(x: number, baseline: number, width: number, height: number, rad
 const BAR_HEIGHTS = [20, 32, 25, 40, 34, 52, 44, 56]
 const BAR_BASELINE = 230
 const BAR_X = [270, 301, 332, 363, 394, 425, 456, 487]
+/** Retraso de cada barra: los huecos se acortan (80, 70, 60…), así el grupo no suena a metrónomo. */
+const BAR_DELAY = [0, 80, 150, 210, 260, 305, 345, 380]
 
 /** Paleta de las dos pantallas: el fondo del sitio, superficies slate, el cian de la marca y el verde del CTA. */
 const INK = '#07111F'
@@ -128,7 +130,8 @@ export function HeroShowcase({ className }: { className?: string }) {
   const growStyle = (index: number): CSSProperties => ({
     transformBox: 'fill-box',
     transformOrigin: 'bottom',
-    animationDelay: `${320 + index * 70}ms`,
+    // La ilustración empieza a verse a los 200 ms (clase en Hero.tsx): las barras crecen mientras aparece.
+    animationDelay: `${320 + BAR_DELAY[index]}ms`,
   })
 
   return (
