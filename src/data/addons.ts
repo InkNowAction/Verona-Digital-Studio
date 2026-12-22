@@ -4,6 +4,8 @@ export interface Addon {
   id: AddonId
   /** Precio adicional tal como se muestra (ej.: '+$500'). '' = no se muestra precio. */
   price: string
+  /** Servicio mensual (no un extra puntual): el precio se muestra seguido de "/ mes" o "/ mo". */
+  monthly?: boolean
 }
 
 /**
@@ -23,4 +25,6 @@ export const ADDONS: readonly Addon[] = [
   { id: 'google-business', price: '+$100' },
   { id: 'landing', price: '+$100' },
   { id: 'whatsapp-sms', price: '+$400' },
+  // Mantenimiento del sitio después de la entrega: es mensual, no un extra que se suma al paquete.
+  { id: 'mantenimiento-opcional', price: '$49 – $99', monthly: true },
 ]

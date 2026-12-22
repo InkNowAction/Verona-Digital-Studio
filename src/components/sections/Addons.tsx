@@ -10,6 +10,12 @@ import { CONTAINER, SectionHeading } from '../ui/Primitives'
 const COLUMN = 'pb-4 text-xs font-bold uppercase tracking-[0.18em] text-electric-400'
 const CHIP =
   'rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-200'
+/** Precio de un extra puntual (ej.: '+$300'). */
+const PRICE =
+  'rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-bold text-slate-200 tabular-nums'
+/** Precio de un servicio mensual (ej.: '$49 – $99 / mes'): en cian, para no confundirlo con los extras. */
+const PRICE_MONTHLY =
+  'whitespace-nowrap rounded-full border border-electric-400/40 bg-electric-400/10 px-2.5 py-0.5 text-xs font-bold text-electric-300 tabular-nums'
 
 /**
  * Tabla de Add-ons. En computadora es una tabla; en celular cada fila se apila
@@ -77,8 +83,8 @@ export function Addons() {
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                         <span className="text-base font-bold tracking-tight text-white">{text.title}</span>
                         {addon.price ? (
-                          <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-bold text-slate-200 tabular-nums">
-                            {addon.price}
+                          <span className={addon.monthly ? PRICE_MONTHLY : PRICE}>
+                            {addon.monthly ? `${addon.price} ${t.addons.perMonth}` : addon.price}
                           </span>
                         ) : null}
                       </span>

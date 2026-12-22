@@ -31,7 +31,7 @@ export const faqContacto = {
         'soporte-mensual': {
           question: '¿Qué incluye el soporte o mantenimiento mensual y qué se cotiza aparte?',
           answer:
-            'El manejo mensual de tus anuncios incluye revisión y mejoras cada semana, bloqueo de clics basura, ajustes de presupuesto y un reporte mensual claro. Los cambios puntuales en tu web o las funciones nuevas se cotizan por separado, siempre con precio antes de empezar.',
+            'Para tu sitio web hay un mantenimiento opcional de $49 a $99 al mes, según el alcance del sitio o la tienda: incluye actualizaciones menores, respaldo/monitoreo básico y soporte continuo, sin contratos obligatorios. El manejo mensual de tus anuncios incluye revisión y mejoras cada semana, bloqueo de clics basura, ajustes de presupuesto y un reporte mensual claro. Los cambios puntuales en tu web o las funciones nuevas se cotizan por separado, siempre con precio antes de empezar.',
         },
         bilingue: {
           question: '¿Ofrecen páginas y formularios bilingües (español/inglés) para Tampa Bay?',
@@ -128,7 +128,7 @@ export const faqContacto = {
         'soporte-mensual': {
           question: 'What does monthly support or maintenance include, and what is quoted separately?',
           answer:
-            'Monthly management of your ads includes review and improvements every week, junk-click blocking, budget adjustments and a clear monthly report. One-off changes to your website or new features are quoted separately, always with a price before we start.',
+            'For your website there is an optional maintenance plan at $49 to $99 per month, depending on site or store scope: it includes minor updates, basic backup/monitoring and ongoing support, with no required contracts. Monthly management of your ads includes review and improvements every week, junk-click blocking, budget adjustments and a clear monthly report. One-off changes to your website or new features are quoted separately, always with a price before we start.',
         },
         bilingue: {
           question: 'Do you offer bilingual pages and forms (Spanish/English) for Tampa Bay?',

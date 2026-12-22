@@ -2,6 +2,7 @@
  * Textos de la tabla de Add-ons: extras opcionales que se suman a cualquier paquete.
  * El precio (cuando lo hay) va en src/data/addons.ts, porque es igual en los dos idiomas.
  * Las cinco primeras son las del pedido más reciente; el resto venían de antes.
+ * La última es el mantenimiento opcional: es un servicio mensual, no un extra puntual.
  */
 export const addons = {
   es: {
@@ -18,6 +19,7 @@ export const addons = {
     selectedNone: 'Todavía no has marcado ninguna mejora.',
     toForm: 'Pídelas en tu cotización',
     clear: 'Quitar todas',
+    perMonth: '/ mes',
     items: {
       'entrega-expres': {
         title: 'Entrega prioritaria',
@@ -71,6 +73,12 @@ export const addons = {
           'Mensajes automáticos de avisos, citas y recordatorios. Requiere el registro 10DLC y el consentimiento de tus clientes.',
         message: 'Hola, me interesa la automatización de WhatsApp o SMS para mi negocio.',
       },
+      'mantenimiento-opcional': {
+        title: 'Mantenimiento opcional',
+        scope:
+          'Incluye actualizaciones menores, respaldo/monitoreo básico y soporte continuo. El precio depende del alcance del sitio o la tienda. Sin contratos obligatorios: puedes contratarlo o cancelarlo cuando quieras.',
+        message: 'Hola, me interesa el mantenimiento opcional (de $49 a $99 al mes) para mi sitio.',
+      },
     },
   },
   en: {
@@ -87,6 +95,7 @@ export const addons = {
     selectedNone: 'You have not selected any upgrades yet.',
     toForm: 'Ask for them in your quote',
     clear: 'Remove all',
+    perMonth: '/ mo',
     items: {
       'entrega-expres': {
         title: 'Expedited delivery',
@@ -139,6 +148,12 @@ export const addons = {
         scope:
           "Automatic notifications, appointments and reminders. Requires 10DLC registration and your customers' consent.",
         message: "Hi, I'm interested in WhatsApp or SMS automation for my business.",
+      },
+      'mantenimiento-opcional': {
+        title: 'Optional maintenance',
+        scope:
+          'Includes minor updates, basic backup/monitoring and ongoing support. The price depends on site or store scope. No required contracts: you can start or cancel it whenever you want.',
+        message: "Hi, I'm interested in optional maintenance ($49 to $99 per month) for my website.",
       },
     },
   },
