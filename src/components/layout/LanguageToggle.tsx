@@ -50,7 +50,7 @@ export function LanguageToggleCompact({ className }: { className?: string }) {
       aria-label={next === 'en' ? t.nav.switchToEn : t.nav.switchToEs}
       onClick={() => setLang(next)}
       className={cn(
-        'grid size-11 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-xs font-bold tracking-[0.08em] text-white outline-none transition-colors duration-200 hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
+        'grid size-11 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-xs font-bold tracking-[0.08em] text-white outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
         className,
       )}
     >

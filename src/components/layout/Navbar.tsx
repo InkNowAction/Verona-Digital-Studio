@@ -46,14 +46,16 @@ export function Navbar() {
 
   return (
     <>
-      {/* Fondo oscuro detrás del menú: tocar afuera lo cierra */}
-      {open ? (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs"
-          onClick={closeMenu}
-          aria-hidden="true"
-        />
-      ) : null}
+      {/* Fondo oscuro detrás del menú: tocar afuera lo cierra. Queda montado (invisible) para que
+          entre y salga a la vez que el panel. */}
+      <div
+        onClick={closeMenu}
+        aria-hidden="true"
+        className={cn(
+          'fixed inset-0 z-40 bg-black/60 backdrop-blur-xs transition-[opacity,visibility] ease-out-strong',
+          open ? 'visible opacity-100 duration-150' : 'invisible opacity-0 duration-100',
+        )}
+      />
 
     <header
       className={cn(
@@ -72,7 +74,7 @@ export function Navbar() {
           <LogoLockup />
         </a>
 
-        {/* Enlaces de escritorio */}
+        {/* Enlaces de escritorio. Hasta xl llevan px-3: con 7 enlaces, los 14 px apretaban el logo a 1024 px. */}
         <ul className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = active === link.id
@@ -82,7 +84,7 @@ export function Navbar() {
                   href={`#${link.id}`}
                   aria-current={isActive ? 'true' : undefined}
                   className={cn(
-                    'relative flex h-[74px] items-center px-3.5 text-sm font-semibold transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
+                    'relative flex h-[74px] items-center px-3 text-sm font-semibold xl:px-3.5 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
                     isActive ? 'text-white' : 'text-slate-400 hover:text-white',
                   )}
                 >
@@ -90,7 +92,7 @@ export function Navbar() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute inset-x-3.5 bottom-0 h-0.5 rounded-full bg-electric-400 shadow-[0_0_12px_rgba(0,212,255,0.9)] transition-opacity duration-300',
+                      'absolute inset-x-3 bottom-0 h-0.5 xl:inset-x-3.5 rounded-full bg-electric-400 shadow-[0_0_12px_rgba(0,212,255,0.9)] transition-opacity duration-300',
                       isActive ? 'opacity-100' : 'opacity-0',
                     )}
                   />
@@ -150,27 +152,28 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            className="grid size-10 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-white transition-colors duration-200 outline-none hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95 lg:hidden"
+            className="grid size-10 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-white transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] outline-none hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95 lg:hidden"
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
-      {/* Menú móvil */}
+      {/* Menú móvil: entra y sale con translate + opacity (150 ms al abrir, 100 ms al cerrar). Va en
+          posición absoluta para que, cerrado, no estire el header ni pinte su fondo sobre la página. */}
       <div
         id="menu-movil"
         inert={!open}
         onClick={(event) => event.stopPropagation()}
         className={cn(
-          'relative z-50 overflow-hidden transition-[max-height,opacity] duration-300 ease-out lg:hidden',
-          open ? 'max-h-[calc(100dvh-4rem)] opacity-100' : 'max-h-0 opacity-0',
+          'absolute inset-x-0 top-full z-50 border-t border-navy-700/70 bg-navy-950 transition-[translate,opacity,visibility] ease-out-strong lg:hidden',
+          open ? 'visible translate-y-0 opacity-100 duration-150' : 'invisible -translate-y-2 opacity-0 duration-100',
         )}
       >
         <div
           className={cn(
             CONTAINER,
-            'max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-navy-700/70 pb-6 pt-2',
+            'max-h-[calc(100dvh-4rem)] overflow-y-auto pb-6 pt-2',
           )}
         >
           <ul>

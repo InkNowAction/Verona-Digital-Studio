@@ -18,9 +18,9 @@ const CARD_SURFACE = {
 // Elevación al pasar el cursor: sube 4 px, el borde se aclara y la sombra la separa del fondo.
 // motion-safe: con "reducir movimiento" activado la tarjeta no se desplaza.
 const CARD_LIFT = {
-  base: 'transition-[transform,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.8)]',
+  base: 'transition-[translate,scale,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.8)]',
   accent:
-    'transition-[transform,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-electric-400 hover:shadow-[0_0_60px_-24px_rgba(0,212,255,0.6)]',
+    'transition-[translate,scale,border-color,box-shadow] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:border-electric-400 hover:shadow-[0_0_60px_-24px_rgba(0,212,255,0.6)]',
 } as const
 
 /**

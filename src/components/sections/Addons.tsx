@@ -99,7 +99,7 @@ export function Addons() {
                           aria-pressed={isSelected}
                           onClick={() => toggleAddon(addon.id)}
                           className={cn(
-                            'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
+                            'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
                             isSelected
                               ? 'border-electric-400 bg-electric-400 text-navy-950'
                               : 'border-white/20 bg-white/[0.04] text-white hover:border-white/35 hover:bg-white/[0.07]',

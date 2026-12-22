@@ -66,7 +66,7 @@ export function Hero() {
               href={waLink(t.messages.default)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-4 rounded-2xl bg-whatsapp py-3 pl-3 pr-6 text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_40px_-14px_rgba(37,211,102,0.85)] transition-[transform,background-color,box-shadow] duration-200 ease-out-strong active:duration-[160ms] outline-none motion-safe:hover:-translate-y-0.5 hover:bg-whatsapp-400 focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 motion-safe:active:scale-[0.98]"
+              className="group inline-flex items-center gap-4 rounded-2xl bg-whatsapp py-3 pl-3 pr-6 text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_40px_-14px_rgba(37,211,102,0.85)] transition-[translate,scale,background-color,box-shadow] duration-200 ease-out-strong active:duration-[160ms] outline-none motion-safe:hover:-translate-y-0.5 hover:bg-whatsapp-400 focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 motion-safe:active:scale-[0.98]"
             >
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-950/[0.12] transition-transform duration-200 ease-out-strong motion-safe:group-hover:scale-105">
                 <WhatsAppIcon className="size-6" />
