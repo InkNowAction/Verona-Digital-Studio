@@ -1,4 +1,4 @@
-/** Textos de la sección Demos: encabezado, botones y las 6 demos. */
+/** Textos de la sección Demos: encabezado, botones y las 7 demos. */
 export const demos = {
   es: {
     eyebrow: 'Demos disponibles',
@@ -60,6 +60,13 @@ export const demos = {
           'Cocinas, baños y pisos con proyectos terminados, un proceso explicado paso a paso y cotización gratis por WhatsApp.',
         features: ['Proyectos con antes y después', 'Proceso paso a paso', 'Cotización gratis por WhatsApp'],
       },
+      'hvac-aerogrid': {
+        niche: 'HVAC y aire acondicionado',
+        title: 'AeroGrid Climate',
+        description:
+          'Demo bilingüe mobile-first con Simulador de Confort (84°F → 72°F, diagnóstico $89–$149), 4 servicios, comparativas antes/después, plan opcional ($49–$99/mes) y cotizador de 4 campos.',
+        features: ['Bilingüe ES/EN', 'Simulador de confort', 'Plan opcional ($49–$99/mes)', 'Cobertura en Tampa Bay'],
+      },
     },
   },
   en: {
@@ -120,6 +127,13 @@ export const demos = {
         description:
           'Kitchens, bathrooms and floors with finished projects, a step-by-step process and a free quote via WhatsApp.',
         features: ['Projects with before and after', 'Step-by-step process', 'Free quote via WhatsApp'],
+      },
+      'hvac-aerogrid': {
+        niche: 'HVAC & air conditioning',
+        title: 'AeroGrid Climate',
+        description:
+          'Bilingual mobile-first HVAC demo with Comfort Simulator (84°F → 72°F, $89–$149 diagnostic), 4 core services, before/after sliders, optional care plan ($49–$99/mo), and 4-field quote form.',
+        features: ['Bilingual ES/EN', 'Comfort simulator', 'Optional care plan ($49–$99/mo)', 'Tampa Bay coverage'],
       },
     },
   },

@@ -6,6 +6,7 @@ import jardineriaImage from '../assets/demos/landscaping.jpeg'
 import tallerMecanicoImage from '../assets/demos/mecanico.jpeg'
 import remodelacionCasasImage from '../assets/demos/renovacion.jpeg'
 import salonBellezaImage from '../assets/demos/salon-de-belleza.jpeg'
+import aerogridComfortSimulatorImage from '../assets/demos/aerogrid-comfort-simulator.jpeg'
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
@@ -82,6 +83,12 @@ export const DEMOS: readonly Demo[] = [
     id: 'remodelacion-casas',
     url: 'https://suncoast-renovation-chat.lovable.app',
     image: remodelacionCasasImage,
+    inPortfolio: false,
+  },
+  {
+    id: 'hvac-aerogrid',
+    url: 'https://aerogrid-climate-bilingue.lovable.app/',
+    image: aerogridComfortSimulatorImage,
     inPortfolio: false,
   },
 ]
