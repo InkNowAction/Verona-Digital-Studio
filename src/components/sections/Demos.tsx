@@ -9,8 +9,12 @@ import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
 import { DemoPreview } from '../visuals/DemoPreview'
 import { BrowserFrame } from '../visuals/Frames'
 
+// Marco de la captura en todas las tarjetas: 16:10 con el primer pliegue de la demo (object-cover
+// object-top va en DemoPreview). Mismo formato en celular, tablet y escritorio.
+const FRAME_ASPECT = 'aspect-[16/10]'
+
 /** Captura de la demo dentro de su marco de navegador. Toma las imágenes importadas en src/data/demos.ts. */
-function DemoPreviewFrame({ demo, label, aspect }: { demo: Demo; label: string; aspect: string }) {
+function DemoPreviewFrame({ demo, label }: { demo: Demo; label: string }) {
   const { t } = useLanguage()
   const hasUrl = demo.url.trim() !== ''
   const text = t.demos.items[demo.id]
@@ -21,7 +25,7 @@ function DemoPreviewFrame({ demo, label, aspect }: { demo: Demo; label: string; 
       label={label}
       className="w-full rounded-b-none border-b-0"
     >
-      <div className={cn('relative overflow-hidden', aspect)}>
+      <div className={cn('relative overflow-hidden', FRAME_ASPECT)}>
         <DemoPreview
           imageSrc={demo.image}
           alt={t.demos.previewAlt(text.title)}
@@ -37,62 +41,17 @@ function DemoPreviewFrame({ demo, label, aspect }: { demo: Demo; label: string; 
   )
 }
 
-/**
- * Cómo se acomoda una tarjeta según su posición en la grilla (ver DemoCard):
- *  - 'featured': la primera y la última; en horizontal en tablet y escritorio.
- *  - 'wide':     solo con un número impar de demos; en horizontal únicamente en tablet.
- *  - 'normal':   en vertical, con el primer pliegue de la captura en un marco 16:10.
- */
-type CardLayout = 'featured' | 'wide' | 'normal'
-
-const CARD = {
-  featured: 'sm:col-span-2 sm:flex-row',
-  wide: 'sm:col-span-2 sm:flex-row lg:col-span-1 lg:flex-col',
-  normal: '',
-} as const
-
-const FRAME_WRAP = {
-  featured: 'sm:flex sm:w-[46%] sm:shrink-0 sm:items-center sm:py-6',
-  wide: 'sm:flex sm:w-[46%] sm:shrink-0 sm:items-center sm:py-6 lg:w-auto lg:shrink lg:items-stretch lg:pb-0 lg:pt-6',
-  normal: 'sm:pt-6',
-} as const
-
-const ASPECT = {
-  featured: 'aspect-[16/10] sm:aspect-[9/16]',
-  wide: 'aspect-[16/10] sm:aspect-[9/16] lg:aspect-[16/10]',
-  normal: 'aspect-[16/10]',
-} as const
-
-const DETAILS = {
-  featured: 'sm:justify-center',
-  wide: 'sm:justify-center lg:justify-start',
-  normal: '',
-} as const
-
-const ACTIONS = {
-  featured: 'sm:mt-0',
-  wide: 'sm:mt-0 lg:mt-auto',
-  normal: '',
-} as const
-
-/** Textos y acciones de una demo. En las celdas anchas (en horizontal) el bloque queda centrado. */
-function DemoDetails({ demo, layout }: { demo: Demo; layout: CardLayout }) {
+/** Textos y acciones de una demo, debajo de la captura. */
+function DemoDetails({ demo }: { demo: Demo }) {
   const { t } = useLanguage()
   const hasUrl = demo.url.trim() !== ''
   const text = t.demos.items[demo.id]
 
   return (
-    <div className={cn('flex min-w-0 flex-1 flex-col p-6 sm:p-7', DETAILS[layout])}>
+    <div className="flex min-w-0 flex-1 flex-col p-6 sm:p-7">
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">{text.niche}</p>
 
-      <h3
-        className={cn(
-          'mt-3 text-xl font-bold tracking-tight text-white',
-          layout === 'normal' ? 'sm:text-[1.35rem]' : 'sm:text-2xl',
-        )}
-      >
-        {text.title}
-      </h3>
+      <h3 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
 
       <ul className="mt-4 flex flex-wrap gap-2">
@@ -106,10 +65,10 @@ function DemoDetails({ demo, layout }: { demo: Demo; layout: CardLayout }) {
         ))}
       </ul>
 
-      {/* Un solo botón por tarjeta: "Cotizar" va como enlace de texto, porque dos botones del mismo
-          tamaño en cada celda competían con la captura. flex-wrap: si no caben juntos, el enlace
-          baja a su propia fila en vez de salirse de la tarjeta. */}
-      <div className={cn('mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-7', ACTIONS[layout])}>
+      {/* Un solo botón por tarjeta: "Cotizar" va como enlace de texto. flex-wrap: si no caben juntos,
+          el enlace baja a su propia fila en vez de salirse de la tarjeta. mt-auto: las acciones quedan
+          al pie en todas las tarjetas de la fila. */}
+      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-7">
         {hasUrl ? (
           <ActionLink variant="primary" external href={demo.url}>
             <ExternalLink className="size-4" aria-hidden="true" />
@@ -134,49 +93,34 @@ function DemoDetails({ demo, layout }: { demo: Demo; layout: CardLayout }) {
 }
 
 /**
- * Tarjeta de una demo en la grilla Bento. La primera y la última ocupan dos columnas en tablet
- * y escritorio ("featured"): ahí se acomodan en horizontal, con la captura casi completa a la
- * izquierda. Las demás llevan el primer pliegue de la captura en un marco 16:10.
- *
- * Con un número impar de demos, la penúltima quedaría sola en su fila de tablet (2 columnas):
- * por eso ahí también se pone en horizontal ("wide"), y vuelve a la vertical en escritorio.
+ * Tarjeta de una demo. Todas son iguales: una sola columna y en vertical (captura arriba, textos y
+ * acciones abajo), sin tarjetas destacadas ni anchas en ningún tamaño de pantalla.
+ * h-full + flex-col: las de una misma fila quedan de la misma altura.
  */
 function DemoCard({ demo, index }: { demo: Demo; index: number }) {
   const { t } = useLanguage()
-  const last = DEMOS.length - 1
-  const featured = index === 0 || index === last
-  const layout: CardLayout = featured ? 'featured' : index === last - 1 && DEMOS.length % 2 === 1 ? 'wide' : 'normal'
 
   return (
     <GlassCard
       data-reveal=""
       lift
       style={revealDelay((index % 3) * 90)}
-      className={cn(
-        'group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md',
-        CARD[layout],
-      )}
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
     >
-      <div
-        className={cn(
-          'bg-linear-to-b from-navy-900/90 to-navy-900/30 px-4 pt-5 sm:px-5',
-          FRAME_WRAP[layout],
-        )}
-      >
-        <DemoPreviewFrame demo={demo} label={t.demos.preview} aspect={ASPECT[layout]} />
+      <div className="bg-linear-to-b from-navy-900/90 to-navy-900/30 px-4 pt-5 sm:px-5 sm:pt-6">
+        <DemoPreviewFrame demo={demo} label={t.demos.preview} />
       </div>
-      <DemoDetails demo={demo} layout={layout} />
+      <DemoDetails demo={demo} />
     </GlassCard>
   )
 }
 
 /**
- * La invitación final cierra la grilla. En escritorio (3 columnas) las demos llenan completo el
- * renglón de la última tarjeta cuando el número de demos menos 3 deja resto 1 al dividir entre 3
- * (por ejemplo 7 demos): ahí la invitación ocupa un renglón propio, a todo el ancho. Con 6 demos
- * queda un hueco de una columna junto a la última y la invitación lo llena.
+ * La invitación final va a todo el ancho de la grilla en tablet y escritorio. En escritorio (3 columnas)
+ * solo cabe junto a las demos cuando su última fila deja exactamente un lugar libre (número de demos
+ * con resto 2 al dividir entre 3); con 7 demos deja dos, así que ocupa un renglón propio.
  */
-const CTA_FULL_ROW = (DEMOS.length - 3) % 3 === 1
+const CTA_FULL_ROW = DEMOS.length % 3 !== 2
 
 /** Catálogo de demos. Se llena solo con el contenido de src/data/demos.ts */
 export function Demos() {
@@ -207,7 +151,8 @@ export function Demos() {
           lead={t.demos.lead}
         />
 
-        {/* Bento: 1 columna en celular, 2 en tablet y 3 en escritorio (ver DemoCard). */}
+        {/* Grilla uniforme: 1 columna en celular, 2 en tablet y 3 en escritorio; todas las tarjetas
+            ocupan una sola columna (ver DemoCard). */}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           {DEMOS.map((demo, index) => (
             <DemoCard key={demo.id} demo={demo} index={index} />
