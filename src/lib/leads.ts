@@ -1,5 +1,6 @@
 import type { Dictionary } from '../i18n/translations'
 import { waLink } from './site'
+import { trackConversion } from './track'
 
 /** Datos que pide el formulario corto del inicio. */
 export interface LeadValues {
@@ -28,18 +29,20 @@ export function validateLead(values: LeadValues): LeadErrors {
   }
 }
 
+/** Identificador único de una solicitud. Google Ads lo usa para no contar dos veces la misma. */
+export function newLeadId(): string {
+  const hasCrypto = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+  return hasCrypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+}
+
 /** Convierte los datos del formulario en una solicitud lista para enviar. */
 export function createLead(values: LeadValues): Lead {
-  const hasCrypto = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-  const id = hasCrypto
-    ? crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
   return {
     name: values.name.trim(),
     business: values.business.trim(),
     phone: values.phone.trim(),
     service: values.service,
-    id,
+    id: newLeadId(),
   }
 }
 
@@ -58,4 +61,15 @@ export function leadMessage(lead: Lead, t: Dictionary): string {
 /** Enlace de WhatsApp con el resumen de la solicitud ya escrito. */
 export function leadWhatsAppLink(lead: Lead, t: Dictionary): string {
   return waLink(leadMessage(lead, t))
+}
+
+/**
+ * Abre WhatsApp con el mensaje ya escrito y cuenta la conversión de Google Ads (una sola vez por
+ * solicitud). Debe llamarse dentro del toque o clic del visitante: así los bloqueadores de
+ * ventanas emergentes lo respetan.
+ * Devuelve false si el navegador bloqueó la ventana; quien llama puede volver a ofrecer el enlace.
+ */
+export function openWhatsAppWith(messageLink: string, leadId: string = newLeadId()): boolean {
+  trackConversion(leadId)
+  return window.open(messageLink, '_blank', 'noopener,noreferrer') !== null
 }

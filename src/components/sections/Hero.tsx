@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Languages, Phone } from 'lucide-react'
 import { useLanguage } from '../../i18n'
 import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
 import { LeadForm } from '../LeadForm'
@@ -35,19 +35,20 @@ export function Hero() {
       <div className={cn(CONTAINER, 'grid items-center gap-12 lg:grid-cols-12 lg:gap-8')}>
         {/* Texto */}
         <div className="flex flex-col lg:col-span-6">
-          {/* Etiqueta de ubicación */}
+          {/* Etiqueta */}
           <p className="animate-fade inline-flex items-center gap-2.5 rounded-full border border-navy-700 bg-navy-800/70 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-slate-200 backdrop-blur sm:self-start">
             <span className="grid size-6 place-items-center rounded-full bg-electric-400/15">
-              <MapPin className="size-3.5 text-electric-400" aria-hidden="true" />
+              <Languages className="size-3.5 text-electric-400" aria-hidden="true" />
             </span>
             {t.hero.badge}
           </p>
 
+          {/* Título: el beneficio para el negocio y la zona; el nombre del estudio va justo debajo */}
           <h1
             id="inicio-titulo"
-            className="animate-rise order-1 mt-5 text-[clamp(1.625rem,8.4vw,2.75rem)] font-extrabold leading-[1.03] tracking-tight text-white sm:mt-6 lg:text-[clamp(2.75rem,4.4vw,3.5rem)]"
+            className="animate-rise order-1 mt-5 text-pretty text-[clamp(1.75rem,7.6vw,2.5rem)] font-bold leading-[1.08] tracking-tight text-white sm:mt-6 lg:text-[clamp(2.25rem,3.6vw,2.875rem)] lg:leading-[1.1]"
           >
-            Verona Digital Studio
+            {t.hero.titleA} <span className="text-gradient">{t.hero.titleAccent}</span>
           </h1>
 
           <p className="animate-rise-sm order-2 mt-2.5 bg-linear-to-r from-white to-[#38bdf8] bg-clip-text text-pretty text-lg font-bold leading-snug text-transparent [animation-delay:100ms] sm:mt-4 sm:text-[clamp(1.25rem,1.8vw,1.5rem)]">
@@ -75,19 +76,20 @@ export function Hero() {
                 <span className="text-xs font-semibold text-navy-950/75 min-[380px]:text-[13px]">
                   {t.hero.whatsapp}
                 </span>
-                <span className="mt-0.5 text-[22px] font-extrabold tracking-tight tabular-nums">
+                <span className="mt-0.5 text-[22px] font-bold tracking-tight tabular-nums">
                   {SITE.phoneDisplay}
                 </span>
               </span>
             </a>
 
-            {/* Desde tablet los dos botones se colocan junto al de WhatsApp */}
+            {/* Desde tablet los dos botones se colocan junto al de WhatsApp. En celular llevan menos
+                relleno y letra un punto menor, para que la etiqueta quepa en una sola línea. */}
             <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:contents">
-              <ActionLink href={TEL_LINK} className="w-full sm:w-auto lg:hidden">
+              <ActionLink href={TEL_LINK} className="w-full sm:w-auto lg:hidden max-sm:px-4 max-sm:text-sm">
                 <Phone className="size-4" aria-hidden="true" />
                 {t.hero.callNow}
               </ActionLink>
-              <ActionLink href="#portafolio" className="w-full sm:w-auto">
+              <ActionLink href="#portafolio" className="w-full sm:w-auto max-sm:px-4 max-sm:text-sm">
                 {t.hero.projects}
                 <ArrowRight
                   className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1"

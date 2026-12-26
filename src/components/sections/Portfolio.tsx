@@ -35,7 +35,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
           </span>
         </div>
 
-        <h3 className="mt-6 text-3xl font-extrabold tracking-[-0.02em] text-white sm:text-4xl">
+        <h3 className="mt-6 text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
           {text.title}
         </h3>
         <p className="mt-2 text-lg font-semibold text-electric-400">{text.headline}</p>
@@ -176,7 +176,7 @@ export function Portfolio() {
         {highlightedDemos.length > 0 ? (
           <div className="mt-14 lg:mt-20">
             <div data-reveal="">
-              <h3 className="text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-[1.75rem]">
+              <h3 className="text-2xl font-bold tracking-[-0.02em] text-white sm:text-[1.75rem]">
                 {t.portfolio.otherTitle}
               </h3>
               <p className="mt-2 text-[15px] text-slate-400">{t.portfolio.otherLead}</p>

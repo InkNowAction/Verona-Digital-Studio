@@ -3,7 +3,14 @@ import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../data/services'
 import { useLanguage } from '../i18n'
 import { cn } from '../lib/site'
-import { createLead, validateLead, type LeadErrors, type LeadValues } from '../lib/leads'
+import {
+  createLead,
+  leadWhatsAppLink,
+  openWhatsAppWith,
+  validateLead,
+  type LeadErrors,
+  type LeadValues,
+} from '../lib/leads'
 import { navigate } from '../lib/router'
 import { trackEvent } from '../lib/track'
 import { WhatsAppIcon } from './icons/WhatsAppIcon'
@@ -20,14 +27,21 @@ const FIELD_ID: Record<keyof LeadValues, string> = {
   service: 'lead-service',
 }
 
+// Etiqueta visible encima de cada campo (el marcador de posición solo es un ejemplo).
+const LABEL = 'mb-1 block text-xs font-medium text-slate-300'
+// 16 px como mínimo: con menos, Safari en iPhone acerca la página al tocar un campo.
 const FIELD =
-  'h-11 w-full rounded-xl border bg-navy-950/70 px-3.5 text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-500 focus:ring-4 sm:text-[15px]'
+  'h-11 w-full rounded-xl border bg-navy-950/70 px-3.5 text-base text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-400 focus:ring-4'
 const FIELD_OK = 'border-navy-600 hover:border-navy-500 focus:border-electric-400/80 focus:ring-electric-400/15'
 const FIELD_ERROR = 'border-red-400/80 focus:border-red-300/80 focus:ring-red-400/15'
 
 /**
  * Formulario corto del inicio (celular y tableta): Nombre, Negocio, Teléfono y Servicio.
- * Al enviarlo se abre la página de gracias (/gracias/).
+ *
+ * Al enviarlo se abre WhatsApp con la solicitud ya escrita, dentro del mismo toque, y se pasa a
+ * la página de gracias (/gracias/). La solicitud no se guarda en ningún servidor: llega cuando el
+ * visitante pulsa "Enviar" en WhatsApp. La página de gracias se lo recuerda y repite el enlace
+ * por si el navegador bloqueó la ventana.
  */
 export function LeadForm() {
   const { t } = useLanguage()
@@ -49,7 +63,7 @@ export function LeadForm() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    // Campo trampa con contenido: no se crea la solicitud ni se navega. Sin avisos, para no
+    // Campo trampa con contenido: no se crea la solicitud ni se abre WhatsApp. Sin avisos, para no
     // delatar dónde está la trampa.
     if (trap.trim() !== '') return
     setAttempted(true)
@@ -62,6 +76,8 @@ export function LeadForm() {
     const lead = createLead(values)
     // Registra el envío (sin datos personales: solo qué servicio eligió).
     trackEvent('submit_lead', { service: lead.service, form: 'short' })
+    // Abre WhatsApp con la solicitud escrita y cuenta la conversión con el id de esta solicitud.
+    openWhatsAppWith(leadWhatsAppLink(lead, t), lead.id)
     navigate('/gracias/', { lead })
   }
 
@@ -74,75 +90,91 @@ export function LeadForm() {
     >
       <p className="text-sm font-semibold text-white">
         {t.leadForm.heading1}{' '}
-        <span className="hidden font-medium text-slate-400 min-[390px]:inline">{t.leadForm.heading2}</span>
+        <span className="hidden font-medium text-slate-400 sm:inline">{t.leadForm.heading2}</span>
       </p>
 
       <div className="mt-3 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
-        <input
-          id="lead-name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          placeholder={t.leadForm.namePlaceholder}
-          aria-label={t.leadForm.name}
-          aria-invalid={errorFor('name') ? 'true' : undefined}
-          aria-describedby={errorFor('name') ? 'lead-error' : undefined}
-          value={values.name}
-          onChange={update('name')}
-          className={fieldClass('name')}
-        />
-        <input
-          id="lead-business"
-          name="organization"
-          type="text"
-          autoComplete="organization"
-          placeholder={t.leadForm.businessPlaceholder}
-          aria-label={t.leadForm.business}
-          aria-invalid={errorFor('business') ? 'true' : undefined}
-          aria-describedby={errorFor('business') ? 'lead-error' : undefined}
-          value={values.business}
-          onChange={update('business')}
-          className={fieldClass('business')}
-        />
-        <input
-          id="lead-phone"
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder={t.leadForm.phonePlaceholder}
-          aria-label={t.leadForm.phone}
-          aria-invalid={errorFor('phone') ? 'true' : undefined}
-          aria-describedby={errorFor('phone') ? 'lead-error' : undefined}
-          value={values.phone}
-          onChange={update('phone')}
-          className={fieldClass('phone')}
-        />
-        <div className="relative">
-          <select
-            id="lead-service"
-            name="service"
-            autoComplete="off"
-            aria-label={t.leadForm.service}
-            aria-invalid={errorFor('service') ? 'true' : undefined}
-            aria-describedby={errorFor('service') ? 'lead-error' : undefined}
-            value={values.service}
-            onChange={update('service')}
-            className={cn(fieldClass('service'), 'cursor-pointer appearance-none pr-11', values.service === '' && 'text-slate-500')}
-          >
-            <option value="" disabled>
-              {t.leadForm.service}
-            </option>
-            {serviceOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
-            aria-hidden="true"
+        <div>
+          <label htmlFor="lead-name" className={LABEL}>
+            {t.leadForm.name}
+          </label>
+          <input
+            id="lead-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            placeholder={t.leadForm.namePlaceholder}
+            aria-invalid={errorFor('name') ? 'true' : undefined}
+            aria-describedby={errorFor('name') ? 'lead-error' : undefined}
+            value={values.name}
+            onChange={update('name')}
+            className={fieldClass('name')}
           />
+        </div>
+        <div>
+          <label htmlFor="lead-business" className={LABEL}>
+            {t.leadForm.business}
+          </label>
+          <input
+            id="lead-business"
+            name="organization"
+            type="text"
+            autoComplete="organization"
+            placeholder={t.leadForm.businessPlaceholder}
+            aria-invalid={errorFor('business') ? 'true' : undefined}
+            aria-describedby={errorFor('business') ? 'lead-error' : undefined}
+            value={values.business}
+            onChange={update('business')}
+            className={fieldClass('business')}
+          />
+        </div>
+        <div>
+          <label htmlFor="lead-phone" className={LABEL}>
+            {t.leadForm.phone}
+          </label>
+          <input
+            id="lead-phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder={t.leadForm.phonePlaceholder}
+            aria-invalid={errorFor('phone') ? 'true' : undefined}
+            aria-describedby={errorFor('phone') ? 'lead-error' : undefined}
+            value={values.phone}
+            onChange={update('phone')}
+            className={fieldClass('phone')}
+          />
+        </div>
+        <div>
+          <label htmlFor="lead-service" className={LABEL}>
+            {t.leadForm.service}
+          </label>
+          <div className="relative">
+            <select
+              id="lead-service"
+              name="service"
+              autoComplete="off"
+              aria-invalid={errorFor('service') ? 'true' : undefined}
+              aria-describedby={errorFor('service') ? 'lead-error' : undefined}
+              value={values.service}
+              onChange={update('service')}
+              className={cn(fieldClass('service'), 'cursor-pointer appearance-none pr-11', values.service === '' && 'text-slate-400')}
+            >
+              <option value="" disabled>
+                {t.leadForm.servicePlaceholder}
+              </option>
+              {serviceOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </div>
 
@@ -171,7 +203,7 @@ export function LeadForm() {
         role={attempted && firstField ? 'alert' : undefined}
         className={cn(
           'mt-2.5 text-center text-xs font-semibold',
-          attempted && firstField ? 'text-red-300' : 'font-medium text-slate-500',
+          attempted && firstField ? 'text-red-300' : 'font-medium text-slate-400',
         )}
       >
         {attempted && firstField ? t.leadForm.errors[firstField] : t.leadForm.privacy}

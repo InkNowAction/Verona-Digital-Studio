@@ -47,10 +47,10 @@ export function LegalPage({ page }: { page: LegalId }) {
         <p className="text-[13px] font-bold uppercase tracking-[0.22em] text-electric-400">
           {t.common.legalInfo}
         </p>
-        <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.025em] text-white sm:text-4xl">
+        <h1 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.025em] text-white sm:text-4xl">
           {doc.title}
         </h1>
-        <p className="mt-3 text-sm text-slate-500">
+        <p className="mt-3 text-sm text-slate-400">
           {t.common.lastUpdated} {doc.updated}
         </p>
         <p className="mt-6 text-lg leading-relaxed text-slate-300">{doc.intro}</p>
@@ -99,7 +99,7 @@ export function LegalPage({ page }: { page: LegalId }) {
         </nav>
       </article>
 
-      <footer className="mx-auto w-full max-w-7xl text-sm text-slate-500">
+      <footer className="mx-auto w-full max-w-7xl text-sm text-slate-400">
         © {new Date().getFullYear()} {SITE.name} · {SITE.location}
       </footer>
     </main>

@@ -191,7 +191,7 @@ export function Navbar() {
                     )}
                   >
                     {t.nav.links[link.id]}
-                    <ArrowRight className="size-4 text-slate-500" aria-hidden="true" />
+                    <ArrowRight className="size-4 text-slate-400" aria-hidden="true" />
                   </a>
                 </li>
               )

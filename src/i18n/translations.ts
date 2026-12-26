@@ -8,7 +8,7 @@
  *    servicios.ts               las 6 tarjetas de Servicios
  *    paquetes.ts                paquetes de sitio web con sus límites
  *    portafolio.ts              proyecto real y tarjetas del Portafolio
- *    demos.ts                   las 6 demos
+ *    demos.ts                   las 7 demos
  *    proceso-planes.ts          "Cómo trabajamos" y Planes y Google Ads
  *    garantias.ts               franja de sellos de confianza
  *    addons.ts                  tabla de Add-ons

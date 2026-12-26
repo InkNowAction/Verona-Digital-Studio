@@ -59,7 +59,7 @@ export function Process() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="text-5xl font-extrabold leading-none tracking-[-0.04em] text-navy-700 tabular-nums"
+                      className="text-5xl font-bold leading-none tracking-[-0.04em] text-navy-700 tabular-nums"
                     >
                       {step.number}
                     </span>

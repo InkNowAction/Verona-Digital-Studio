@@ -1,17 +1,21 @@
 import { useEffect, useLayoutEffect, type ReactNode } from 'react'
-import { ArrowRight, Check, Phone } from 'lucide-react'
+import { ArrowRight, Phone } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { LogoLockup } from '../components/icons/Logo'
 import { WhatsAppIcon } from '../components/icons/WhatsAppIcon'
 import { ActionLink } from '../components/ui/ActionLink'
-import { leadWhatsAppLink, type Lead } from '../lib/leads'
+import { leadWhatsAppLink, newLeadId, type Lead } from '../lib/leads'
 import { homeUrl, routeState } from '../lib/router'
 import { SITE, TEL_LINK, waLink } from '../lib/site'
 import { trackConversion } from '../lib/track'
 
 /**
  * Página de gracias (/gracias/). Se abre después de enviar el formulario corto del inicio.
- * Aquí es donde Google Ads cuenta un cliente nuevo (ver trackConversion en src/lib/track.ts).
+ *
+ * La solicitud no se guarda en ningún servidor: llega cuando el visitante pulsa "Enviar" en
+ * WhatsApp. Aquí se le recuerda ese paso y se le repite el enlace por si WhatsApp no se abrió.
+ * La conversión de Google Ads se cuenta al tocar "Enviar por WhatsApp" (ver trackConversion en
+ * src/lib/track.ts), y solo una vez por solicitud.
  */
 export function Gracias() {
   const { t } = useLanguage()
@@ -24,29 +28,17 @@ export function Gracias() {
     document.title = text.metaTitle
   }, [text.metaTitle])
 
-  // Solo al entrar a la página o cuando cambia la solicitud: cambiar de idioma no debe
-  // volver a mandar la conversión a Google.
+  // Solo al entrar a la página: cambiar de idioma no debe volver arriba.
   useEffect(() => {
     window.scrollTo(0, 0)
     // Los buscadores no deben mostrar esta página en sus resultados.
     const robots = document.querySelector('meta[name="robots"]')
     robots?.setAttribute('content', 'noindex, follow')
 
-    // ── Conversión de Google Ads ──────────────────────────────────────────────
-    // Se envía a Google cuando pegues tu ID y tu etiqueta en src/lib/track.ts.
-    // El snippet equivalente es:
-    //   gtag('event', 'conversion', {
-    //     send_to: 'AW-XXXXXXXXXX/ETIQUETA',
-    //     value: 1.0,
-    //     currency: 'USD',
-    //     transaction_id: '<identificador de este envío>',
-    //   })
-    trackConversion(lead?.id ?? '')
-
     return () => {
       robots?.setAttribute('content', 'index, follow')
     }
-  }, [lead])
+  }, [])
 
   const summary: readonly [string, ReactNode][] = [
     [text.business, lead?.business],
@@ -74,13 +66,14 @@ export function Gracias() {
 
       <section aria-labelledby="gracias-titulo" className="mx-auto flex w-full max-w-xl flex-1 items-center py-10 sm:py-14">
         <div className="edge relative w-full rounded-3xl border border-navy-600/80 bg-navy-800/80 p-6 text-center backdrop-blur-md sm:p-10">
+          {/* WhatsApp, y no una marca de "listo": la solicitud aún tiene que enviarse desde ahí. */}
           <span className="mx-auto grid size-16 place-items-center rounded-full bg-whatsapp text-navy-950 shadow-[0_0_44px_-8px_rgba(37,211,102,0.85)]">
-            <Check className="size-8" strokeWidth={3} aria-hidden="true" />
+            <WhatsAppIcon className="size-8" />
           </span>
 
           <h1
             id="gracias-titulo"
-            className="mt-6 text-3xl font-extrabold leading-tight tracking-[-0.025em] text-white sm:text-4xl"
+            className="mt-6 text-3xl font-bold leading-tight tracking-[-0.025em] text-white sm:text-4xl"
           >
             {firstName ? text.greeting(firstName) : text.genericTitle}
           </h1>
@@ -101,11 +94,13 @@ export function Gracias() {
           ) : null}
 
           <p className="mt-7 text-sm font-semibold text-slate-300">{text.prompt}</p>
+          {/* Conversión de Google Ads: aquí, al tocar el botón (trackConversion la cuenta una sola vez). */}
           <ActionLink
             variant="whatsapp"
             size="lg"
             external
             href={lead ? leadWhatsAppLink(lead, t) : waLink(t.messages.default)}
+            onClick={() => trackConversion(lead?.id ?? newLeadId())}
             className="mt-3 w-full"
           >
             <WhatsAppIcon className="size-5" />
@@ -126,7 +121,7 @@ export function Gracias() {
         </div>
       </section>
 
-      <footer className="mx-auto w-full max-w-7xl text-sm text-slate-500">
+      <footer className="mx-auto w-full max-w-7xl text-sm text-slate-400">
         © {new Date().getFullYear()} {SITE.name} · {SITE.location}
       </footer>
     </main>

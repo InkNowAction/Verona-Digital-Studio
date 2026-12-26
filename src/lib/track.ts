@@ -3,19 +3,27 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * 1. Cada clic en "Llamar" o "WhatsApp" y cada formulario enviado ya se registra
  *    solo en todo el sitio con trackEvent(). No tienes que hacer nada.
- * 2. Para que Google Ads cuente tus clientes nuevos, pega abajo tus dos datos
- *    de conversión. Te los da Google Ads en:
- *    Objetivos → Conversión → tu conversión → "Ver instrucciones del evento".
+ * 2. CONVERSIÓN DE GOOGLE ADS (un cliente nuevo): se cuenta cuando la solicitud llega a
+ *    WhatsApp, una sola vez por solicitud, en cualquiera de estos tres momentos:
+ *      - al enviar el formulario corto de la portada,
+ *      - al enviar el formulario de contacto,
+ *      - al tocar "Enviar por WhatsApp" en la página de gracias.
+ * 3. Para que Google Ads la cuente, pega abajo tus dos datos de conversión. Te los da
+ *    Google Ads en: Objetivos → Conversión → tu conversión → "Ver instrucciones del evento".
  *    Mientras estén vacíos no se carga nada de Google.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
 import { hasMarketingConsent } from './consent'
 
-/** ← PEGA AQUÍ tu ID de conversión de Google Ads. Formato: 'AW-123456789' */
+// ═══════════════════════════════════════════════════════════════════════════
+//  PEGA AQUÍ TUS DOS DATOS DE CONVERSIÓN DE GOOGLE ADS
+// ═══════════════════════════════════════════════════════════════════════════
+
+/** ID de conversión de Google Ads. Formato: 'AW-123456789' */
 export const GOOGLE_ADS_CONVERSION_ID = ''
 
-/** ← PEGA AQUÍ tu etiqueta de conversión (conversion label). Texto corto, ej. 'AbCdEfGh' */
+/** Etiqueta de conversión (conversion label). Texto corto, ej. 'AbCdEfGh' */
 export const GOOGLE_ADS_CONVERSION_LABEL = ''
 
 export type TrackEventName =
@@ -79,9 +87,23 @@ export function trackEvent(event: TrackEventName, params: TrackParams = {}): voi
   }
 }
 
+const COUNTED_KEY = 'vds_conversion'
+
+/** Dice si esta solicitud ya se contó en la pestaña actual y la deja marcada. */
+function alreadyCounted(transactionId: string): boolean {
+  try {
+    if (window.sessionStorage.getItem(COUNTED_KEY) === transactionId) return true
+    window.sessionStorage.setItem(COUNTED_KEY, transactionId)
+  } catch {
+    // Sin almacenamiento: no pasa nada, cada solicitud trae su propio id.
+  }
+  return false
+}
+
 /**
- * Conversión de Google Ads: cuenta un cliente nuevo que envió el formulario.
- * Se dispara una sola vez, en la página de gracias (/gracias).
+ * Conversión de Google Ads: cuenta un cliente nuevo cuya solicitud llegó a WhatsApp (formulario
+ * corto, formulario de contacto o botón de la página de gracias; ver openWhatsAppWith en
+ * src/lib/leads.ts). Se dispara al abrir WhatsApp con el mensaje, una sola vez por solicitud.
  *
  *   gtag('event', 'conversion', {
  *     send_to: 'AW-XXXXXXXXXX/ETIQUETA',   ← se arma con los dos datos de arriba
@@ -93,11 +115,14 @@ export function trackEvent(event: TrackEventName, params: TrackParams = {}): voi
 export function trackConversion(transactionId: string): void {
   // Aún sin datos: no se envía nada a Google.
   if (GOOGLE_ADS_CONVERSION_ID === '' || GOOGLE_ADS_CONVERSION_LABEL === '') return
+  if (alreadyCounted(transactionId)) return
 
+  // "beacon": el registro sale aunque el teléfono abra WhatsApp en ese mismo instante.
   trackingWindow().gtag?.('event', 'conversion', {
     send_to: `${GOOGLE_ADS_CONVERSION_ID}/${GOOGLE_ADS_CONVERSION_LABEL}`,
     value: 1.0,
     currency: 'USD',
     transaction_id: transactionId,
+    transport_type: 'beacon',
   })
 }

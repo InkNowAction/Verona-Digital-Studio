@@ -28,7 +28,7 @@ export function Footer() {
             aria-label={`${SITE.name} — ir al inicio`}
             className="inline-block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
           >
-            <LogoLockup markClassName="size-12 rounded-xl" />
+            <LogoLockup markClassName="size-12 rounded-xl" animated={false} />
           </a>
           <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-slate-400">
             {t.footer.about}

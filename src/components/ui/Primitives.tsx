@@ -70,7 +70,7 @@ export function SectionHeading({ id, eyebrow, title, lead, align = 'left' }: Sec
       </p>
       <h2
         id={id}
-        className="mt-4 text-balance text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"
+        className="mt-4 text-balance text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"
       >
         {title}
       </h2>

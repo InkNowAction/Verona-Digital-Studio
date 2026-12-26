@@ -44,8 +44,10 @@ export const inicio = {
       switchToEs: 'Cambiar a español',
     },
     hero: {
-      badge: 'Agencia digital · Tampa Bay, Florida',
-      subtitle: 'Creación de Sitios Web & Sistemas Digitales',
+      badge: 'Agencia digital en español e inglés',
+      titleA: 'Páginas web hechas para traerte',
+      titleAccent: 'más clientes en Tampa Bay',
+      subtitle: 'Verona Digital Studio · Creación de Sitios Web & Sistemas Digitales',
       mobileFirst: 'Sitios 100% mobile-first, hechos para cargar rápido y convertir desde el celular.',
       servicesLabel: 'Servicios principales',
       services: [
@@ -61,8 +63,8 @@ export const inicio = {
       projects: 'Ver Proyectos',
     },
     leadForm: {
-      heading1: '¿Prefieres que te llamemos?',
-      heading2: 'Déjanos tus datos.',
+      heading1: 'Cuéntanos de tu negocio',
+      heading2: 'y continúa por WhatsApp',
       name: 'Nombre',
       business: 'Negocio',
       phone: 'Teléfono',
@@ -70,9 +72,10 @@ export const inicio = {
       namePlaceholder: 'Tu nombre',
       businessPlaceholder: 'Tu negocio',
       phonePlaceholder: 'Tu teléfono',
+      servicePlaceholder: 'Elige uno',
       notSure: 'Aún no lo tengo claro',
-      submit: 'Quiero que me llamen',
-      privacy: 'Sin compromiso. Te respondemos lo antes posible.',
+      submit: 'Continuar por WhatsApp',
+      privacy: 'Sin compromiso. Se abre WhatsApp con tu mensaje listo para enviar.',
       honeypot: 'No escribas nada en este campo',
       errors: {
         name: 'Escribe tu nombre.',
@@ -144,8 +147,10 @@ export const inicio = {
       switchToEs: 'Switch to Spanish',
     },
     hero: {
-      badge: 'Digital agency · Tampa Bay, Florida',
-      subtitle: 'Website Design & Digital Systems',
+      badge: 'Digital agency in English and Spanish',
+      titleA: 'Websites designed to bring more customers',
+      titleAccent: 'to your Tampa Bay business',
+      subtitle: 'Verona Digital Studio · Website Design & Digital Systems',
       mobileFirst: '100% mobile-first sites, built to load fast and convert on phones.',
       servicesLabel: 'Main services',
       services: [
@@ -161,8 +166,8 @@ export const inicio = {
       projects: 'View Projects',
     },
     leadForm: {
-      heading1: 'Prefer a call?',
-      heading2: 'Leave us your details.',
+      heading1: 'Tell us about your business',
+      heading2: 'and continue on WhatsApp',
       name: 'Name',
       business: 'Business',
       phone: 'Phone',
@@ -170,9 +175,10 @@ export const inicio = {
       namePlaceholder: 'Your name',
       businessPlaceholder: 'Your business',
       phonePlaceholder: 'Your phone',
+      servicePlaceholder: 'Choose one',
       notSure: 'Not sure yet',
-      submit: 'Request a call',
-      privacy: 'No obligation. We reply as soon as possible.',
+      submit: 'Continue on WhatsApp',
+      privacy: 'No obligation. WhatsApp opens with your message ready to send.',
       honeypot: 'Do not type anything in this field',
       errors: {
         name: 'Enter your name.',

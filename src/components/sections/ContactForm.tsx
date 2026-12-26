@@ -8,7 +8,9 @@ import {
 import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../../data/services'
 import { useLanguage } from '../../i18n'
+import { newLeadId, openWhatsAppWith } from '../../lib/leads'
 import { cn, SITE, waLink } from '../../lib/site'
+import { trackConversion } from '../../lib/track'
 import { useSelectedAddons } from '../../lib/selected-addons'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
@@ -25,8 +27,9 @@ type FieldEvent = ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAre
 
 const EMPTY_VALUES: FormValues = { name: '', business: '', service: '', message: '' }
 
+// 16 px como mínimo: con menos, Safari en iPhone acerca la página al tocar un campo.
 const FIELD =
-  'w-full rounded-xl border bg-navy-950/70 px-4 text-[15px] text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-500 focus:ring-4'
+  'w-full rounded-xl border bg-navy-950/70 px-4 text-base text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-400 focus:ring-4'
 const FIELD_OK = 'border-navy-600 hover:border-navy-500 focus:border-electric-400/80 focus:ring-electric-400/15'
 const FIELD_ERROR = 'border-red-400/80 focus:border-red-300/80 focus:ring-red-400/15'
 
@@ -51,7 +54,7 @@ function Field({
       <label htmlFor={id} className="block text-sm font-semibold text-slate-200">
         {label}
         {optional ? (
-          <span className="font-medium text-slate-500"> {optionalText}</span>
+          <span className="font-medium text-slate-400"> {optionalText}</span>
         ) : (
           <span className="text-electric-400" aria-hidden="true">
             {' '}
@@ -72,7 +75,8 @@ function Field({
 /**
  * Formulario de contacto. Al enviarlo se abre WhatsApp con todos los datos
  * ya escritos. El botón es un enlace real, así que los bloqueadores de
- * ventanas emergentes nunca lo impiden.
+ * ventanas emergentes nunca lo impiden. Ese momento cuenta como conversión
+ * de Google Ads (ver trackConversion en src/lib/track.ts).
  */
 export function ContactForm() {
   const { t } = useLanguage()
@@ -128,7 +132,7 @@ export function ContactForm() {
   }
 
   const openWhatsApp = (): void => {
-    window.open(waLink(buildMessage(values)), '_blank', 'noopener,noreferrer')
+    openWhatsAppWith(waLink(buildMessage(values)))
   }
 
   // Tecla Enter en un campo de texto: envía igual que el botón.
@@ -148,6 +152,7 @@ export function ContactForm() {
   /** Clic en el botón: si faltan datos, no se abre WhatsApp; solo se muestran los errores. */
   const onClickSend = (event: MouseEvent<HTMLAnchorElement>): void => {
     if (!trySend()) event.preventDefault()
+    else trackConversion(newLeadId())
   }
 
   return (
@@ -199,7 +204,7 @@ export function ContactForm() {
             className={cn(
               fieldClass('service'),
               'h-12 cursor-pointer appearance-none pr-11',
-              values.service === '' && 'text-slate-500',
+              values.service === '' && 'text-slate-400',
             )}
           >
             <option value="" disabled>
@@ -277,7 +282,7 @@ export function ContactForm() {
         {text.submit}
       </ActionLink>
 
-      <p className="text-center text-xs leading-relaxed text-slate-500" aria-live="polite">
+      <p className="text-center text-xs leading-relaxed text-slate-400" aria-live="polite">
         {sent ? text.sentNote : text.readyNote(SITE.phoneDisplay)}
       </p>
     </form>

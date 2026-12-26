@@ -63,7 +63,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
       <h3 className="mt-6 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
 
       <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="text-3xl font-extrabold tracking-tight text-white tabular-nums">{plan.price}</span>
+        <span className="text-3xl font-bold tracking-tight text-white tabular-nums">{plan.price}</span>
         <span className="text-sm font-semibold text-slate-400">{text.priceNote}</span>
       </p>
 

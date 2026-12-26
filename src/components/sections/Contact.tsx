@@ -56,7 +56,7 @@ export function Contact() {
                   </span>
                   <span className="flex flex-col items-start leading-tight">
                     <span className="text-xs font-semibold text-navy-950/70">{t.contact.whatsapp}</span>
-                    <span className="mt-0.5 text-xl font-extrabold tracking-tight tabular-nums">
+                    <span className="mt-0.5 text-xl font-bold tracking-tight tabular-nums">
                       {SITE.phoneDisplay}
                     </span>
                   </span>
