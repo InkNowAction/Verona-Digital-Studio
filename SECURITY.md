@@ -1,7 +1,7 @@
 # Seguridad
 
 Qué se revisó en el sitio, qué protecciones tiene, cuáles faltan y qué hacer el día que exista un
-servidor detrás. Última revisión: **20 de diciembre de 2026**.
+servidor detrás. Última revisión: **27 de diciembre de 2026**.
 
 ## Qué es este sitio
 
@@ -17,26 +17,30 @@ hoy no aplican. Los que sí aplican a un sitio estático son estos:
 | Meter código ajeno en la página (XSS) | No se usa `dangerouslySetInnerHTML`, `innerHTML`, `eval` ni `document.write`. React muestra los textos como texto plano. No hay enlaces `javascript:` ni `data:` armados con datos del visitante. |
 | Enlaces que abren pestañas nuevas | Todos llevan `rel="noopener noreferrer"` (`ActionLink` lo agrega con `external`). |
 | Mensajes de WhatsApp | `waLink()` en `src/lib/site.ts` codifica el texto con `encodeURIComponent`. |
+| Spam en los formularios | Campo trampa (honeypot) en `LeadForm.tsx` y `ContactForm.tsx`: si viene lleno, no se abre WhatsApp ni se guarda nada. |
+| Datos que salen del navegador | Los formularios no envían nada a un servidor: abren WhatsApp con el mensaje escrito. A Google solo va el nombre del servicio elegido y un id aleatorio de la solicitud; nunca el nombre, el teléfono ni el negocio del visitante. |
+| Cookies propias | La cookie `vds_lang` (idioma) lleva `SameSite=Lax` y `Secure`, y solo acepta `es` o `en`. |
 | Datos para Google (JSON-LD) | Es fijo y está escrito a mano en `index.html`; no contiene nada que escriba el visitante. |
 | Secretos en el código | No hay llaves, tokens ni contraseñas en `src/`, `public/`, `Dockerfile` ni `Caddyfile`. `.gitignore` excluye los archivos `.env`. |
-| Dependencias con fallos conocidos | `npm audit` (20/12/2026): 0 vulnerabilidades en 105 paquetes. |
+| Dependencias con fallos conocidos | `npm audit` (27/12/2026): 0 vulnerabilidades; el `package-lock.json` no cambió desde el 19/12/2026. |
 | Publicación | `.github/workflows/deploy-pages.yml` usa permisos mínimos (`contents: read`, `pages: write`, `id-token: write`) e instala con `npm ci`. |
 
 Limitaciones conocidas:
 
 - Los formularios solo se revisan en el navegador (`src/lib/leads.ts` y `ContactForm.tsx`). Basta
   mientras no haya un servidor; el día que lo haya, hay que repetir toda revisión allí.
-- GitHub Pages no permite enviar cabeceras de seguridad (ver la sección siguiente).
+- GitHub Pages no permite enviar cabeceras de seguridad propias; solo la HSTS que ya añade (ver la
+  sección siguiente).
 
 ## Cabeceras de seguridad
 
 Las cabeceras son notas que el servidor manda junto con la página para decirle al navegador qué no
-permitir. **GitHub Pages no deja personalizarlas**: al revisarlo el 20/12/2026, el sitio no enviaba
-ninguna de las de la tabla.
+permitir. **GitHub Pages no deja personalizarlas**: al revisarlo el 27/12/2026, el sitio enviaba solo
+`Strict-Transport-Security` (la de GitHub) y ninguna de las otras de la tabla.
 
 | Cabecera | Valor recomendado | Para qué sirve | En GitHub Pages |
 | --- | --- | --- | --- |
-| `Strict-Transport-Security` (HSTS) | `max-age=31536000; includeSubDomains` | Obliga a usar siempre `https`. | No se puede enviar. Lo más cercano es activar **Enforce HTTPS**. |
+| `Strict-Transport-Security` (HSTS) | `max-age=31536000; includeSubDomains` | Obliga a usar siempre `https`. | Ya la envía GitHub Pages (`max-age=31556952`, sin `includeSubDomains`); `http://` redirige a `https://` (27/12/2026). |
 | `X-Content-Type-Options` | `nosniff` | El navegador no adivina el tipo de archivo. | No se puede. |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Al salir a otro sitio solo se entrega el dominio, no la página exacta. | Con `<meta name="referrer" content="strict-origin-when-cross-origin">` en cada HTML. |
 | `Content-Security-Policy` | Ver "CSP recomendada" | Lista lo que la página puede cargar y ejecutar, y evita que otro sitio la muestre dentro de un marco. | Solo con `<meta http-equiv="Content-Security-Policy">`, con límites (ver abajo). |
@@ -45,8 +49,11 @@ ninguna de las de la tabla.
 
 ### Checklist en GitHub (fuera del repositorio)
 
-- [ ] **Settings → Pages → Enforce HTTPS** activado. Sin esto, quien escriba la dirección con `http://` recibe la página sin cifrar.
-- [ ] Dominio `verona-digital-studio.com` en **Settings → Pages → Custom domain**, con su certificado emitido.
+- [x] **Settings → Pages → Enforce HTTPS** activado. Sin esto, quien escriba la dirección con `http://` recibe la página sin cifrar.
+- [x] Dominio `verona-digital-studio.com` en **Settings → Pages → Custom domain**, con su certificado emitido.
+
+Comprobado el 27/12/2026: `http://` redirige a `https://`, `https://www.` al dominio sin www, y el
+certificado es válido.
 
 ### Si el sitio sale de GitHub Pages
 
@@ -67,6 +74,37 @@ No está probado en Railway: después del primer despliegue, revisar con `curl -
 (archivo `_headers`), Vercel (`headers` en `vercel.json`), Nginx o Apache (`add_header`).
 `frame-ancestors` y HSTS **solo** funcionan por cabecera.
 
+Nada de lo que sigue está probado en un despliegue real. Empieza con `Content-Security-Policy-Report-Only`:
+así la CSP solo avisa en la consola del navegador sin bloquear nada, y cuando no queden avisos se
+cambia el nombre a `Content-Security-Policy` para que se aplique.
+
+**Vercel.** Archivo `vercel.json` en la raíz del repositorio:
+
+```json
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+        { "key": "Content-Security-Policy-Report-Only", "value": "<la CSP de la sección siguiente, en una sola línea>" }
+      ]
+    }
+  ]
+}
+```
+
+Vercel suele añadir ya su propia HSTS (revísalo con `curl -sI`); esa línea solo cambia el valor.
+Revisa también que las direcciones conserven su barra final (`/gracias/`, `/cookies/`…), para que no
+cambien respecto a las canónicas.
+
+**Cloudflare.** Puede ir delante de GitHub Pages sin mudar el sitio. Agrega las mismas seis cabeceras
+en Rules → Transform Rules → Modify Response Header, o el HSTS en SSL/TLS → Edge Certificates.
+
 ## CSP recomendada
 
 La CSP es la lista de lo que la página tiene permitido cargar. Cerrada de más rompe el sitio sin
@@ -81,7 +119,7 @@ otros sitios.
 
 ```txt
 default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;
-font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';
+font-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self';
 form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 ```
 
@@ -92,7 +130,7 @@ En una cabecera puede ir en varias líneas; en una etiqueta `<meta>` tiene que i
 | `script-src 'self'` | El HTML compilado no trae código escrito dentro del archivo: solo el paquete de Vite. |
 | `style-src 'self' 'unsafe-inline'` | Vite y Tailwind generan una hoja propia, pero React pone estilos en línea (`style="..."`). Sin `'unsafe-inline'` se pierden. |
 | `img-src 'self' data:` | Imágenes propias. `data:` permite íconos incrustados en el propio código. |
-| `font-src 'self'` y `media-src 'self'` | La fuente y el video del logo se sirven desde el dominio. |
+| `font-src 'self' data:` y `media-src 'self'` | La fuente y el video del logo se sirven desde el dominio. `data:` es para un subconjunto de la Plus Jakarta Sans que Vite empotra dentro del CSS compilado (revisado en el bundle el 27/12/2026). |
 | `frame-ancestors 'none'` | Ningún otro sitio puede mostrar esta página dentro de un marco. Solo funciona por cabecera. |
 
 ### Cuando se active la etiqueta de Google Ads
@@ -119,6 +157,9 @@ En GitHub Pages la única forma es `<meta http-equiv="Content-Security-Policy" c
 límites: `frame-ancestors`, `sandbox` y `report-uri` se ignoran; tiene que ir antes de cualquier
 `<script>`; y hay que repetirla en los 6 archivos HTML (`index.html`, `gracias/index.html`,
 `privacidad/index.html`, `cookies/index.html`, `accesibilidad/index.html` y `sms/index.html`).
+
+Ojo: la etiqueta también se aplica en `npm run dev`, donde Vite inyecta código en línea que ella
+bloquea. Para probarla sin riesgo, usa `npm run preview`, que sirve lo compilado en `dist/`.
 
 ## Si se agrega un backend, una API o un webhook
 
@@ -189,6 +230,25 @@ const leadSchema = z.object({
 - Todo lo que empiece por `VITE_` termina dentro del JavaScript público. Si no debe verse, no se
   llama `VITE_`.
 - `.gitignore` excluye `.env` y `.env.*`, salvo `.env.example`.
+
+### 6. Lo que hoy no aplica (no hay servidor)
+
+En la revisión del 27/12/2026 estos vectores quedaron como **N/A**: el sitio no tiene cuentas, base de
+datos, cobros ni chat. Qué vigilar el día que exista un servidor detrás:
+
+| Vector | Qué vigilar cuando haya servidor |
+| --- | --- |
+| ID ajeno en la dirección (IDOR / BOLA) | Ante una dirección como `/pedidos/812`, comprobar en cada llamada que ese id es de quien la pide (por su sesión), no solo que la sesión sea válida. |
+| Registro como administrador | El rol lo asigna el servidor; se ignora cualquier `role` o `isAdmin` que venga en el formulario de registro. |
+| Entrar a `/admin` | La ruta y sus APIs se protegen en el servidor (sesión más rol); un menú oculto no protege nada. Segundo factor para la cuenta de administrador. |
+| Editar el precio | Totales, descuentos y cantidades se recalculan en el servidor con la lista de precios guardada allí. El navegador solo dice *qué* quiere, nunca *cuánto* cuesta. |
+| Webhook de pago falso | El aviso de Stripe o PayPal solo se acepta con su firma HMAC válida y una sola vez por id de evento (punto 4). El pedido queda pagado por ese aviso, no porque el navegador lo diga. |
+| Abuso masivo (rate limit) | Límite de envíos por IP y por teléfono, tope de tamaño del cuerpo y un CAPTCHA o Turnstile en los formularios (puntos 2 y 4). |
+| Fuerza bruta | Contraseñas con hash lento (bcrypt o Argon2), espera creciente tras varios intentos fallidos y mensajes de error genéricos. |
+| Chatbot (prompt injection) | Lo que escribe el visitante va como dato y nunca pegado a las instrucciones del sistema; el chat pide confirmación antes de enviar datos, cambiar precios o ejecutar algo. |
+| Inyección SQL y RLS | Puntos 1 y 3. |
+| Registros (logs) | Anotar inicios de sesión, cambios de rol y acciones de administrador, sin contraseñas, tokens ni datos personales. |
+| Respaldos y ransomware | Copias automáticas guardadas en otro lugar, que no se puedan borrar desde el servidor; MFA en hosting y dominio; probar de vez en cuando que se pueden restaurar. |
 
 ## Dependencias
 

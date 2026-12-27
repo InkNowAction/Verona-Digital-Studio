@@ -96,7 +96,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     } catch {
       // Sin almacenamiento: vale la cookie.
     }
-    document.cookie = `${COOKIE}=${next}; max-age=31536000; path=/; samesite=lax`
+    document.cookie = `${COOKIE}=${next}; max-age=31536000; path=/; samesite=lax; secure` // secure: solo viaja por https
     trackEvent('switch_language', { lang: next })
   }, [])
 
