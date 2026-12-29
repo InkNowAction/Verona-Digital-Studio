@@ -60,12 +60,12 @@ export const demos = {
           'Cocinas, baños y pisos con proyectos terminados, un proceso explicado paso a paso y cotización gratis por WhatsApp.',
         features: ['Proyectos con antes y después', 'Proceso paso a paso', 'Cotización gratis por WhatsApp'],
       },
-      'hvac-aerogrid': {
+      'hvac-alisio': {
         niche: 'HVAC y aire acondicionado',
-        title: 'AeroGrid Climate',
+        title: 'Alisio',
         description:
-          'Demo bilingüe mobile-first con Simulador de Confort (84°F → 72°F, diagnóstico $89–$149), 4 servicios, comparativas antes/después, plan opcional ($49–$99/mes) y cotizador de 4 campos.',
-        features: ['Bilingüe ES/EN', 'Simulador de confort', 'Plan opcional ($49–$99/mes)', 'Cobertura en Tampa Bay'],
+          'Demo bilingüe mobile-first con un antes y después que enfría la sala al deslizar, proceso en 5 pasos, 4 servicios con precios de ejemplo, verificador de ZIP y formulario de cotización.',
+        features: ['Bilingüe ES/EN', 'Antes y después deslizable', 'Proceso en 5 pasos', 'Cobertura en Tampa Bay'],
       },
     },
   },
@@ -128,12 +128,12 @@ export const demos = {
           'Kitchens, bathrooms and floors with finished projects, a step-by-step process and a free quote via WhatsApp.',
         features: ['Projects with before and after', 'Step-by-step process', 'Free quote via WhatsApp'],
       },
-      'hvac-aerogrid': {
+      'hvac-alisio': {
         niche: 'HVAC & air conditioning',
-        title: 'AeroGrid Climate',
+        title: 'Alisio',
         description:
-          'Bilingual mobile-first HVAC demo with Comfort Simulator (84°F → 72°F, $89–$149 diagnostic), 4 core services, before/after sliders, optional care plan ($49–$99/mo), and 4-field quote form.',
-        features: ['Bilingual ES/EN', 'Comfort simulator', 'Optional care plan ($49–$99/mo)', 'Tampa Bay coverage'],
+          'Bilingual mobile-first HVAC demo with a slide-to-cool before/after, a 5-step process, 4 services with sample prices, a ZIP coverage checker and a quote form.',
+        features: ['Bilingual ES/EN', 'Slide-to-cool before/after', '5-step process', 'Tampa Bay coverage'],
       },
     },
   },

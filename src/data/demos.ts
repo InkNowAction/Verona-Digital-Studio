@@ -6,7 +6,7 @@ import jardineriaImage from '../assets/demos/landscaping.jpeg'
 import tallerMecanicoImage from '../assets/demos/mecanico.jpeg'
 import remodelacionCasasImage from '../assets/demos/renovacion.jpeg'
 import salonBellezaImage from '../assets/demos/salon-de-belleza.jpeg'
-import aerogridComfortSimulatorImage from '../assets/demos/aerogrid-comfort-simulator.jpeg'
+import alisioHvacImage from '../assets/demos/alisio-hvac.jpeg'
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
@@ -86,9 +86,9 @@ export const DEMOS: readonly Demo[] = [
     inPortfolio: false,
   },
   {
-    id: 'hvac-aerogrid',
-    url: 'https://aerogrid-climate-bilingue.lovable.app/',
-    image: aerogridComfortSimulatorImage,
+    id: 'hvac-alisio',
+    url: 'https://hvac-proyect.vercel.app/',
+    image: alisioHvacImage,
     inPortfolio: false,
   },
 ]
