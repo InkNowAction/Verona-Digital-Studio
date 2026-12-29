@@ -1,11 +1,29 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { flushSync } from 'react-dom'
 import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 import App from './App.tsx'
+import { detectLanguage } from './i18n/detect'
 
-createRoot(document.getElementById('root')!).render(
+const container = document.getElementById('root')!
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (container.hasChildNodes() && detectLanguage() === 'es') {
+  // El HTML ya trae la página en español: React la aprovecha sin volver a dibujarla.
+  hydrateRoot(container, app)
+} else {
+  // Inglés (o servidor de desarrollo): se dibuja entera. El HTML en español está oculto desde el
+  // <head> con la clase "espera-idioma" (ver scripts/postbuild.mjs) y se cambia antes de mostrarse.
+  container.textContent = ''
+  const root = createRoot(container)
+  flushSync(() => root.render(app))
+  document.documentElement.classList.remove('espera-idioma')
+  // Con la página recién dibujada, el navegador ya no salta solo a #paquetes, #contacto…
+  const id = decodeURIComponent(window.location.hash.slice(1))
+  if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+}

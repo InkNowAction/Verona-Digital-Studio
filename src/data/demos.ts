@@ -1,12 +1,13 @@
 import type { DemoId } from '../i18n/parts/demos'
 // Capturas de presentación de cada demo (se empaquetan junto con el sitio).
-import barberiaImage from '../assets/demos/barberia.jpeg'
-import autoDetailingImage from '../assets/demos/car-detailing.jpeg'
-import jardineriaImage from '../assets/demos/landscaping.jpeg'
-import tallerMecanicoImage from '../assets/demos/mecanico.jpeg'
-import remodelacionCasasImage from '../assets/demos/renovacion.jpeg'
-import salonBellezaImage from '../assets/demos/salon-de-belleza.jpeg'
-import alisioHvacImage from '../assets/demos/alisio-hvac.jpeg'
+// Los .jpeg de la misma carpeta son los originales: la web usa las copias .webp, que pesan menos.
+import barberiaImage from '../assets/demos/barberia.webp'
+import autoDetailingImage from '../assets/demos/car-detailing.webp'
+import jardineriaImage from '../assets/demos/landscaping.webp'
+import tallerMecanicoImage from '../assets/demos/mecanico.webp'
+import remodelacionCasasImage from '../assets/demos/renovacion.webp'
+import salonBellezaImage from '../assets/demos/salon-de-belleza.webp'
+import alisioHvacImage from '../assets/demos/alisio-hvac.webp'
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
@@ -25,7 +26,7 @@ import alisioHvacImage from '../assets/demos/alisio-hvac.jpeg'
  *       → Con enlace:      el botón dice "Abrir demo".
  *       → Sin enlace (""): el botón dice "Pedir demo por WhatsApp".
  *  4. Captura de presentación: guarda la imagen en la carpeta "src/assets/demos", impórtala
- *     arriba del todo (ej.: import miDemo from '../assets/demos/mi-demo.jpeg') y ponla en
+ *     arriba del todo (ej.: import miDemo from '../assets/demos/mi-demo.webp') y ponla en
  *     "image" (ej.: image: miDemo). También vale una ruta de "public", sin barra inicial.
  *     Si la dejas vacía (image: ''), el marco del navegador sale vacío: procura ponerla siempre.
  *  5. Guarda. El sitio se actualiza solo.

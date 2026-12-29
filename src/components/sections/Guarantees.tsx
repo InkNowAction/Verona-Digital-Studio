@@ -16,13 +16,13 @@ export function Guarantees() {
 
   return (
     <section id="garantias" aria-label={t.guarantees.label} className="relative isolate border-y border-navy-700/60">
-      <dl className="mx-auto grid w-full max-w-7xl grid-cols-2 lg:grid-cols-4">
+      <ul className="mx-auto grid w-full max-w-7xl grid-cols-2 lg:grid-cols-4">
         {GUARANTEES.map((guarantee, index) => {
           const Icon = guarantee.icon
           const text = t.guarantees.items[guarantee.id]
 
           return (
-            <div
+            <li
               key={guarantee.id}
               data-reveal="fade"
               style={revealDelay(index * 80)}
@@ -32,13 +32,13 @@ export function Guarantees() {
                 <Icon className="size-[22px]" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
-                <dt className="text-[15px] font-bold leading-snug text-white">{text.title}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-slate-400">{text.description}</dd>
+                <p className="text-[15px] font-bold leading-snug text-white">{text.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-400">{text.description}</p>
               </div>
-            </div>
+            </li>
           )
         })}
-      </dl>
+      </ul>
     </section>
   )
 }

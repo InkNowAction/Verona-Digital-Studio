@@ -16,11 +16,11 @@ export function Reasons() {
 
   return (
     <section aria-label={t.reasons.label} className="relative border-y border-navy-700/60">
-      <dl className="mx-auto grid w-full max-w-7xl grid-cols-2 lg:grid-cols-4">
+      <ul className="mx-auto grid w-full max-w-7xl grid-cols-2 lg:grid-cols-4">
         {t.reasons.items.map((reason, index) => {
           const Icon = REASON_ICONS[index]
           return (
-            <div
+            <li
               key={index}
               data-reveal="fade"
               style={revealDelay(index * 80)}
@@ -30,13 +30,13 @@ export function Reasons() {
                 <Icon className="size-[22px]" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
-                <dt className="text-[15px] font-bold leading-snug text-white">{reason.title}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-slate-400">{reason.description}</dd>
+                <p className="text-[15px] font-bold leading-snug text-white">{reason.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-slate-400">{reason.description}</p>
               </div>
-            </div>
+            </li>
           )
         })}
-      </dl>
+      </ul>
     </section>
   )
 }

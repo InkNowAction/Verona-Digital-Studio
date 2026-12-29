@@ -10,6 +10,8 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: env.VITE_BASE_PATH || '/',
+    // Año de la compilación, para el pie de página (ver src/components/ui/CurrentYear.tsx).
+    define: { __BUILD_YEAR__: new Date().getFullYear() },
     plugins: [react(), tailwindcss()],
     build: {
       // Sin sourcemaps en producción: menos peso y sin exponer el código fuente.

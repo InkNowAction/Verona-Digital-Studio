@@ -6,9 +6,9 @@ export const inicio = {
   es: {
     meta: {
       lang: 'es',
-      title: 'Verona Digital Studio | Creación de Sitios Web y Sistemas Digitales en Tampa Bay, FL',
+      title: 'Diseño de Páginas Web en Tampa Bay, FL | Verona Digital Studio',
       description:
-        'Agencia digital en Tampa Bay, FL: páginas web 100% mobile-first, tiendas online, catálogos, sistemas de gestión y automatizaciones con WhatsApp. Escríbenos al 813-593-7504.',
+        'Páginas web, tiendas online y Google Ads para negocios locales de Tampa Bay. Atención en español e inglés. Llama o escribe al 813-593-7504.',
       locale: 'es_US',
       ogTitle: 'Verona Digital Studio — Creación de Sitios Web & Sistemas Digitales',
       ogDescription:
@@ -25,6 +25,7 @@ export const inicio = {
     },
     nav: {
       label: 'Navegación principal',
+      skip: 'Saltar al contenido',
       home: 'Verona Digital Studio — ir al inicio',
       links: {
         servicios: 'Servicios',
@@ -40,8 +41,8 @@ export const inicio = {
       openMenu: 'Abrir menú',
       closeMenu: 'Cerrar menú',
       language: 'Idioma',
-      switchToEn: 'Cambiar a inglés',
-      switchToEs: 'Cambiar a español',
+      switchToEn: 'EN: cambiar a inglés',
+      switchToEs: 'ES: cambiar a español',
     },
     hero: {
       badge: 'Agencia digital en español e inglés',
@@ -109,9 +110,9 @@ export const inicio = {
   en: {
     meta: {
       lang: 'en',
-      title: 'Verona Digital Studio | Website Design & Digital Systems in Tampa Bay, FL',
+      title: 'Website Design in Tampa Bay, FL | Verona Digital Studio',
       description:
-        'Digital agency in Tampa Bay, FL: 100% mobile-first websites, online stores, catalogs, management systems and WhatsApp automations. Text us at 813-593-7504.',
+        'Websites, online stores and Google Ads for local Tampa Bay businesses. We speak English and Spanish. Call or text 813-593-7504.',
       locale: 'en_US',
       ogTitle: 'Verona Digital Studio — Website Design & Digital Systems',
       ogDescription:
@@ -128,6 +129,7 @@ export const inicio = {
     },
     nav: {
       label: 'Main navigation',
+      skip: 'Skip to content',
       home: 'Verona Digital Studio — go to the home page',
       links: {
         servicios: 'Services',
@@ -143,8 +145,8 @@ export const inicio = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       language: 'Language',
-      switchToEn: 'Switch to English',
-      switchToEs: 'Switch to Spanish',
+      switchToEn: 'EN: switch to English',
+      switchToEs: 'ES: switch to Spanish',
     },
     hero: {
       badge: 'Digital agency in English and Spanish',

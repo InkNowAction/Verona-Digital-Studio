@@ -22,6 +22,8 @@ export function DemoPreview({
     <img
       src={imageSrc}
       alt={alt}
+      width={720}
+      height={1360}
       loading="lazy"
       decoding="async"
       className={cn('object-cover object-top', className)}

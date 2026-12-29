@@ -28,10 +28,17 @@ const BAR_ACCEPT = cn(BAR_BUTTON, 'bg-whatsapp text-navy-950 hover:bg-whatsapp-4
 export function CookieConsent() {
   const { t } = useLanguage()
   const text = t.cookieConsent
-  const [visible, setVisible] = useState(() => readConsent() === null)
+  const [visible, setVisible] = useState(false)
   const [showPreferences, setShowPreferences] = useState(false)
-  const [marketing, setMarketing] = useState(() => readConsent()?.marketing ?? false)
+  const [marketing, setMarketing] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
+
+  // La decisión guardada se lee ya en el navegador: el HTML compilado no trae el aviso.
+  useEffect(() => {
+    const saved = readConsent()
+    setMarketing(saved?.marketing ?? false)
+    setVisible(saved === null)
+  }, [])
 
   // El botón "Preferencias de cookies" del pie vuelve a abrir el aviso.
   useEffect(() => {

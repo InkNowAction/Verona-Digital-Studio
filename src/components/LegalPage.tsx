@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n'
 import { homeUrl, pageUrl } from '../lib/router'
 import { SITE } from '../lib/site'
 import { LogoLockup } from './icons/Logo'
+import { CurrentYear } from './ui/CurrentYear'
 
 const CHIP =
   'inline-flex items-center gap-2 rounded-full border border-navy-600 px-4 py-2 text-sm font-semibold text-slate-200 outline-none transition-colors duration-200 hover:border-electric-400/60 hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400'
@@ -100,7 +101,7 @@ export function LegalPage({ page }: { page: LegalId }) {
       </article>
 
       <footer className="mx-auto w-full max-w-7xl text-sm text-slate-400">
-        © {new Date().getFullYear()} {SITE.name} · {SITE.location}
+        © <CurrentYear /> {SITE.name} · {SITE.location}
       </footer>
     </main>
   )

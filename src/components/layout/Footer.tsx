@@ -8,6 +8,7 @@ import { pageUrl } from '../../lib/router'
 import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
 import { LogoLockup } from '../icons/Logo'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
+import { CurrentYear } from '../ui/CurrentYear'
 import { CONTAINER } from '../ui/Primitives'
 
 const linkClass =
@@ -16,7 +17,6 @@ const linkClass =
 /** Pie de página. */
 export function Footer() {
   const { t } = useLanguage()
-  const year = new Date().getFullYear()
 
   return (
     <footer className="relative border-t border-navy-700/70 bg-navy-950">
@@ -25,7 +25,7 @@ export function Footer() {
         <div className="md:col-span-4">
           <a
             href="#inicio"
-            aria-label={`${SITE.name} — ir al inicio`}
+            aria-label={t.nav.home}
             className="inline-block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
           >
             <LogoLockup markClassName="size-12 rounded-xl" animated={false} />
@@ -132,7 +132,7 @@ export function Footer() {
           )}
         >
           <p>
-            © {year} {SITE.name}
+            © <CurrentYear /> {SITE.name}
           </p>
           <p>{SITE.domain}</p>
         </div>
