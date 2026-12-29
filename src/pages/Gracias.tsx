@@ -19,7 +19,7 @@ import { trackConversion } from '../lib/track'
  * src/lib/track.ts), y solo una vez por solicitud.
  */
 export function Gracias() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const text = t.gracias
   const lead = routeState<{ lead?: Lead }>().lead ?? null
   const firstName = lead?.name.split(/\s+/)[0] ?? ''
@@ -57,7 +57,7 @@ export function Gracias() {
 
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between">
         <a
-          href={homeUrl()}
+          href={homeUrl(lang)}
           aria-label={t.nav.home}
           className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
         >
@@ -113,7 +113,7 @@ export function Gracias() {
           </ActionLink>
 
           <a
-            href={homeUrl()}
+            href={homeUrl(lang)}
             className="mt-6 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-slate-400 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400"
           >
             {t.common.backHome}

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { trackEvent } from '../lib/track'
-import { standalonePage } from '../lib/router'
+import { homeUrl, isHome, standalonePage } from '../lib/router'
 import { detectLanguage } from './detect'
 import { DICTIONARIES, type Dictionary, type Language } from './translations'
 
@@ -44,15 +44,24 @@ function persistLanguage(lang: Language) {
   document.cookie = `${COOKIE}=${lang}; max-age=31536000; path=/; samesite=lax; secure` // secure: solo viaja por https
 }
 
+/** Idioma de esta visita: las páginas legales y la de gracias se abren en el mismo que la portada. */
+function rememberVisit(lang: Language) {
+  try {
+    window.sessionStorage.setItem(STORAGE_KEY, lang)
+  } catch {
+    // Sin almacenamiento: se usa el guardado o el del navegador.
+  }
+}
+
 /**
- * Si la dirección trae ?lang= y el visitante cambia de idioma con el selector, la dirección se
- * actualiza sin recargar: así, al recargar o compartir el enlace, se abre en el idioma elegido.
+ * Al cambiar de idioma con el selector, la dirección se actualiza sin recargar ("/" o "/en/", y
+ * ?lang= si lo traía): así, al recargar o compartir el enlace, se abre en el idioma elegido.
  */
 function syncUrlLanguage(lang: Language) {
   try {
     const url = new URL(window.location.href)
-    if (!url.searchParams.has('lang')) return
-    url.searchParams.set('lang', lang)
+    if (isHome()) url.pathname = homeUrl(lang)
+    if (url.searchParams.has('lang')) url.searchParams.set('lang', lang)
     window.history.replaceState(window.history.state, '', url)
   } catch {
     // Sin History API: no pasa nada, el idioma ya quedó guardado.
@@ -86,18 +95,19 @@ function applyToDocument(lang: Language) {
   upsertMeta('property', 'og:locale', t.meta.locale)
   upsertMeta('name', 'twitter:title', t.meta.ogTitle)
   upsertMeta('name', 'twitter:description', t.meta.ogDescription)
+  upsertMeta('property', 'og:url', t.meta.url)
+  document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', t.meta.url)
 }
 
 /**
  * Idioma del sitio ('es' | 'en').
- * Al entrar usa el del enlace (?lang=en | ?lang=es); si no trae, el guardado; si no hay, el del
- * navegador.
+ * Al entrar lo decide detectLanguage (src/i18n/detect.ts): "/" es español y "/en/" es inglés.
  * La elección se guarda en localStorage (vds_lang) y en una cookie ligera.
  */
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({ children, serverLang = 'es' }: { children: ReactNode; serverLang?: Language }) {
   const [lang, setLangState] = useState<Language>(() =>
-    // Al compilar el HTML no hay navegador: esa versión va siempre en español.
-    typeof window === 'undefined' ? 'es' : detectLanguage(),
+    // Al compilar el HTML no hay navegador: el idioma lo pone cada página (src/entry-server.tsx).
+    typeof window === 'undefined' ? serverLang : detectLanguage(import.meta.env.BASE_URL),
   )
 
   // Al entrar: se aplica antes del primer pintado, para que la pestaña no muestre un instante
@@ -105,6 +115,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // no hace falta esperar a ningún efecto: setLang lo aplica en el mismo instante del clic.
   useLayoutEffect(() => {
     applyToDocument(lang)
+    rememberVisit(lang)
     // Si el idioma vino en el enlace (?lang=en), se guarda: la página de gracias y las próximas
     // visitas se abren en ese mismo idioma.
     if (urlLanguage()) persistLanguage(lang)
@@ -115,6 +126,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     applyToDocument(next)
     setLangState(next)
     persistLanguage(next)
+    rememberVisit(next)
     syncUrlLanguage(next)
     trackEvent('switch_language', { lang: next })
   }, [])

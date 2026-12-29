@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 import App from './App.tsx'
-import { detectLanguage } from './i18n/detect'
+import { detectLanguage, openHome } from './i18n/detect'
 
 const container = document.getElementById('root')!
 const app = (
@@ -13,11 +13,15 @@ const app = (
   </StrictMode>
 )
 
-if (container.hasChildNodes() && detectLanguage() === 'es') {
-  // El HTML ya trae la página en español: React la aprovecha sin volver a dibujarla.
+const base = import.meta.env.BASE_URL
+
+if (openHome(base)) {
+  // Va camino de la portada en el otro idioma: no hay nada que dibujar aquí.
+} else if (container.hasChildNodes() && detectLanguage(base) === document.documentElement.lang) {
+  // El HTML ya trae la página en este idioma: React la aprovecha sin volver a dibujarla.
   hydrateRoot(container, app)
 } else {
-  // Inglés (o servidor de desarrollo): se dibuja entera. El HTML en español está oculto desde el
+  // Página legal en inglés (o servidor de desarrollo): se dibuja entera. El HTML en español está oculto desde el
   // <head> con la clase "espera-idioma" (ver scripts/postbuild.mjs) y se cambia antes de mostrarse.
   container.textContent = ''
   const root = createRoot(container)

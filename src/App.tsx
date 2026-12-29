@@ -21,6 +21,7 @@ import { Testimonials } from './components/sections/Testimonials'
 import { useClickTracking } from './hooks/useClickTracking'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 import { LanguageProvider, useLanguage } from './i18n'
+import type { Language } from './i18n/translations'
 import { standalonePage, usePathname } from './lib/router'
 import { loadGoogleTag } from './lib/track'
 import { Gracias } from './pages/Gracias'
@@ -87,9 +88,9 @@ function Site() {
 }
 
 /** Raíz de la aplicación: el proveedor de idioma (es | en) envuelve todo el sitio. */
-export default function App() {
+export default function App({ serverLang }: { serverLang?: Language }) {
   return (
-    <LanguageProvider>
+    <LanguageProvider serverLang={serverLang}>
       <Site />
     </LanguageProvider>
   )

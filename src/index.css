@@ -279,3 +279,12 @@
     display: none;
   }
 }
+
+/* Enlace "Read this page in English" de la portada en español: solo con el navegador en otro idioma. */
+.aviso-idioma {
+  display: none;
+}
+
+.navegador-ingles .aviso-idioma {
+  display: inline-flex;
+}

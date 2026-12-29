@@ -12,7 +12,7 @@ const CHIP =
 
 /** Página legal: /privacidad/, /cookies/, /accesibilidad/ o /sms/. Los textos vienen de src/i18n/parts/. */
 export function LegalPage({ page }: { page: LegalId }) {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const doc = t.legal[page]
 
   // El título y la descripción de la página siguen al idioma y se cambian antes de que el
@@ -36,7 +36,7 @@ export function LegalPage({ page }: { page: LegalId }) {
 
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between">
         <a
-          href={homeUrl()}
+          href={homeUrl(lang)}
           aria-label={t.nav.home}
           className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
         >
@@ -93,7 +93,7 @@ export function LegalPage({ page }: { page: LegalId }) {
               {t.legal[id].title}
             </a>
           ))}
-          <a href={homeUrl()} className={CHIP}>
+          <a href={homeUrl(lang)} className={CHIP}>
             {t.common.backHome}
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>

@@ -1,5 +1,6 @@
 import { ArrowRight, Languages, Phone } from 'lucide-react'
 import { useLanguage } from '../../i18n'
+import { homeUrl } from '../../lib/router'
 import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
 import { LeadForm } from '../LeadForm'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -16,7 +17,7 @@ import { HeroShowcase } from '../visuals/HeroShowcase'
  * En escritorio se mantiene el orden original: título → servicios → botones.
  */
 export function Hero() {
-  const { t } = useLanguage()
+  const { lang, setLang, t } = useLanguage()
 
   return (
     <section
@@ -35,6 +36,21 @@ export function Hero() {
       <div className={cn(CONTAINER, 'grid items-center gap-12 lg:grid-cols-12 lg:gap-8')}>
         {/* Texto */}
         <div className="flex flex-col lg:col-span-6">
+          {/* Solo se ve si el navegador no está en español (clase que pone src/i18n/detect.ts) */}
+          {lang === 'es' ? (
+            <a
+              href={homeUrl('en')}
+              lang="en"
+              onClick={(event) => {
+                event.preventDefault()
+                setLang('en')
+              }}
+              className="aviso-idioma mb-1 min-h-11 items-center self-start rounded text-sm font-semibold text-electric-400 underline underline-offset-4 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400"
+            >
+              Read this page in English
+            </a>
+          ) : null}
+
           {/* Etiqueta */}
           <p className="animate-fade inline-flex items-center gap-2.5 rounded-full border border-navy-700 bg-navy-800/70 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-slate-200 backdrop-blur sm:self-start">
             <span className="grid size-6 place-items-center rounded-full bg-electric-400/15">
@@ -55,7 +71,7 @@ export function Hero() {
             {t.hero.subtitle}
           </p>
 
-          {/* Enfoque mobile-first, dicho de forma explícita */}
+          {/* Enfoque en el celular, dicho sin tecnicismos */}
           <p className="animate-rise-sm order-2 mt-2 text-[15px] font-semibold text-slate-300 [animation-delay:180ms]">
             {t.hero.mobileFirst}
           </p>

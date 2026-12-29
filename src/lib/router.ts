@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { LEGAL_IDS, type LegalId } from '../data/legal'
+import type { Language } from '../i18n/translations'
 
 /**
  * El sitio es estático y puede estar publicado en la raíz de un dominio ('/') o dentro
@@ -18,12 +19,22 @@ const PAGE_PATTERN = new RegExp(`(gracias|${LEGAL_IDS.join('|')})\\/?$`, 'i')
 
 /** Carpeta donde está publicado el sitio, con barra final: '/', '/mi-repo/'… */
 export function basePath(): string {
-  const base = currentPath().replace(PAGE_PATTERN, '').replace(/index\.html$/, '')
+  const base = currentPath()
+    .replace(PAGE_PATTERN, '')
+    .replace(/index\.html$/, '')
+    .replace(/\/en\/?$/, '/')
   return base.endsWith('/') ? base : `${base}/`
 }
 
-/** Dirección del inicio del sitio. */
-export const homeUrl = (): string => basePath()
+/** Portada de cada idioma: '/' en español y '/en/' en inglés. */
+export const homeUrl = (lang: Language): string => `${basePath()}${lang === 'en' ? 'en/' : ''}`
+
+/** ¿La dirección actual es una de las dos portadas? (una dirección que no existe no lo es) */
+export function isHome(): boolean {
+  const path = currentPath().replace(/index\.html$/, '')
+  const base = import.meta.env.BASE_URL
+  return path === base || path === `${base}en/`
+}
 
 /** Dirección de una página suelta del sitio: '/cookies/' o '/mi-repo/cookies/'. */
 export function pageUrl(page: 'gracias' | LegalId): string {
