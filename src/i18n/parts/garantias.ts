@@ -15,7 +15,7 @@ export const garantias = {
       },
       rapido: {
         title: 'Rápido y pensado para el celular',
-        description: 'Carga rápido en celulares y está optimizado para aparecer en Google.',
+        description: 'Carga rápido en el celular y está preparado para aparecer en Google.',
       },
       transparente: {
         title: 'Alcance y términos transparentes',
@@ -35,8 +35,8 @@ export const garantias = {
         description: 'No generic, reused templates.',
       },
       rapido: {
-        title: 'Fast and mobile-first',
-        description: 'Loads fast on phones and is optimized to show up on Google.',
+        title: 'Fast and made for phones',
+        description: 'Loads fast on phones and is set up to appear on Google.',
       },
       transparente: {
         title: 'Clear scope and terms',

@@ -6,6 +6,7 @@ export const inicio = {
   es: {
     meta: {
       lang: 'es',
+      url: 'https://verona-digital-studio.com/',
       title: 'Diseño de Páginas Web en Tampa Bay, FL | Verona Digital Studio',
       description:
         'Páginas web, tiendas online y Google Ads para negocios locales de Tampa Bay. Atención en español e inglés. Llama o escribe al 813-593-7504.',
@@ -49,7 +50,7 @@ export const inicio = {
       titleA: 'Páginas web hechas para traerte',
       titleAccent: 'más clientes en Tampa Bay',
       subtitle: 'Verona Digital Studio · Creación de Sitios Web & Sistemas Digitales',
-      mobileFirst: 'Sitios 100% mobile-first, hechos para cargar rápido y convertir desde el celular.',
+      mobileFirst: 'Tu web se ve bien en el celular, carga rápido y lleva a la gente directo a tu WhatsApp.',
       servicesLabel: 'Servicios principales',
       services: [
         'Webs Informativas',
@@ -110,6 +111,7 @@ export const inicio = {
   en: {
     meta: {
       lang: 'en',
+      url: 'https://verona-digital-studio.com/en/',
       title: 'Website Design in Tampa Bay, FL | Verona Digital Studio',
       description:
         'Websites, online stores and Google Ads for local Tampa Bay businesses. We speak English and Spanish. Call or text 813-593-7504.',
@@ -153,7 +155,7 @@ export const inicio = {
       titleA: 'Websites designed to bring more customers',
       titleAccent: 'to your Tampa Bay business',
       subtitle: 'Verona Digital Studio · Website Design & Digital Systems',
-      mobileFirst: '100% mobile-first sites, built to load fast and convert on phones.',
+      mobileFirst: 'Your site looks right on phones, loads fast and sends people straight to your WhatsApp.',
       servicesLabel: 'Main services',
       services: [
         'Informational Websites',

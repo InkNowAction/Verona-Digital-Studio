@@ -14,7 +14,7 @@ export const faqContacto = {
             'El precio inicial cubre el diseño y la publicación de tu sitio. El dominio va siempre a tu nombre. Antes de empezar te entregamos una propuesta donde queda escrito qué está incluido y qué se paga aparte (por ejemplo, el hosting), para que no haya sorpresas.',
         },
         'mejorar-web-actual': {
-          question: '¿Puedo mejorar mi web actual sin perder mi SEO o mis direcciones?',
+          question: '¿Puedo mejorar mi web actual sin perder lo que ya gané en Google?',
           answer:
             'Sí. Primero revisamos qué páginas tienes y cómo te encuentran en Google. Al mejorar tu sitio conservamos tus direcciones o redirigimos cada una a su nueva página, para no perder lo que ya habías ganado.',
         },
@@ -24,7 +24,7 @@ export const faqContacto = {
             'El presupuesto de anuncios ($300–$1,000+ al mes) se paga directamente a Google en ads.google.com y se mantiene separado de nuestros honorarios.',
         },
         'tiempo-de-entrega': {
-          question: '¿Cuánto tarda en salir al aire una landing o un sitio?',
+          question: '¿Cuánto tarda en salir al aire mi página?',
           answer:
             'Depende del tamaño del proyecto. Te damos una fecha exacta en la propuesta visual, antes de empezar, y la respetamos. Si lo necesitas antes, pregunta por la entrega exprés (sujeta a disponibilidad).',
         },
@@ -111,7 +111,7 @@ export const faqContacto = {
             'The initial price covers the design and publication of your website. The domain is always in your name. Before we start, we give you a proposal that states in writing what is included and what is paid separately (for example, hosting), so there are no surprises.',
         },
         'mejorar-web-actual': {
-          question: 'Can you improve my current website without losing my SEO or URLs?',
+          question: 'Can you improve my current website without losing my place on Google?',
           answer:
             'Yes. First we review which pages you have and how customers find you on Google. When we improve your site we keep your addresses or redirect each one to its new page, so you do not lose what you had already earned.',
         },
@@ -121,7 +121,7 @@ export const faqContacto = {
             'The ad budget ($300–$1,000+ per month) is paid directly to Google at ads.google.com and remains separate from our fees.',
         },
         'tiempo-de-entrega': {
-          question: 'How long does it take for a landing page or website to go live?',
+          question: 'How long until my website goes live?',
           answer:
             'It depends on the size of the project. We give you an exact date in the visual proposal, before we start, and we stick to it. If you need it sooner, ask about express delivery (subject to availability).',
         },

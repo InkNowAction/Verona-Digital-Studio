@@ -8,7 +8,7 @@ import type { PlanId } from '../i18n/parts/proceso-planes'
  */
 export interface Plan {
   id: PlanId
-  /** Precio en grande. */
+  /** Precio en grande. Vacío = se usa "customPrice" de los textos, que cambia con el idioma. */
   price: string
   icon: LucideIcon
   /** El plan que más conviene: se muestra resaltado y va primero en celular. */
@@ -17,6 +17,6 @@ export interface Plan {
 
 export const PLANS: readonly Plan[] = [
   { id: 'setup-inicial', price: '$200 – $400', icon: Rocket },
-  { id: 'combo-web-ads', price: 'Personalizado', icon: Sparkles, recommended: true },
+  { id: 'combo-web-ads', price: '', icon: Sparkles, recommended: true },
   { id: 'manejo-mensual', price: '$150 – $300', icon: RefreshCw },
 ]

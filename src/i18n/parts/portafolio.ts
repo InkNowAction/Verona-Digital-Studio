@@ -16,8 +16,8 @@ export const portafolio = {
         'Tienda online con catálogo de productos',
         'Panel de administración',
         'Pedidos por WhatsApp',
-        'Diseño móvil de 2 columnas',
-        'Optimización SEO para Google',
+        'Fácil de usar desde el celular',
+        'Preparada para aparecer en Google',
       ],
       visit: 'Visitar reyesfish.com',
       imageAltDesktop:
@@ -54,8 +54,8 @@ export const portafolio = {
         'Online store with product catalog',
         'Admin panel',
         'Orders via WhatsApp',
-        'Two-column mobile design',
-        'SEO optimization for Google',
+        'Easy to use on a phone',
+        'Set up to appear on Google',
       ],
       visit: 'Visit reyesfish.com',
       imageAltDesktop:

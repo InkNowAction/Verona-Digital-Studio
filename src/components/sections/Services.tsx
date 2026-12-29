@@ -23,7 +23,7 @@ function ServiceCard({ service, index }: { service: Service; index: number }) {
         <span className="grid size-[52px] place-items-center rounded-xl bg-electric-400/10 text-electric-400 ring-1 ring-electric-400/25 ring-inset shadow-[0_0_28px_-6px_rgba(0,212,255,0.6)] transition-colors duration-300 group-hover:bg-electric-400/15">
           <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
         </span>
-        <span aria-hidden="true" className="text-sm font-bold tracking-[0.2em] text-navy-500">
+        <span aria-hidden="true" className="text-sm font-bold tracking-[0.2em] text-slate-400">
           0{index + 1}
         </span>
       </div>
