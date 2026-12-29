@@ -46,7 +46,7 @@ export function Hero() {
           {/* Título: el beneficio para el negocio y la zona; el nombre del estudio va justo debajo */}
           <h1
             id="inicio-titulo"
-            className="animate-rise order-1 mt-5 text-pretty text-[clamp(1.75rem,7.6vw,2.5rem)] font-bold leading-[1.08] tracking-tight text-white sm:mt-6 lg:text-[clamp(2.25rem,3.6vw,2.875rem)] lg:leading-[1.1]"
+            className="order-1 mt-5 text-pretty text-[clamp(1.75rem,7.6vw,2.5rem)] font-bold leading-[1.08] tracking-tight text-white sm:mt-6 lg:text-[clamp(2.25rem,3.6vw,2.875rem)] lg:leading-[1.1]"
           >
             {t.hero.titleA} <span className="text-gradient">{t.hero.titleAccent}</span>
           </h1>

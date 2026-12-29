@@ -29,7 +29,7 @@ import { Gracias } from './pages/Gracias'
 function Landing() {
   // Al cambiar de idioma se vuelven a revisar los elementos con aparición suave,
   // para que ninguno quede oculto.
-  const { lang } = useLanguage()
+  const { lang, t } = useLanguage()
   useRevealOnScroll(lang)
 
   return (
@@ -39,7 +39,7 @@ function Landing() {
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-electric-400 focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-navy-950"
       >
-        Saltar al contenido
+        {t.nav.skip}
       </a>
 
       <Navbar />

@@ -69,7 +69,7 @@ export function LogoLockup({
             prefiere menos movimiento. */}
         <img
           src={logoFijo}
-          alt="Verona Digital Studio"
+          alt=""
           width={256}
           height={256}
           decoding="async"
@@ -90,7 +90,7 @@ export function LogoLockup({
         ) : null}
       </span>
       <span className="flex flex-col leading-none">
-        <span className="text-[17px] font-bold tracking-[0.09em] text-white">VERONA</span>
+        <span className="text-[17px] font-bold tracking-[0.09em] text-white">VERONA</span>{' '}
         <span className="mt-[5px] text-[9.5px] font-bold tracking-[0.3em] text-electric-400">
           DIGITAL STUDIO
         </span>

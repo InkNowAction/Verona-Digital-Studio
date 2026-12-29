@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { trackEvent } from '../lib/track'
 import { standalonePage } from '../lib/router'
+import { detectLanguage } from './detect'
 import { DICTIONARIES, type Dictionary, type Language } from './translations'
 
 const STORAGE_KEY = 'vds_lang'
@@ -58,29 +59,6 @@ function syncUrlLanguage(lang: Language) {
   }
 }
 
-/** Idioma que el visitante ya eligió: primero el almacenamiento local y luego la cookie. */
-function savedLanguage(): Language | null {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (isLanguage(stored)) return stored
-  } catch {
-    // Sin almacenamiento disponible.
-  }
-  const cookie = document.cookie.match(/(?:^|;\s*)vds_lang=(es|en)/)
-  return cookie && isLanguage(cookie[1]) ? cookie[1] : null
-}
-
-/** Idioma del navegador: español si empieza por "es"; en cualquier otro caso, inglés. */
-function browserLanguage(): Language {
-  const preferred =
-    typeof navigator === 'undefined' ? [] : [navigator.language, ...(navigator.languages ?? [])]
-  return preferred.some((code) => code.toLowerCase().startsWith('es')) ? 'es' : 'en'
-}
-
-function detectLanguage(): Language {
-  return urlLanguage() ?? savedLanguage() ?? browserLanguage()
-}
-
 /** Cambia el contenido de una meta etiqueta; si no existe todavía, la crea. */
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -117,7 +95,10 @@ function applyToDocument(lang: Language) {
  * La elección se guarda en localStorage (vds_lang) y en una cookie ligera.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>(detectLanguage)
+  const [lang, setLangState] = useState<Language>(() =>
+    // Al compilar el HTML no hay navegador: esa versión va siempre en español.
+    typeof window === 'undefined' ? 'es' : detectLanguage(),
+  )
 
   // Al entrar: se aplica antes del primer pintado, para que la pestaña no muestre un instante
   // el español del HTML si el visitante ya tenía otro idioma guardado. Al cambiar de idioma

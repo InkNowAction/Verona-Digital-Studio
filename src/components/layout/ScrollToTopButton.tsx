@@ -9,7 +9,7 @@ const SHOW_AT = 400
 
 /** Botón flotante "Volver al inicio": aparece al bajar por la página y sube de forma suave. */
 export function ScrollToTopButton() {
-  const [visible, setVisible] = useState(() => window.scrollY > SHOW_AT)
+  const [visible, setVisible] = useState(false)
   const { t } = useLanguage()
 
   useEffect(() => {

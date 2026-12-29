@@ -6,13 +6,19 @@ import { LEGAL_IDS, type LegalId } from '../data/legal'
  * de una carpeta ('/mi-repo/'). Estas funciones averiguan la carpeta sobre la marcha.
  */
 
+/** Ruta que se está escribiendo al compilar el HTML, donde no hay navegador. */
+let serverPath = '/'
+export const setServerPath = (path: string): void => {
+  serverPath = path
+}
+const currentPath = (): string => (typeof window === 'undefined' ? serverPath : window.location.pathname)
+
 /** Páginas sueltas del sitio, cada una en su propia carpeta: gracias, privacidad, cookies… */
 const PAGE_PATTERN = new RegExp(`(gracias|${LEGAL_IDS.join('|')})\\/?$`, 'i')
 
 /** Carpeta donde está publicado el sitio, con barra final: '/', '/mi-repo/'… */
 export function basePath(): string {
-  const { pathname } = window.location
-  const base = pathname.replace(PAGE_PATTERN, '').replace(/index\.html$/, '')
+  const base = currentPath().replace(PAGE_PATTERN, '').replace(/index\.html$/, '')
   return base.endsWith('/') ? base : `${base}/`
 }
 
@@ -32,7 +38,7 @@ export function standalonePage(pathname: string): 'gracias' | LegalId | null {
 
 /** Ruta actual del sitio. Se actualiza al usar los botones atrás/adelante del navegador. */
 export function usePathname(): string {
-  const [pathname, setPathname] = useState(() => window.location.pathname)
+  const [pathname, setPathname] = useState(currentPath)
 
   useEffect(() => {
     const onPopState = () => setPathname(window.location.pathname)

@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n'
 import { LogoLockup } from '../components/icons/Logo'
 import { WhatsAppIcon } from '../components/icons/WhatsAppIcon'
 import { ActionLink } from '../components/ui/ActionLink'
+import { CurrentYear } from '../components/ui/CurrentYear'
 import { leadWhatsAppLink, newLeadId, type Lead } from '../lib/leads'
 import { homeUrl, routeState } from '../lib/router'
 import { SITE, TEL_LINK, waLink } from '../lib/site'
@@ -122,7 +123,7 @@ export function Gracias() {
       </section>
 
       <footer className="mx-auto w-full max-w-7xl text-sm text-slate-400">
-        © {new Date().getFullYear()} {SITE.name} · {SITE.location}
+        © <CurrentYear /> {SITE.name} · {SITE.location}
       </footer>
     </main>
   )

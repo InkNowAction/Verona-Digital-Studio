@@ -27,7 +27,7 @@ export const procesoPlanes = {
     plans: {
       eyebrow: 'Planes y Google Ads',
       titleA: 'Aparece',
-      titleB: 'arriba en Google',
+      titleB: 'en Google',
       titleC: 'cuando te buscan',
       lead: 'Tú ya tienes el negocio. Nosotros ayudamos a que más gente de tu zona te encuentre, te llame y te escriba. Elige cómo empezar.',
       items: {
@@ -112,7 +112,7 @@ export const procesoPlanes = {
     plans: {
       eyebrow: 'Plans & Google Ads',
       titleA: 'Show up',
-      titleB: 'at the top of Google',
+      titleB: 'on Google',
       titleC: 'when they search for you',
       lead: 'You already have the business. We help more people in your area find you, call you and message you. Choose how to start.',
       items: {
