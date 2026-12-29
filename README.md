@@ -55,6 +55,28 @@ Al cambiar teléfono, WhatsApp o dominio, revisa también `index.html`, `public/
 4. Guarda. La demo aparece sola en la sección "Demos" (y en "Portafolio" si dejas
    `inPortfolio: true`).
 
+## Campañas de Google Ads
+
+**Direcciones finales de los anuncios.** El idioma se puede forzar desde el enlace, y manda sobre
+el idioma guardado en el navegador:
+
+| Campaña        | URL final                                      |
+| -------------- | ---------------------------------------------- |
+| Inglés (EN)    | `https://verona-digital-studio.com/?lang=en`   |
+| Español (ES)   | `https://verona-digital-studio.com/?lang=es`   |
+
+El idioma del enlace queda guardado, así que la página de gracias se abre en ese mismo idioma.
+
+**Enlaces de sitio (sitelinks).** Secciones que ya existen en la página:
+`#paquetes` (paquetes de sitio web desde $399), `#planes` (puesta en marcha y manejo mensual de
+Google Ads), `#portafolio` y `#contacto`. Ejemplo: `https://verona-digital-studio.com/?lang=en#paquetes`.
+
+**Conversiones.** Pega el ID (`AW-…`) y las etiquetas en `src/lib/track.ts`; ese archivo explica
+dónde se consiguen. La conversión principal se cuenta cuando el visitante envía el formulario
+corto o el de contacto (se abre WhatsApp con su solicitud y se pasa a `/gracias/`). Los toques en
+"Llamar" y "WhatsApp" pueden contarse como conversiones secundarias. La etiqueta de Google solo
+se carga si el visitante acepta "Medición y publicidad" en el aviso de cookies.
+
 ## Publicar con dominio propio: dos caminos
 
 El repositorio ya trae lo que pide un hosting estático: `.nojekyll`, el `CNAME` con el dominio

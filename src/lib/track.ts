@@ -9,8 +9,15 @@
  *      - al enviar el formulario de contacto,
  *      - al tocar "Enviar por WhatsApp" en la página de gracias.
  * 3. Para que Google Ads la cuente, pega abajo tus dos datos de conversión. Te los da
- *    Google Ads en: Objetivos → Conversión → tu conversión → "Ver instrucciones del evento".
+ *    Google Ads al crear la conversión del sitio web (objetivo "Enviar formulario de clientes
+ *    potenciales", configurada a mano): en "Configuración de la etiqueta", el fragmento del evento
+ *    trae send_to: 'AW-123456789/AbCdEfGh'. Lo de antes de la barra es el ID y lo de después,
+ *    la etiqueta.
  *    Mientras estén vacíos no se carga nada de Google.
+ * 4. Opcional: dos conversiones secundarias para los toques en "Llamar" y "WhatsApp"
+ *    (GOOGLE_ADS_CALL_CLICK_LABEL y GOOGLE_ADS_WHATSAPP_CLICK_LABEL). Usan el mismo ID.
+ * 5. Las llamadas desde el botón del anuncio no necesitan código: se miden en Google Ads con
+ *    la conversión "Llamadas desde anuncios" (duración mínima: 60 segundos).
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
@@ -26,6 +33,15 @@ export const GOOGLE_ADS_CONVERSION_ID = ''
 /** Etiqueta de conversión (conversion label). Texto corto, ej. 'AbCdEfGh' */
 export const GOOGLE_ADS_CONVERSION_LABEL = ''
 
+/**
+ * Opcional: etiquetas de dos conversiones secundarias, una para cada toque en "Llamar" y otra
+ * para cada toque en "WhatsApp". Créalas en Google Ads como conversiones del sitio web con el
+ * objetivo "Contacto" y márcalas como secundarias (solo para observar, no para pujar).
+ * Vacías = esos toques no se envían como conversión (siguen registrándose con trackEvent).
+ */
+export const GOOGLE_ADS_CALL_CLICK_LABEL = ''
+export const GOOGLE_ADS_WHATSAPP_CLICK_LABEL = ''
+
 export type TrackEventName =
   | 'click_call'
   | 'click_whatsapp'
@@ -33,6 +49,12 @@ export type TrackEventName =
   | 'click_scroll_top'
   | 'switch_language'
 export type TrackParams = Record<string, string | number | boolean>
+
+/** Qué etiqueta de conversión secundaria corresponde a cada acción. */
+const CLICK_CONVERSION_LABEL: Partial<Record<TrackEventName, string>> = {
+  click_call: GOOGLE_ADS_CALL_CLICK_LABEL,
+  click_whatsapp: GOOGLE_ADS_WHATSAPP_CLICK_LABEL,
+}
 
 
 interface TrackingWindow {
@@ -82,6 +104,15 @@ export function trackEvent(event: TrackEventName, params: TrackParams = {}): voi
   if (source.gtag) {
     // "beacon": el registro se envía aunque el teléfono abra otra app al tocar el botón.
     source.gtag('event', event, { ...params, transport_type: 'beacon' })
+
+    // Toques en "Llamar" o "WhatsApp": también como conversión secundaria, si ya pegaste su etiqueta.
+    const label = CLICK_CONVERSION_LABEL[event]
+    if (label && GOOGLE_ADS_CONVERSION_ID !== '') {
+      source.gtag('event', 'conversion', {
+        send_to: `${GOOGLE_ADS_CONVERSION_ID}/${label}`,
+        transport_type: 'beacon',
+      })
+    }
   } else {
     dataLayer.push({ event, ...params })
   }

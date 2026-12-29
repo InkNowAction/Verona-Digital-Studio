@@ -20,6 +20,44 @@ function isLanguage(value: unknown): value is Language {
   return value === 'es' || value === 'en'
 }
 
+/**
+ * Idioma pedido en el enlace: ?lang=en o ?lang=es (por ejemplo, la URL final de un anuncio de
+ * Google en inglés). Manda sobre el idioma guardado y el del navegador.
+ */
+function urlLanguage(): Language | null {
+  try {
+    const value = new URLSearchParams(window.location.search).get('lang')?.toLowerCase()
+    return isLanguage(value) ? value : null
+  } catch {
+    return null
+  }
+}
+
+/** Guarda el idioma en este navegador: almacenamiento local y una cookie ligera. */
+function persistLanguage(lang: Language) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang)
+  } catch {
+    // Sin almacenamiento: vale la cookie.
+  }
+  document.cookie = `${COOKIE}=${lang}; max-age=31536000; path=/; samesite=lax; secure` // secure: solo viaja por https
+}
+
+/**
+ * Si la dirección trae ?lang= y el visitante cambia de idioma con el selector, la dirección se
+ * actualiza sin recargar: así, al recargar o compartir el enlace, se abre en el idioma elegido.
+ */
+function syncUrlLanguage(lang: Language) {
+  try {
+    const url = new URL(window.location.href)
+    if (!url.searchParams.has('lang')) return
+    url.searchParams.set('lang', lang)
+    window.history.replaceState(window.history.state, '', url)
+  } catch {
+    // Sin History API: no pasa nada, el idioma ya quedó guardado.
+  }
+}
+
 /** Idioma que el visitante ya eligió: primero el almacenamiento local y luego la cookie. */
 function savedLanguage(): Language | null {
   try {
@@ -40,7 +78,7 @@ function browserLanguage(): Language {
 }
 
 function detectLanguage(): Language {
-  return savedLanguage() ?? browserLanguage()
+  return urlLanguage() ?? savedLanguage() ?? browserLanguage()
 }
 
 /** Cambia el contenido de una meta etiqueta; si no existe todavía, la crea. */
@@ -74,7 +112,8 @@ function applyToDocument(lang: Language) {
 
 /**
  * Idioma del sitio ('es' | 'en').
- * Al entrar usa el idioma guardado; si no hay, el del navegador.
+ * Al entrar usa el del enlace (?lang=en | ?lang=es); si no trae, el guardado; si no hay, el del
+ * navegador.
  * La elección se guarda en localStorage (vds_lang) y en una cookie ligera.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -85,18 +124,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // no hace falta esperar a ningún efecto: setLang lo aplica en el mismo instante del clic.
   useLayoutEffect(() => {
     applyToDocument(lang)
+    // Si el idioma vino en el enlace (?lang=en), se guarda: la página de gracias y las próximas
+    // visitas se abren en ese mismo idioma.
+    if (urlLanguage()) persistLanguage(lang)
   }, [])
 
   const setLang = useCallback((next: Language) => {
     // Antes de que React vuelva a pintar: la pestaña cambia en el mismo instante del clic.
     applyToDocument(next)
     setLangState(next)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next)
-    } catch {
-      // Sin almacenamiento: vale la cookie.
-    }
-    document.cookie = `${COOKIE}=${next}; max-age=31536000; path=/; samesite=lax; secure` // secure: solo viaja por https
+    persistLanguage(next)
+    syncUrlLanguage(next)
     trackEvent('switch_language', { lang: next })
   }, [])
 
