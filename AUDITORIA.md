@@ -39,7 +39,7 @@ El 100 en SEO solo confirma los requisitos técnicos básicos. Lighthouse ejecut
 ### 5. El aspecto parece una plantilla
 - **Dónde:** toda la web.
 - **Por qué perjudica:** vendes diseño, y la web usa los recursos más repetidos: azul marino con cian, brillos borrosos, rejilla de fondo, titulares con degradado, etiquetas en mayúsculas sobre cada título e iconos dentro de cuadros iguales. Las secciones se ven casi idénticas.
-- **Arreglo:** paleta y titulares nuevos. **Pendiente de que elijas la paleta.**
+- **Arreglo:** paleta y titulares nuevos. Hecho con la paleta verde selva y mango.
 
 ### 6. El color fuerte está en todas partes
 - **Dónde:** cian en iconos, etiquetas, enlaces, bordes y botones de demos; verde en insignias.
@@ -81,3 +81,17 @@ El 100 en SEO solo confirma los requisitos técnicos básicos. Lighthouse ejecut
 - En 390 px se ven la oferta y el botón de WhatsApp sin bajar, también con el aviso de cookies.
 - `robots.txt`, la canonical y las descripciones de las páginas legales son correctos.
 - El video del logo se carga después de la página, y la portada pesa unos 320 KB en total.
+
+## Medidas de después
+
+Mismo equipo y mismo método, sobre la rama `mejora-seo-estetica`:
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | Contenido principal visible | Saltos (CLS) |
+|---|---|---|---|---|---|---|
+| Portada en español | 100 | 100 | 100 | 100 | 0,76 s | 0 |
+| Portada en inglés | 100 | 100 | 100 | 100 | 0,76 s | 0 |
+| Privacidad | 100 | 100 | 100 | 100 | 0,76 s | 0 |
+
+La portada pasa de 321 a 376 KB, sobre todo por la letra nueva de los titulares. El contraste mínimo del texto es de 5,84:1.
+
+**Pendiente:** el punto 2 (dirección propia para el inglés) y la ciudad del punto 3.

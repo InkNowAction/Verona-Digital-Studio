@@ -1,4 +1,4 @@
-import { RefreshCw, Rocket, Sparkles, type LucideIcon } from 'lucide-react'
+import { RefreshCw, Rocket, TrendingUp, type LucideIcon } from 'lucide-react'
 import type { PlanId } from '../i18n/parts/proceso-planes'
 
 /**
@@ -17,6 +17,6 @@ export interface Plan {
 
 export const PLANS: readonly Plan[] = [
   { id: 'setup-inicial', price: '$200 – $400', icon: Rocket },
-  { id: 'combo-web-ads', price: 'Personalizado', icon: Sparkles, recommended: true },
+  { id: 'combo-web-ads', price: 'Personalizado', icon: TrendingUp, recommended: true },
   { id: 'manejo-mensual', price: '$150 – $300', icon: RefreshCw },
 ]

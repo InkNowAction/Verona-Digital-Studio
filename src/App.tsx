@@ -37,7 +37,7 @@ function Landing() {
       {/* Enlace de accesibilidad para ir directo al contenido con el teclado */}
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-electric-400 focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-navy-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-page"
       >
         {t.nav.skip}
       </a>

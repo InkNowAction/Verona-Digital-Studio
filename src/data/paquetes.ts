@@ -1,4 +1,4 @@
-import { Blocks, Rocket, ShoppingCart, Sparkles, type LucideIcon } from 'lucide-react'
+import { Blocks, Rocket, ShoppingCart, TrendingUp, type LucideIcon } from 'lucide-react'
 import type { PackageId } from '../i18n/parts/paquetes'
 
 export interface SitePackage {
@@ -21,7 +21,7 @@ export interface SitePackage {
  */
 export const PACKAGES: readonly SitePackage[] = [
   { id: 'starter', icon: Rocket, price: '$399' },
-  { id: 'growth', icon: Sparkles, price: '$899', anchorPrice: '', popular: true },
+  { id: 'growth', icon: TrendingUp, price: '$899', anchorPrice: '', popular: true },
   { id: 'ecommerce', icon: ShoppingCart, price: '$1,899' },
   { id: 'custom', icon: Blocks, price: '' },
 ]

@@ -5,10 +5,7 @@ import { cn, waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
-
-const ICON_BOX =
-  'grid size-[52px] place-items-center rounded-xl ring-1 ring-inset'
+import { CONTAINER, Card, SECTION, SectionHeading } from '../ui/Primitives'
 
 function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
   const { t } = useLanguage()
@@ -17,51 +14,41 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
   const price = pkg.price || text.priceFallback
 
   return (
-    <GlassCard
+    <Card
       data-reveal=""
       lift
-      accent={pkg.popular}
       style={revealDelay((index % 2) * 110)}
-      className="group relative flex h-full flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md sm:p-8"
+      className={cn('flex h-full min-w-0 flex-col rounded-2xl p-6 sm:p-8', pkg.popular ? 'tono-menta' : 'bg-surface')}
     >
       <div className="flex items-start justify-between gap-3">
-        <span
-          className={cn(
-            ICON_BOX,
-            pkg.popular
-              ? 'bg-electric-400 text-navy-950 ring-electric-300/60 shadow-[0_0_24px_-8px_rgba(0,212,255,0.55)]'
-              : 'bg-electric-400/10 text-electric-400 ring-electric-400/25 transition-colors duration-300 group-hover:bg-electric-400/15',
-          )}
-        >
-          <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-        </span>
+        <Icon className="size-8" strokeWidth={1.75} aria-hidden="true" />
         {pkg.popular ? (
-          <span className="rounded-full border border-electric-400/60 bg-electric-400/15 px-3 py-1 text-xs font-bold text-electric-300">
+          <span className="rounded-md bg-ink px-2.5 py-1 text-sm font-semibold text-page">
             {t.packages.popular}
           </span>
         ) : null}
       </div>
 
-      <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{text.name}</h3>
-      <p className="mt-1 text-sm font-semibold text-electric-400">{text.subtitle}</p>
-      <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{text.tagline}</p>
+      <h3 className="mt-6 font-display text-[2.5rem] font-extrabold leading-none">{text.name}</h3>
+      <p className="mt-1 text-sm font-semibold text-ink">{text.subtitle}</p>
+      <p className="mt-4 text-[15px] leading-relaxed text-muted">{text.tagline}</p>
 
       {/* Precio: el de referencia (si lo hay) se muestra tachado */}
       <p className="mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
         {pkg.anchorPrice ? (
-          <span className="text-lg font-bold text-slate-400 line-through tabular-nums">{pkg.anchorPrice}</span>
+          <span className="text-lg font-bold text-muted line-through tabular-nums">{pkg.anchorPrice}</span>
         ) : null}
-        <span className="text-3xl font-bold tracking-tight text-white tabular-nums">{price}</span>
+        <span className="font-display text-5xl font-extrabold leading-none tabular-nums">{price}</span>
       </p>
-      <p className="mt-3 inline-flex rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-300">
+      <p className="mt-3 text-[15px] font-semibold">
         {text.limit}
       </p>
 
-      <ul className="mt-6 space-y-2.5 text-sm text-slate-300">
+      <ul className="mt-6 space-y-2.5 text-sm text-ink">
         {text.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2.5">
             <Check
-              className={cn('mt-0.5 size-4 shrink-0', pkg.popular ? 'text-electric-300' : 'text-electric-400')}
+              className={cn('mt-0.5 size-4 shrink-0', pkg.popular ? 'text-ink' : 'text-ink')}
               strokeWidth={2.5}
               aria-hidden="true"
             />
@@ -77,11 +64,11 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
           href={waLink(text.message)}
           className="w-full"
         >
-          <WhatsAppIcon className={pkg.popular ? 'size-5' : 'size-4 text-whatsapp'} />
+          <WhatsAppIcon className={pkg.popular ? 'size-5' : 'size-4'} />
           {text.cta === 'request' ? t.packages.request : t.packages.start}
         </ActionLink>
       </div>
-    </GlassCard>
+    </Card>
   )
 }
 
@@ -93,20 +80,15 @@ export function Packages() {
     <section
       id="paquetes"
       aria-labelledby="paquetes-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden py-20 sm:py-24 lg:py-32"
+      className={SECTION}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-400/[0.07] blur-[140px]" />
-      </div>
 
       <div className={CONTAINER}>
         <SectionHeading
           id="paquetes-titulo"
-          eyebrow={t.packages.eyebrow}
-          align="center"
           title={
             <>
-              {t.packages.titleA} <span className="text-gradient">{t.packages.titleB}</span>
+              {t.packages.titleA} {t.packages.titleB}
             </>
           }
           lead={t.packages.lead}

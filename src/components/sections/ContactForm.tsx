@@ -29,9 +29,9 @@ const EMPTY_VALUES: FormValues = { name: '', business: '', service: '', message:
 
 // 16 px como mínimo: con menos, Safari en iPhone acerca la página al tocar un campo.
 const FIELD =
-  'w-full rounded-xl border bg-navy-950/70 px-4 text-base text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-400 focus:ring-4'
-const FIELD_OK = 'border-navy-600 hover:border-navy-500 focus:border-electric-400/80 focus:ring-electric-400/15'
-const FIELD_ERROR = 'border-red-400/80 focus:border-red-300/80 focus:ring-red-400/15'
+  'w-full rounded-xl border bg-field px-4 text-base text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:ring-4'
+const FIELD_OK = 'border-line hover:border-line focus:border-ink/50 focus:ring-ink/15'
+const FIELD_ERROR = 'border-error focus:border-error focus:ring-error/20'
 
 function Field({
   id,
@@ -51,12 +51,12 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-slate-200">
+      <label htmlFor={id} className="block text-sm font-semibold text-ink">
         {label}
         {optional ? (
-          <span className="font-medium text-slate-400"> {optionalText}</span>
+          <span className="font-medium text-muted"> {optionalText}</span>
         ) : (
-          <span className="text-electric-400" aria-hidden="true">
+          <span className="text-ink" aria-hidden="true">
             {' '}
             *
           </span>
@@ -64,7 +64,7 @@ function Field({
       </label>
       <div className="mt-2">{children}</div>
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-xs font-semibold text-red-300">
+        <p id={`${id}-error`} role="alert" className="mt-2 text-xs font-semibold text-error">
           {error}
         </p>
       ) : null}
@@ -204,7 +204,7 @@ export function ContactForm() {
             className={cn(
               fieldClass('service'),
               'h-12 cursor-pointer appearance-none pr-11',
-              values.service === '' && 'text-slate-400',
+              values.service === '' && 'text-muted',
             )}
           >
             <option value="" disabled>
@@ -217,7 +217,7 @@ export function ContactForm() {
             ))}
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted"
             aria-hidden="true"
           />
         </div>
@@ -237,15 +237,15 @@ export function ContactForm() {
       </Field>
 
       {selectedAddons.length > 0 ? (
-        <div className="rounded-xl border border-electric-400/30 bg-electric-400/[0.07] p-4">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">
+        <div className="rounded-xl border border-ink/50 bg-ink/10 p-4">
+          <p className="text-sm font-semibold text-ink">
             {text.selectedAddons}
           </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {selectedAddons.map((id) => (
               <li
                 key={id}
-                className="rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-200"
+                className="rounded-lg border border-line bg-field px-3 py-1 text-xs font-semibold text-ink"
               >
                 {t.addons.items[id].title}
               </li>
@@ -282,7 +282,7 @@ export function ContactForm() {
         {text.submit}
       </ActionLink>
 
-      <p className="text-center text-xs leading-relaxed text-slate-400" aria-live="polite">
+      <p className="text-center text-xs leading-relaxed text-muted" aria-live="polite">
         {sent ? text.sentNote : text.readyNote(SITE.phoneDisplay)}
       </p>
     </form>

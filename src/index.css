@@ -5,31 +5,14 @@
    La paleta y las animaciones se definen una sola vez aquí.
    ═══════════════════════════════════════════════════════════════════════════ */
 @theme {
+  /* Titulares: letra ancha de rótulo, solo en tamaños grandes. */
+  --font-display: "Big Shoulders Variable", "Arial Narrow", Impact, sans-serif;
+
   --font-sans:
     "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
-  /* Azul marino: fondos, tarjetas y bordes */
-  --color-navy-950: #060d1a; /* fondo principal */
-  --color-navy-900: #0a1628; /* fondo alterno */
-  --color-navy-800: #0e1f38; /* tarjetas (siempre con transparencia /80) */
-  --color-navy-700: #1e3a5f; /* bordes */
-  --color-navy-600: #2b5384; /* bordes al pasar el cursor */
-  --color-navy-500: #3d6ea6; /* texto e iconos terciarios */
-
-  /* Azul eléctrico / cian: acentos y brillos */
-  --color-electric-300: #7cecff;
-  --color-electric-400: #00d4ff;
-  --color-electric-500: #00a9d6;
-
-  /* Verde oficial de WhatsApp */
-  --color-whatsapp: #25d366;
-  --color-whatsapp-400: #3fe183;
-  --color-whatsapp-600: #1db957;
-
   /* Animaciones */
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-float-slow: float 11s ease-in-out 1.4s infinite;
   /* Entrada del inicio: el título está quieto desde el primer pintado, el texto de apoyo sube 12 px y
      los adornos solo aparecen. */
   --animate-rise-sm: rise-sm 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -40,17 +23,6 @@
 
   /* Curva de salida fuerte (la misma de rise, grow y arc) para botones y micro-interacciones. */
   --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0);
-    }
-    50% {
-      transform: translate3d(0, -12px, 0);
-    }
-  }
-
 
   @keyframes rise-sm {
     from {
@@ -100,6 +72,86 @@
   }
 }
 
+/* Colores por su función. "inline" hace que cada uno tome el valor del tono de su sección. */
+@theme inline {
+  --color-page: var(--c-page); /* fondo */
+  --color-surface: var(--c-surface); /* tarjetas */
+  --color-field: var(--c-field); /* campos y huecos */
+  --color-ink: var(--c-ink); /* texto principal y botones que no son de contacto */
+  --color-muted: var(--c-muted); /* texto de apoyo */
+  --color-line: var(--c-line); /* bordes finos */
+  --color-mark: var(--c-mark); /* palabra destacada e iconos pequeños */
+  --color-action: var(--c-action); /* mango: SOLO para contactar */
+  --color-action-hover: var(--c-action-hover);
+  --color-on-action: var(--c-on-action);
+  --color-error: var(--c-error);
+  --color-frame: var(--il-frame);
+}
+
+/* Selva: el tono por defecto. */
+:root {
+  --c-page: #0b3d2e;
+  --c-surface: #0f4c39;
+  --c-field: #0a3427;
+  --c-ink: #f4f8e8;
+  --c-muted: #b9d6c3;
+  --c-line: rgb(244 248 232 / 0.24);
+  --c-mark: #a8e6b0;
+  --c-action: #ffc629;
+  --c-action-hover: #ffd45c;
+  --c-on-action: #10231b;
+  --c-error: #ffb4a8;
+
+  /* Ilustración del inicio */
+  --il-frame: #062219;
+  --il-frame-line: #041710;
+  --il-screen: #eef6e2;
+  --il-sidebar: #dcebcf;
+  --il-card: #ffffff;
+  --il-line: #0b3d2e;
+  --il-strong: #0b3d2e;
+  --il-text: #23523f;
+  --il-muted: #5b7d6c;
+  --il-main: #157a4e;
+  --il-alt: #a3d9b1;
+}
+
+/* Los otros tonos: una sección (o una tarjeta destacada) lleva la clase y todo lo de dentro cambia. */
+.tono-noche,
+.tono-menta,
+.tono-lima {
+  background-color: var(--c-page);
+  color: var(--c-ink);
+}
+
+.tono-noche {
+  --c-page: #062219;
+  --c-surface: #0b3024;
+  --c-field: #041710;
+}
+
+.tono-menta {
+  --c-page: #c4ebcd;
+  --c-surface: #d9f4de;
+  --c-field: #ecfaee;
+  --c-ink: #0a3427;
+  --c-muted: #2a5745;
+  --c-line: rgb(10 52 39 / 0.26);
+  --c-mark: #146a45;
+  --c-error: #9b1c1c;
+}
+
+.tono-lima {
+  --c-page: #dcec8f;
+  --c-surface: #e9f4b5;
+  --c-field: #f5fad9;
+  --c-ink: #0a3427;
+  --c-muted: #34532f;
+  --c-line: rgb(10 52 39 / 0.28);
+  --c-mark: #146a45;
+  --c-error: #9b1c1c;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    ESTILOS BASE
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -113,8 +165,8 @@
   }
 
   body {
-    background-color: var(--color-navy-950);
-    color: #fff;
+    background-color: var(--c-page);
+    color: var(--c-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -126,22 +178,22 @@
   }
 
   ::selection {
-    background-color: rgb(0 212 255 / 0.28);
-    color: #fff;
+    background-color: var(--c-ink);
+    color: var(--c-page);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-electric-400);
+    outline: 2px solid var(--c-ink);
     outline-offset: 3px;
   }
 
-  /* El autocompletado del navegador pinta los campos de claro: se mantiene el tema oscuro. */
+  /* El autocompletado del navegador cambia el color de los campos: se mantiene el de la sección. */
   input:-webkit-autofill,
   textarea:-webkit-autofill,
   select:-webkit-autofill {
-    -webkit-text-fill-color: #fff;
-    -webkit-box-shadow: 0 0 0 1000px #0a1628 inset;
-    caret-color: #fff;
+    -webkit-text-fill-color: var(--c-ink);
+    -webkit-box-shadow: 0 0 0 1000px var(--c-field) inset;
+    caret-color: var(--c-ink);
   }
 
   /* Accesibilidad: sin animaciones si el usuario lo prefiere. */
@@ -163,29 +215,6 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   UTILIDADES PROPIAS
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* Título con degradado de marca (blanco → cian). */
-@utility text-gradient {
-  background-image: linear-gradient(100deg, #ffffff 0%, #b9f1ff 38%, var(--color-electric-400) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Rejilla técnica de fondo que se desvanece hacia los bordes. */
-@utility bg-grid-fade {
-  background-image:
-    linear-gradient(to right, rgb(30 58 95 / 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(30 58 95 / 0.55) 1px, transparent 1px);
-  background-size: 76px 76px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 15%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 15%, transparent 100%);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
    EFECTOS
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -195,13 +224,13 @@
    la de las propias tarjetas (elevación, borde) y les arrastraba el retraso del escalonado. */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 12px, 0);
 }
 
 [data-reveal].is-in {
   opacity: 1;
   transform: none;
-  animation: reveal-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  animation: reveal-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
 }
 
 /* Variante "fade": solo aparece (sin desplazamiento), para elementos con bordes. */
@@ -216,7 +245,7 @@
 @keyframes reveal-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 26px, 0);
+    transform: translate3d(0, 12px, 0);
   }
 }
 
@@ -226,56 +255,11 @@
   }
 }
 
-/* Brillo que sigue al cursor dentro de una tarjeta (coordenadas en --mx / --my). */
-.spotlight {
-  isolation: isolate;
-}
-
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(
-    380px circle at var(--mx, 50%) var(--my, 0%),
-    rgb(0 212 255 / 0.13),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.45s ease;
-  pointer-events: none;
-}
-
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Línea de luz superior en las tarjetas: blanca y sutil, pegada por dentro del micro-borde. */
-.edge::after {
-  content: "";
-  position: absolute;
-  inset: 0 10% auto 10%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
-  opacity: 0.45;
-  transition: opacity 0.45s ease;
-  pointer-events: none;
-}
-
-.edge:hover::after {
-  opacity: 0.9;
-}
-
 @media (hover: none), (prefers-reduced-motion: reduce) {
   [data-reveal],
   [data-reveal].is-in {
     opacity: 1;
     transform: none;
     animation: none;
-  }
-
-  .spotlight::before {
-    display: none;
   }
 }

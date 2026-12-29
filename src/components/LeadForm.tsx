@@ -28,12 +28,12 @@ const FIELD_ID: Record<keyof LeadValues, string> = {
 }
 
 // Etiqueta visible encima de cada campo (el marcador de posición solo es un ejemplo).
-const LABEL = 'mb-1 block text-xs font-medium text-slate-300'
+const LABEL = 'mb-1 block text-xs font-medium text-ink'
 // 16 px como mínimo: con menos, Safari en iPhone acerca la página al tocar un campo.
 const FIELD =
-  'h-11 w-full rounded-xl border bg-navy-950/70 px-3.5 text-base text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-slate-400 focus:ring-4'
-const FIELD_OK = 'border-navy-600 hover:border-navy-500 focus:border-electric-400/80 focus:ring-electric-400/15'
-const FIELD_ERROR = 'border-red-400/80 focus:border-red-300/80 focus:ring-red-400/15'
+  'h-11 w-full rounded-xl border bg-field px-3.5 text-base text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:ring-4'
+const FIELD_OK = 'border-line hover:border-line focus:border-ink focus:ring-ink'
+const FIELD_ERROR = 'border-error focus:border-error focus:ring-error/20'
 
 /**
  * Formulario corto del inicio (celular y tableta): Nombre, Negocio, Teléfono y Servicio.
@@ -86,11 +86,11 @@ export function LeadForm() {
       id="formulario-rapido"
       noValidate
       onSubmit={onSubmit}
-      className="rounded-2xl border border-white/10 bg-navy-800/70 p-4 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.95)] backdrop-blur-md"
+      className="rounded-2xl border border-line bg-surface p-4  "
     >
-      <p className="text-sm font-semibold text-white">
+      <p className="text-sm font-semibold text-ink">
         {t.leadForm.heading1}{' '}
-        <span className="hidden font-medium text-slate-400 sm:inline">{t.leadForm.heading2}</span>
+        <span className="hidden font-medium text-muted sm:inline">{t.leadForm.heading2}</span>
       </p>
 
       <div className="mt-3 grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2">
@@ -159,7 +159,7 @@ export function LeadForm() {
               aria-describedby={errorFor('service') ? 'lead-error' : undefined}
               value={values.service}
               onChange={update('service')}
-              className={cn(fieldClass('service'), 'cursor-pointer appearance-none pr-11', values.service === '' && 'text-slate-400')}
+              className={cn(fieldClass('service'), 'cursor-pointer appearance-none pr-11', values.service === '' && 'text-muted')}
             >
               <option value="" disabled>
                 {t.leadForm.servicePlaceholder}
@@ -171,7 +171,7 @@ export function LeadForm() {
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+              className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
           </div>
@@ -203,7 +203,7 @@ export function LeadForm() {
         role={attempted && firstField ? 'alert' : undefined}
         className={cn(
           'mt-2.5 text-center text-xs font-semibold',
-          attempted && firstField ? 'text-red-300' : 'font-medium text-slate-400',
+          attempted && firstField ? 'text-error' : 'font-medium text-muted',
         )}
       >
         {attempted && firstField ? t.leadForm.errors[firstField] : t.leadForm.privacy}

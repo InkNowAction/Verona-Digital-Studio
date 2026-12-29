@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ExternalLink, LayoutGrid } from 'lucide-react'
+import { Check, ExternalLink, LayoutGrid } from 'lucide-react'
 import { DEMOS, type Demo } from '../../data/demos'
 import { LIVE_PROJECTS, type LiveProject } from '../../data/proyectos'
 import { useLanguage } from '../../i18n'
@@ -6,7 +6,7 @@ import { cn, displayHost, waLink } from '../../lib/site'
 import { lastRowLayout, revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
+import { CONTAINER, Card, SECTION, SectionHeading } from '../ui/Primitives'
 import { DemoPreview } from '../visuals/DemoPreview'
 import { BrowserFrame, PhoneFrame } from '../visuals/Frames'
 
@@ -16,35 +16,29 @@ function FeaturedProject({ project }: { project: LiveProject }) {
   const text = t.portfolio.project
 
   return (
-    <GlassCard
+    <Card
       data-reveal=""
-      className="overflow-hidden rounded-3xl bg-navy-800/80 backdrop-blur-md lg:grid lg:grid-cols-12"
+      className="overflow-hidden rounded-2xl bg-surface lg:grid lg:grid-cols-12"
     >
       {/* Datos del proyecto */}
       <div className="flex min-w-0 flex-col p-6 sm:p-9 lg:col-span-5 lg:p-11">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-whatsapp/30 bg-whatsapp/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-whatsapp">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-whatsapp opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-whatsapp" />
-            </span>
-            {t.portfolio.live}
-          </span>
-          <span className="rounded-full border border-navy-600 bg-navy-900/70 px-3 py-1 text-xs font-semibold text-slate-300">
+          <span className="rounded-md bg-ink px-2.5 py-1 text-sm font-semibold text-page">{t.portfolio.live}</span>
+          <span className="text-sm font-semibold text-muted">
             {text.niche}
           </span>
         </div>
 
-        <h3 className="mt-6 text-3xl font-bold tracking-[-0.02em] text-white sm:text-4xl">
+        <h3 className="mt-6 font-display text-[3.25rem] font-extrabold leading-[0.95]">
           {text.title}
         </h3>
-        <p className="mt-2 text-lg font-semibold text-electric-400">{text.headline}</p>
-        <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
+        <p className="mt-2 text-lg font-semibold text-ink">{text.headline}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-muted">{text.description}</p>
 
-        <ul className="mt-6 grid gap-x-4 gap-y-3 text-sm text-slate-200 min-[420px]:grid-cols-2">
+        <ul className="mt-6 grid gap-x-4 gap-y-3 text-sm text-ink min-[420px]:grid-cols-2">
           {text.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5">
-              <Check className="mt-0.5 size-4 shrink-0 text-electric-400" strokeWidth={2.5} aria-hidden="true" />
+              <Check className="mt-0.5 size-4 shrink-0 text-ink" strokeWidth={2.5} aria-hidden="true" />
               <span>{feature}</span>
             </li>
           ))}
@@ -65,9 +59,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
       </div>
 
       {/* Capturas del proyecto */}
-      <div className="relative flex min-w-0 items-center border-t border-navy-700/60 bg-linear-to-br from-navy-900/80 to-navy-950/40 px-5 pb-24 pt-6 sm:px-8 sm:pb-28 sm:pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:px-10">
-        <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0 opacity-70" />
-
+      <div className="relative flex min-w-0 items-center border-t border-line bg-field px-5 pb-24 pt-6 sm:px-8 sm:pb-28 sm:pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:px-10">
         <div className="relative mx-auto w-full max-w-[640px]">
           <BrowserFrame url={displayHost(project.url)}>
             <img
@@ -86,7 +78,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
           </div>
         </div>
       </div>
-    </GlassCard>
+    </Card>
   )
 }
 
@@ -97,13 +89,13 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
   const text = t.demos.items[demo.id]
 
   return (
-    <GlassCard
+    <Card
       data-reveal=""
       lift
       style={revealDelay(index * 100)}
-      className="flex min-w-0 items-center gap-4 rounded-2xl bg-navy-800/80 p-4 backdrop-blur-md sm:gap-5 sm:p-5"
+      className="flex min-w-0 items-center gap-4 rounded-2xl bg-surface p-4 sm:gap-5 sm:p-5"
     >
-      <div className="aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-lg ring-1 ring-navy-600 sm:w-[124px]">
+      <div className="aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-lg ring-1 ring-line sm:w-[124px]">
         <DemoPreview
           imageSrc={demo.image}
           alt={t.demos.previewAlt(text.title)}
@@ -112,29 +104,22 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
       </div>
 
       <div className="min-w-0 flex-1">
-        <span
-          className={cn(
-            'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em]',
-            hasUrl ? 'text-whatsapp' : 'text-electric-400',
-          )}
-        >
-          <span className={cn('size-1.5 rounded-full', hasUrl ? 'bg-whatsapp' : 'bg-electric-400')} aria-hidden="true" />
+        <span className="text-sm font-semibold text-muted">
           {hasUrl ? t.portfolio.online : t.portfolio.available}
         </span>
-        <h4 className="mt-2 text-lg font-bold tracking-tight text-white">{text.title}</h4>
-        <p className="mt-0.5 text-sm text-slate-400">{text.niche}</p>
+        <h4 className="mt-2 text-lg font-bold tracking-tight text-ink">{text.title}</h4>
+        <p className="mt-0.5 text-sm text-muted">{text.niche}</p>
         <ActionLink
           variant="ghost"
           size="link"
           external={hasUrl}
           href={hasUrl ? demo.url : waLink(t.demos.requestMessage(text.title))}
-          className="mt-2 text-electric-400 hover:bg-electric-400/10 hover:text-electric-300"
+          className="mt-2 text-ink hover:bg-ink/10 hover:text-ink"
         >
           {hasUrl ? t.portfolio.open : t.portfolio.request}
-          <ArrowRight className="size-4" aria-hidden="true" />
         </ActionLink>
       </div>
-    </GlassCard>
+    </Card>
   )
 }
 
@@ -148,20 +133,15 @@ export function Portfolio() {
     <section
       id="portafolio"
       aria-labelledby="portafolio-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden py-20 sm:py-24 lg:py-32"
+      className={SECTION}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[-10%] top-[10%] size-[560px] rounded-full bg-electric-400/[0.08] blur-[150px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] size-[480px] rounded-full bg-sky-600/[0.08] blur-[140px]" />
-      </div>
 
       <div className={CONTAINER}>
         <SectionHeading
           id="portafolio-titulo"
-          eyebrow={t.portfolio.eyebrow}
           title={
             <>
-              {t.portfolio.titleA} <span className="text-gradient">{t.portfolio.titleB}</span>
+              {t.portfolio.titleA} {t.portfolio.titleB}
             </>
           }
           lead={t.portfolio.lead}
@@ -176,10 +156,10 @@ export function Portfolio() {
         {highlightedDemos.length > 0 ? (
           <div className="mt-14 lg:mt-20">
             <div data-reveal="">
-              <h3 className="text-2xl font-bold tracking-[-0.02em] text-white sm:text-[1.75rem]">
+              <h3 className="font-display text-[2.25rem] font-bold leading-none">
                 {t.portfolio.otherTitle}
               </h3>
-              <p className="mt-2 text-[15px] text-slate-400">{t.portfolio.otherLead}</p>
+              <p className="mt-2 text-[15px] text-muted">{t.portfolio.otherLead}</p>
             </div>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
@@ -193,25 +173,19 @@ export function Portfolio() {
                 data-reveal=""
                 style={revealDelay(highlightedDemos.length * 100)}
                 className={cn(
-                  'group relative flex min-w-0 flex-col gap-6 rounded-2xl border border-dashed border-navy-500 bg-navy-800/40 p-4 outline-none transition-colors duration-300 hover:border-electric-400/50 focus-visible:ring-2 focus-visible:ring-electric-400 sm:justify-between sm:p-5 lg:justify-between',
+                  'group relative flex min-w-0 flex-col gap-6 rounded-2xl border border-dashed border-line bg-surface p-4 outline-none transition-colors duration-300 hover:border-ink/50 focus-visible:ring-2 focus-visible:ring-ink sm:justify-between sm:p-5 lg:justify-between',
                   layout.container,
                 )}
               >
                 <div className="flex items-start gap-4">
-                  <span className="grid size-[52px] shrink-0 place-items-center rounded-xl border border-dashed border-electric-400/50 bg-electric-400/10 text-electric-400">
-                    <LayoutGrid className="size-6" strokeWidth={1.75} aria-hidden="true" />
-                  </span>
+                  <LayoutGrid className="size-7 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                   <div>
-                    <h4 className="text-lg font-bold tracking-tight text-white">{t.portfolio.exploreTitle}</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-400">{t.portfolio.exploreText}</p>
+                    <h4 className="text-lg font-bold tracking-tight text-ink">{t.portfolio.exploreTitle}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{t.portfolio.exploreText}</p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 text-sm font-bold text-electric-400">
+                <span className="shrink-0 self-start text-sm font-bold underline decoration-ink/40 underline-offset-4 group-hover:decoration-ink">
                   {t.portfolio.exploreLink}
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
                 </span>
               </a>
             </div>

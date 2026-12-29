@@ -3,7 +3,7 @@ import type { Language } from '../../i18n/translations'
 import { cn } from '../../lib/site'
 
 const OPTION =
-  'h-10 min-w-11 cursor-pointer rounded-full px-3 text-xs font-bold tracking-[0.08em] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-electric-400'
+  'h-10 min-w-11 cursor-pointer rounded-full px-3 text-xs font-bold tracking-[0.08em] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ink'
 
 const LANGUAGES: readonly Language[] = ['es', 'en']
 
@@ -16,7 +16,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       role="group"
       aria-label={t.nav.language}
       className={cn(
-        'inline-flex rounded-full border border-navy-500 bg-white/[0.04] p-0.5',
+        'inline-flex rounded-full border border-line bg-transparent p-0.5',
         className,
       )}
     >
@@ -29,7 +29,7 @@ export function LanguageToggle({ className }: { className?: string }) {
           onClick={() => setLang(option)}
           className={cn(
             OPTION,
-            lang === option ? 'bg-electric-400 text-navy-950' : 'text-slate-300 hover:text-white',
+            lang === option ? 'bg-ink text-on-action' : 'text-ink hover:text-ink',
           )}
         >
           {option.toUpperCase()}
@@ -50,7 +50,7 @@ export function LanguageToggleCompact({ className }: { className?: string }) {
       aria-label={next === 'en' ? t.nav.switchToEn : t.nav.switchToEs}
       onClick={() => setLang(next)}
       className={cn(
-        'grid size-11 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-xs font-bold tracking-[0.08em] text-white outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
+        'grid size-11 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-xs font-bold tracking-[0.08em] text-ink outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] hover:border-ink hover:bg-ink focus-visible:ring-2 focus-visible:ring-ink active:scale-95',
         className,
       )}
     >

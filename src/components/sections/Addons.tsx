@@ -5,17 +5,17 @@ import { cn, waLink } from '../../lib/site'
 import { clearAddons, isAddonSelected, toggleAddon, useSelectedAddons } from '../../lib/selected-addons'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-import { CONTAINER, SectionHeading } from '../ui/Primitives'
+import { CONTAINER, SECTION, SectionHeading } from '../ui/Primitives'
 
-const COLUMN = 'pb-4 text-xs font-bold uppercase tracking-[0.18em] text-electric-400'
+const COLUMN = 'pb-4 text-sm font-semibold text-ink'
 const CHIP =
-  'rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-200'
+  'rounded-lg border border-line bg-field px-3 py-1 text-xs font-semibold text-ink'
 /** Precio de un extra puntual (ej.: '+$300'). */
 const PRICE =
-  'rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-bold text-slate-200 tabular-nums'
+  'rounded-lg border border-line px-2.5 py-0.5 text-xs font-bold text-ink tabular-nums'
 /** Precio de un servicio mensual (ej.: '$49 – $99 / mes'): en cian, para no confundirlo con los extras. */
 const PRICE_MONTHLY =
-  'whitespace-nowrap rounded-full border border-electric-400/40 bg-electric-400/10 px-2.5 py-0.5 text-xs font-bold text-electric-300 tabular-nums'
+  'whitespace-nowrap rounded-lg border border-ink/50 bg-ink/10 px-2.5 py-0.5 text-xs font-bold text-ink tabular-nums'
 
 /**
  * Tabla de Add-ons. En computadora es una tabla; en celular cada fila se apila
@@ -30,20 +30,15 @@ export function Addons() {
     <section
       id="addons"
       aria-labelledby="addons-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-navy-900/40 py-20 sm:py-24 lg:py-32"
+      className={cn('tono-menta', SECTION)}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[-8%] top-[-10%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />
-        <div className="absolute bottom-[-10%] right-[-8%] size-[520px] rounded-full bg-electric-400/[0.08] blur-[150px]" />
-      </div>
 
       <div className={CONTAINER}>
         <SectionHeading
           id="addons-titulo"
-          eyebrow={t.addons.eyebrow}
           title={
             <>
-              {t.addons.titleA} <span className="text-gradient">{t.addons.titleB}</span>
+              {t.addons.titleA} {t.addons.titleB}
             </>
           }
           lead={t.addons.lead}
@@ -51,7 +46,7 @@ export function Addons() {
 
         <div
           data-reveal="fade"
-          className="mt-12 rounded-2xl border border-white/10 bg-navy-950/40 p-3 sm:p-5 lg:mt-16 lg:p-6"
+          className="mt-12 md:rounded-2xl md:border md:border-line md:bg-field md:p-5 lg:mt-16 lg:p-6"
         >
           <table className="w-full border-separate border-spacing-0 text-left">
             <thead className="hidden md:table-header-group">
@@ -74,14 +69,14 @@ export function Addons() {
                 return (
                   <tr
                     key={addon.id}
-                    className="block rounded-2xl border border-white/10 bg-navy-800/70 p-5 backdrop-blur-md transition-colors duration-300 hover:border-white/20 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-0 md:backdrop-blur-none"
+                    className="block rounded-2xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-ink/50 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-0"
                   >
                     <th
                       scope="row"
                       className="block md:table-cell md:py-5 md:pr-6 md:align-middle"
                     >
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                        <span className="text-base font-bold tracking-tight text-white">{text.title}</span>
+                        <span className="text-base font-bold tracking-tight text-ink">{text.title}</span>
                         {addon.price ? (
                           <span className={addon.monthly ? PRICE_MONTHLY : PRICE}>
                             {addon.monthly ? `${addon.price} ${t.addons.perMonth}` : addon.price}
@@ -89,7 +84,7 @@ export function Addons() {
                         ) : null}
                       </span>
                     </th>
-                    <td className="mt-2 block max-w-xl text-sm leading-relaxed text-slate-400 md:table-cell md:py-5 md:pr-6 md:align-middle">
+                    <td className="mt-2 block max-w-xl text-sm leading-relaxed text-muted md:table-cell md:py-5 md:pr-6 md:align-middle">
                       {text.scope}
                     </td>
                     <td className="mt-4 block md:table-cell md:py-5 md:text-right md:align-middle">
@@ -99,10 +94,10 @@ export function Addons() {
                           aria-pressed={isSelected}
                           onClick={() => toggleAddon(addon.id)}
                           className={cn(
-                            'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
+                            'inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border px-4 text-sm font-bold outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] focus-visible:ring-2 focus-visible:ring-ink active:scale-95',
                             isSelected
-                              ? 'border-electric-400 bg-electric-400 text-navy-950'
-                              : 'border-white/20 bg-white/[0.04] text-white hover:border-white/35 hover:bg-white/[0.07]',
+                              ? 'border-ink bg-ink text-page'
+                              : 'border-line text-ink hover:border-ink/50 hover:bg-ink/10',
                           )}
                         >
                           {isSelected ? (
@@ -121,7 +116,7 @@ export function Addons() {
                           data-track-origin="addon_row"
                           className="shrink-0"
                         >
-                          <WhatsAppIcon className="size-4 text-whatsapp" />
+                          <WhatsAppIcon className="size-4" />
                         </ActionLink>
                       </span>
                     </td>
@@ -135,9 +130,9 @@ export function Addons() {
         {/* Resumen de lo marcado */}
         <div
           data-reveal="fade"
-          className="mt-6 rounded-2xl border border-white/10 bg-navy-950/40 p-5 sm:p-6"
+          className="mt-6 rounded-2xl border border-line bg-field p-5 sm:p-6"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">
+          <p className="text-sm font-semibold text-ink">
             {t.addons.selectedLead}
           </p>
           {selected.length > 0 ? (
@@ -152,21 +147,21 @@ export function Addons() {
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
                   href="#contacto"
-                  className="rounded-full text-sm font-bold text-electric-400 outline-none underline underline-offset-4 hover:text-electric-300 focus-visible:ring-2 focus-visible:ring-electric-400"
+                  className="rounded-full text-sm font-bold text-ink outline-none underline underline-offset-4 hover:text-ink focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   {t.addons.toForm}
                 </a>
                 <button
                   type="button"
                   onClick={clearAddons}
-                  className="cursor-pointer rounded text-sm font-semibold text-slate-400 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400"
+                  className="cursor-pointer rounded text-sm font-semibold text-muted outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   {t.addons.clear}
                 </button>
               </div>
             </>
           ) : (
-            <p className="mt-3 text-sm text-slate-400">{t.addons.selectedNone}</p>
+            <p className="mt-3 text-sm text-muted">{t.addons.selectedNone}</p>
           )}
         </div>
       </div>

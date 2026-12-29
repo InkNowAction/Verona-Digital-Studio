@@ -52,7 +52,7 @@ export function Navbar() {
         onClick={closeMenu}
         aria-hidden="true"
         className={cn(
-          'fixed inset-0 z-40 bg-black/60 backdrop-blur-xs transition-[opacity,visibility] ease-out-strong',
+          'fixed inset-0 z-40 bg-black/60 transition-[opacity,visibility] ease-out-strong',
           open ? 'visible opacity-100 duration-150' : 'invisible opacity-0 duration-100',
         )}
       />
@@ -61,7 +61,7 @@ export function Navbar() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300',
         scrolled || open
-          ? 'border-navy-700/70 bg-navy-950/85 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl'
+          ? 'border-line bg-page  '
           : 'border-transparent bg-transparent',
       )}
     >
@@ -69,7 +69,7 @@ export function Navbar() {
         <a
           href="#inicio"
           aria-label={t.nav.home}
-          className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
+          className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ink"
         >
           <LogoLockup />
         </a>
@@ -84,15 +84,15 @@ export function Navbar() {
                   href={`#${link.id}`}
                   aria-current={isActive ? 'true' : undefined}
                   className={cn(
-                    'relative flex h-[74px] items-center px-3 text-sm font-semibold xl:px-3.5 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-white',
+                    'relative flex h-[74px] items-center px-3 text-sm font-semibold xl:px-3.5 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ink',
+                    isActive ? 'text-ink' : 'text-muted hover:text-ink',
                   )}
                 >
                   {t.nav.links[link.id]}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'absolute inset-x-3 bottom-0 h-0.5 xl:inset-x-3.5 rounded-full bg-electric-400 shadow-[0_0_12px_rgba(0,212,255,0.9)] transition-opacity duration-300',
+                      'absolute inset-x-3 bottom-0 h-0.5 xl:inset-x-3.5 rounded-full bg-ink transition-opacity duration-300',
                       isActive ? 'opacity-100' : 'opacity-0',
                     )}
                   />
@@ -152,7 +152,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            className="grid size-10 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-white transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] outline-none hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95 lg:hidden"
+            className="grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-transparent text-ink transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] outline-none hover:border-ink hover:bg-ink focus-visible:ring-2 focus-visible:ring-ink active:scale-95 lg:hidden"
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
@@ -166,7 +166,7 @@ export function Navbar() {
         inert={!open}
         onClick={(event) => event.stopPropagation()}
         className={cn(
-          'absolute inset-x-0 top-full z-50 border-t border-navy-700/70 bg-navy-950 transition-[translate,opacity,visibility] ease-out-strong lg:hidden',
+          'absolute inset-x-0 top-full z-50 border-t border-line bg-page transition-[translate,opacity,visibility] ease-out-strong lg:hidden',
           open ? 'visible translate-y-0 opacity-100 duration-150' : 'invisible -translate-y-2 opacity-0 duration-100',
         )}
       >
@@ -186,12 +186,12 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     aria-current={isActive ? 'true' : undefined}
                     className={cn(
-                      'flex items-center justify-between border-b border-navy-700/60 py-3.5 text-lg font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
-                      isActive ? 'text-electric-400' : 'text-slate-200 hover:text-white',
+                      'flex items-center justify-between border-b border-line py-3.5 text-lg font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ink',
+                      isActive ? 'text-ink' : 'text-ink hover:text-ink',
                     )}
                   >
                     {t.nav.links[link.id]}
-                    <ArrowRight className="size-4 text-slate-400" aria-hidden="true" />
+                    <ArrowRight className="size-4 text-muted" aria-hidden="true" />
                   </a>
                 </li>
               )
@@ -217,8 +217,8 @@ export function Navbar() {
           </div>
 
           {/* Idioma dentro del menú: solo debajo de 360 px, donde el botón compacto de la barra no cabe */}
-          <div className="mt-6 border-t border-navy-700/60 pt-5 min-[360px]:hidden">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t.nav.language}</p>
+          <div className="mt-6 border-t border-line pt-5 min-[360px]:hidden">
+            <p className="text-sm font-semibold text-muted">{t.nav.language}</p>
             <LanguageToggle className="mt-3" />
           </div>
         </div>

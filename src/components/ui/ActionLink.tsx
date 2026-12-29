@@ -12,18 +12,17 @@ type ActionLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
 // pasa a dos líneas y el botón crece, en vez de salirse de su tarjeta o de la pantalla.
 // (cn() solo concatena clases: un "w-full" de quien lo usa no podía con el texto sin salto.)
 const BASE =
-  'group/btn relative inline-flex min-w-0 cursor-pointer items-center justify-center gap-2.5 rounded-full text-center font-bold leading-snug tracking-[-0.01em] text-balance transition-[translate,scale,background-color,border-color,box-shadow,color] duration-200 ease-out-strong active:duration-[160ms] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 motion-safe:active:scale-[0.98]'
+  'group/btn relative inline-flex min-w-0 cursor-pointer items-center justify-center gap-2.5 rounded-xl text-center font-bold leading-snug tracking-[-0.01em] text-balance transition-[translate,scale,background-color,border-color,box-shadow,color] duration-200 ease-out-strong active:duration-[160ms] select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-page active:translate-y-0 motion-safe:active:scale-[0.98]'
 
-// Brillo suave solo en los botones rellenos (whatsapp, primary). Los secundarios llevan un borde
-// fino claro, sin tinte de acento. motion-safe: con "reducir movimiento" no se elevan.
+// El color "action" se reserva para contactar (whatsapp). Lo demás usa la tinta de su sección.
 const VARIANTS = {
   whatsapp:
-    'bg-whatsapp text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_24px_-14px_rgba(37,211,102,0.6)] motion-safe:hover:-translate-y-0.5 hover:bg-whatsapp-400 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_28px_-14px_rgba(37,211,102,0.7)]',
+    'bg-action text-on-action hover:bg-action-hover',
   primary:
-    'bg-electric-400 text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_8px_24px_-14px_rgba(0,212,255,0.6)] motion-safe:hover:-translate-y-0.5 hover:bg-electric-300',
+    'bg-ink text-page hover:bg-ink/85',
   secondary:
-    'border border-white/20 bg-white/[0.04] text-white motion-safe:hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.07]',
-  ghost: 'text-slate-300 hover:bg-white/5 hover:text-white',
+    'border border-ink/45 text-ink hover:border-ink hover:bg-ink/5',
+  ghost: 'text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink',
 } as const
 
 // Altura mínima, nunca fija: una etiqueta de dos líneas hace más alto el botón.

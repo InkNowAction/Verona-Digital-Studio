@@ -37,11 +37,13 @@ await build({
 })
 const { render, detectLanguageSource, base } = await import(pathToFileURL(resolve(SSR_DIR, 'entry.mjs')).href)
 
-// La letra principal se pide junto con la página: evita que el texto se recoloque al llegar.
-const font = readdirSync(`${DIST}/assets`).find((file) => /latin-wght-normal.*\.woff2$/.test(file))
-if (!font) fail('no se encontró la letra principal en dist/assets.')
+// Las dos letras (texto y titulares) se piden junto con la página: evita que el texto se recoloque al llegar.
+const fonts = readdirSync(`${DIST}/assets`).filter((file) => /-latin-wght-normal.*\.woff2$/.test(file))
+if (fonts.length !== 2) fail(`se esperaban 2 letras en dist/assets y hay ${fonts.length}.`)
 
-const head = `<link rel="preload" href="${base}assets/${font}" as="font" type="font/woff2" crossorigin />
+const head = `${fonts
+  .map((font) => `<link rel="preload" href="${base}assets/${font}" as="font" type="font/woff2" crossorigin />`)
+  .join('\n    ')}
     <script>
       // Quien usa inglés no debe ver el español del HTML: se oculta hasta que la página esté en inglés.
       // Si el código no llegara a cargar, a los 6 segundos se muestra igualmente.
@@ -65,12 +67,18 @@ for (const page of PAGES) {
   const html = readFileSync(file, 'utf8')
   if (!html.includes(EMPTY_ROOT)) fail(`${file} no trae ${EMPTY_ROOT}.`)
 
+  // Los estilos van dentro de la página: se ve antes, sin esperar a otro archivo.
+  const sheet = html.match(/<link rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/)
+  if (!sheet) fail(`${file} no enlaza su hoja de estilos.`)
+  const css = readFileSync(`${DIST}/${sheet[1].slice(base.length)}`, 'utf8')
+
   const content = render(`${base}${page}`)
   if (!content.includes('<h1')) fail(`${file} salió sin título principal.`)
 
   // Con funciones: en los textos hay "$" (precios) y replace() los trataría como códigos especiales.
   const result = html
     .replace(/\s*<noscript>[\s\S]*?<\/noscript>/, '')
+    .replace(sheet[0], () => `<style>${css}</style>`)
     .replace('</head>', () => head)
     .replace(EMPTY_ROOT, () => `<div id="root">${content}</div>`)
   writeFileSync(file, result)

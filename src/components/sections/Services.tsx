@@ -1,90 +1,66 @@
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { SERVICES, type Service } from '../../data/services'
 import { useLanguage } from '../../i18n'
-import { waLink } from '../../lib/site'
+import { cn, waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
+import { CONTAINER, SECTION, SectionHeading } from '../ui/Primitives'
 
-function ServiceCard({ service, index }: { service: Service; index: number }) {
+function ServiceItem({ service, index }: { service: Service; index: number }) {
   const { t } = useLanguage()
   const Icon = service.icon
   const text = t.services.items[service.id]
 
   return (
-    <GlassCard
+    <div
       data-reveal=""
-      lift
-      style={revealDelay((index % 3) * 90)}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
+      style={revealDelay((index % 3) * 60)}
+      className="flex h-full min-w-0 flex-col border-t-2 border-ink pt-6"
     >
-      <div className="flex items-start justify-between p-6 pb-0 sm:p-7 sm:pb-0">
-        <span className="grid size-[52px] place-items-center rounded-xl bg-electric-400/10 text-electric-400 ring-1 ring-electric-400/25 ring-inset shadow-[0_0_28px_-6px_rgba(0,212,255,0.6)] transition-colors duration-300 group-hover:bg-electric-400/15">
-          <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-        </span>
-        <span aria-hidden="true" className="text-sm font-bold tracking-[0.2em] text-navy-500">
-          0{index + 1}
-        </span>
-      </div>
+      <Icon className="size-8" strokeWidth={1.75} aria-hidden="true" />
+      <h3 className="mt-5 font-display text-[2rem] font-bold leading-none">{text.title}</h3>
+      <p className="mt-3 text-base leading-relaxed text-muted">{text.description}</p>
 
-      <h3 className="px-6 pt-6 text-xl font-bold tracking-tight text-white sm:px-7">{text.title}</h3>
-      <p className="px-6 pt-3 text-[15px] leading-relaxed text-slate-400 sm:px-7">{text.description}</p>
-
-      <ul className="space-y-2.5 px-6 pt-5 text-sm text-slate-300 sm:px-7">
+      <ul className="mt-5 space-y-2 text-[15px]">
         {text.benefits.map((benefit) => (
           <li key={benefit} className="flex items-start gap-2.5">
-            <Check className="mt-0.5 size-4 shrink-0 text-electric-400" strokeWidth={2.5} aria-hidden="true" />
+            <Check className="mt-1 size-4 shrink-0 text-mark" strokeWidth={2.5} aria-hidden="true" />
             <span>{benefit}</span>
           </li>
         ))}
       </ul>
 
-      <div className="mt-auto px-6 pb-6 pt-7 sm:px-7 sm:pb-7">
-        <ActionLink external href={waLink(text.quoteMessage)} className="w-full">
-          <WhatsAppIcon className="size-4 text-whatsapp" />
+      <div className="mt-auto pt-7">
+        <ActionLink external href={waLink(text.quoteMessage)}>
+          <WhatsAppIcon className="size-4" />
           {t.common.quote}
-          <ArrowRight
-            className="size-4 text-slate-400 transition-[translate,color] duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1 group-hover/btn:text-white"
-            aria-hidden="true"
-          />
         </ActionLink>
       </div>
-    </GlassCard>
+    </div>
   )
 }
 
-/** Los 6 servicios, en una cuadrícula de 1, 2 o 3 columnas. */
+/** Los 6 servicios, en vertical y en 1, 2 o 3 columnas. */
 export function Services() {
   const { t } = useLanguage()
 
   return (
-    <section
-      id="servicios"
-      aria-labelledby="servicios-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden py-20 sm:py-24 lg:py-32"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-400/[0.07] blur-[140px]" />
-        <div className="absolute bottom-0 right-0 size-[460px] translate-x-1/3 translate-y-1/3 rounded-full bg-sky-500/[0.08] blur-[130px]" />
-        <div className="absolute left-0 top-1/2 size-[380px] -translate-x-1/2 rounded-full bg-sky-600/[0.07] blur-[130px]" />
-      </div>
-
+    <section id="servicios" aria-labelledby="servicios-titulo" className={cn('tono-menta', SECTION)}>
       <div className={CONTAINER}>
         <SectionHeading
           id="servicios-titulo"
-          eyebrow={t.services.eyebrow}
           title={
             <>
-              {t.services.titleA} <span className="text-gradient">{t.services.titleB}</span>
+              {t.services.titleA} {t.services.titleB}
             </>
           }
           lead={t.services.lead}
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16">
           {SERVICES.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} />
+            <ServiceItem key={service.id} service={service} index={index} />
           ))}
         </div>
       </div>

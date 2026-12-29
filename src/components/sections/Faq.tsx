@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { FAQ_IDS } from '../../data/faq'
 import { useLanguage } from '../../i18n'
 import { cn } from '../../lib/site'
-import { CONTAINER, SectionHeading } from '../ui/Primitives'
+import { CONTAINER, SECTION, SectionHeading } from '../ui/Primitives'
 
 /**
  * Preguntas frecuentes en acordeón.
@@ -17,29 +17,20 @@ export function Faq() {
     setOpen((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]))
 
   return (
-    <section
-      id="faq"
-      aria-labelledby="faq-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden py-20 sm:py-24 lg:py-32"
-    >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-400/[0.07] blur-[140px]" />
-      </div>
-
-      <div className={CONTAINER}>
+    <section id="faq" aria-labelledby="faq-titulo" className={cn('tono-lima', SECTION)}>
+      <div className={cn(CONTAINER, 'grid gap-10 lg:grid-cols-12 lg:gap-12')}>
         <SectionHeading
           id="faq-titulo"
-          eyebrow={t.faq.eyebrow}
-          align="center"
+          className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start"
           title={
             <>
-              {t.faq.titleA} <span className="text-gradient">{t.faq.titleB}</span> {t.faq.titleC}
+              {t.faq.titleA} {t.faq.titleB} {t.faq.titleC}
             </>
           }
           lead={t.faq.lead}
         />
 
-        <div data-reveal="" className="mx-auto mt-12 grid max-w-3xl gap-3 lg:mt-16">
+        <div data-reveal="fade" className="border-t border-line lg:col-span-7">
           {FAQ_IDS.map((id) => {
             const item = t.faq.items[id]
             const isOpen = open.includes(id)
@@ -47,15 +38,7 @@ export function Faq() {
             const panelId = `faq-panel-${id}`
 
             return (
-              <div
-                key={id}
-                className={cn(
-                  'rounded-2xl border transition-colors duration-300',
-                  isOpen
-                    ? 'border-electric-400/40 bg-navy-800/80'
-                    : 'border-white/10 bg-navy-800/50 hover:border-white/25',
-                )}
-              >
+              <div key={id} className="border-b border-line">
                 <h3>
                   <button
                     type="button"
@@ -63,12 +46,12 @@ export function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggle(id)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-base font-bold text-white outline-none transition-colors duration-200 hover:text-electric-300 focus-visible:ring-2 focus-visible:ring-electric-400 sm:px-6 sm:text-lg"
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg py-5 text-left text-lg font-bold outline-none focus-visible:ring-2 focus-visible:ring-ink"
                   >
                     {item.question}
                     <ChevronDown
                       className={cn(
-                        'size-5 shrink-0 text-electric-400 transition-transform duration-300 ease-out',
+                        'size-5 shrink-0 transition-transform duration-200 ease-out-strong',
                         isOpen && 'rotate-180',
                       )}
                       aria-hidden="true"
@@ -87,9 +70,7 @@ export function Faq() {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-[15px] leading-relaxed text-slate-400 sm:px-6 sm:text-base">
-                      {item.answer}
-                    </p>
+                    <p className="max-w-[62ch] pb-6 text-base leading-relaxed text-muted">{item.answer}</p>
                   </div>
                 </div>
               </div>

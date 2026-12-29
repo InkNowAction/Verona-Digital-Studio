@@ -1,11 +1,11 @@
-import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
+import { ExternalLink} from 'lucide-react'
 import { DEMOS, type Demo } from '../../data/demos'
 import { useLanguage } from '../../i18n'
 import { cn, displayHost, waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
+import { CONTAINER, Card, SECTION, SectionHeading } from '../ui/Primitives'
 import { DemoPreview } from '../visuals/DemoPreview'
 import { BrowserFrame } from '../visuals/Frames'
 
@@ -29,12 +29,7 @@ function DemoPreviewFrame({ demo, label }: { demo: Demo; label: string }) {
         <DemoPreview
           imageSrc={demo.image}
           alt={t.demos.previewAlt(text.title)}
-          className="absolute inset-0 size-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
-        />
-        {/* Al pasar el cursor, el pie de la captura se funde con la tarjeta (solo opacidad). */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-navy-800/95 to-transparent opacity-0 transition-opacity duration-500 motion-safe:group-hover:opacity-100"
+          className="absolute inset-0 size-full"
         />
       </div>
     </BrowserFrame>
@@ -49,19 +44,14 @@ function DemoDetails({ demo }: { demo: Demo }) {
 
   return (
     <div className="flex min-w-0 flex-1 flex-col p-6 sm:p-7">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">{text.niche}</p>
+      <p className="text-sm font-semibold text-ink">{text.niche}</p>
 
-      <h3 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
+      <h3 className="mt-3 font-display text-[2rem] font-bold leading-none">{text.title}</h3>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted">{text.description}</p>
 
-      <ul className="mt-4 flex flex-wrap gap-2">
+      <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
         {text.features.map((feature) => (
-          <li
-            key={feature}
-            className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-semibold text-slate-300"
-          >
-            {feature}
-          </li>
+          <li key={feature}>{feature}</li>
         ))}
       </ul>
 
@@ -82,10 +72,6 @@ function DemoDetails({ demo }: { demo: Demo }) {
         )}
         <ActionLink variant="ghost" size="link" external href={waLink(t.demos.quoteMessage(text.title))}>
           {t.common.quote}
-          <ArrowRight
-            className="size-4 text-slate-400 transition-[translate,color] duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1 group-hover/btn:text-white"
-            aria-hidden="true"
-          />
         </ActionLink>
       </div>
     </div>
@@ -101,17 +87,17 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
   const { t } = useLanguage()
 
   return (
-    <GlassCard
+    <Card
       data-reveal=""
       lift
       style={revealDelay((index % 3) * 90)}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
+      className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-surface"
     >
-      <div className="bg-linear-to-b from-navy-900/90 to-navy-900/30 px-4 pt-5 sm:px-5 sm:pt-6">
+      <div className="px-4 pt-5 sm:px-5 sm:pt-6">
         <DemoPreviewFrame demo={demo} label={t.demos.preview} />
       </div>
       <DemoDetails demo={demo} />
-    </GlassCard>
+    </Card>
   )
 }
 
@@ -131,21 +117,15 @@ export function Demos() {
     <section
       id="demos"
       aria-labelledby="demos-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden border-y border-navy-700/60 bg-navy-900/40 py-20 sm:py-24 lg:py-32"
+      className={cn('tono-noche', SECTION)}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[-8%] top-[-10%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />
-        <div className="absolute bottom-[-10%] right-[-8%] size-[520px] rounded-full bg-electric-400/[0.08] blur-[150px]" />
-      </div>
 
       <div className={CONTAINER}>
         <SectionHeading
           id="demos-titulo"
-          eyebrow={t.demos.eyebrow}
-          align="center"
           title={
             <>
-              {t.demos.titleA} <span className="text-gradient">{t.demos.titleB}</span>
+              {t.demos.titleA} {t.demos.titleB}
             </>
           }
           lead={t.demos.lead}
@@ -162,27 +142,20 @@ export function Demos() {
             data-reveal=""
             style={revealDelay((count % 3) * 90)}
             className={cn(
-              'relative flex min-w-0 flex-col justify-center gap-6 rounded-2xl border border-dashed border-white/20 bg-navy-800/40 p-6 transition-colors duration-300 hover:border-electric-400/60 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:p-7',
+              'relative flex min-w-0 flex-col justify-center gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-ink/50 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:p-7',
               CTA_FULL_ROW ? 'lg:col-span-3' : 'lg:col-span-1 lg:flex-col lg:items-stretch lg:justify-center',
             )}
           >
             <div className="flex min-w-0 items-start gap-4">
-              <span className="grid size-[52px] shrink-0 place-items-center rounded-xl border border-dashed border-electric-400/50 bg-electric-400/10 text-electric-400">
-                <Sparkles className="size-6" strokeWidth={1.75} aria-hidden="true" />
-              </span>
               <div className="min-w-0">
-                <h3 className="text-xl font-bold tracking-tight text-white">{t.demos.ctaTitle}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{t.demos.ctaText}</p>
+                <h3 className="font-display text-[2rem] font-bold leading-none">{t.demos.ctaTitle}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{t.demos.ctaText}</p>
               </div>
             </div>
 
             <ActionLink variant="whatsapp" external href={waLink(t.demos.ctaMessage)} className="shrink-0">
               <WhatsAppIcon className="size-4" />
               {t.demos.ctaButton}
-              <ArrowRight
-                className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1"
-                aria-hidden="true"
-              />
             </ActionLink>
           </div>
         </div>

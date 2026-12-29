@@ -6,7 +6,7 @@ import { cn, waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
+import { CONTAINER, Card, SECTION, SectionHeading } from '../ui/Primitives'
 
 /** Pone en resaltado "ads.google.com" dentro de la nota de transparencia. */
 function renderNote(text: string): ReactNode {
@@ -14,7 +14,7 @@ function renderNote(text: string): ReactNode {
   return (
     <>
       {before}
-      <strong className="font-bold text-white">ads.google.com</strong>
+      <strong className="font-bold text-ink">ads.google.com</strong>
       {after}
     </>
   )
@@ -26,54 +26,37 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   const text = t.plans.items[plan.id]
 
   return (
-    <GlassCard
+    <Card
       data-reveal=""
       lift
-      accent={plan.recommended}
       style={revealDelay((index % 3) * 110)}
       className={cn(
         // min-w-0: sin esto una etiqueta larga obliga a la columna a crecer y la tarjeta sale de la pantalla.
-        'group relative flex h-full min-w-0 flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md sm:p-7',
-        plan.recommended && 'order-first lg:order-none',
+        'flex h-full min-w-0 flex-col rounded-2xl p-6 sm:p-7',
+        plan.recommended ? 'tono-lima order-first lg:order-none' : 'bg-surface',
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <span
-          className={cn(
-            'grid size-[52px] place-items-center rounded-xl ring-1 ring-inset',
-            plan.recommended
-              ? 'bg-electric-400 text-navy-950 ring-electric-300/60 shadow-[0_0_24px_-8px_rgba(0,212,255,0.55)]'
-              : 'bg-electric-400/10 text-electric-400 ring-electric-400/25 transition-colors duration-300 group-hover:bg-electric-400/15',
-          )}
-        >
-          <Icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
-        </span>
-        <span
-          className={cn(
-            'rounded-full border px-3 py-1 text-xs font-bold',
-            plan.recommended
-              ? 'border-electric-400/60 bg-electric-400/15 text-electric-300'
-              : 'border-navy-600 bg-navy-950/60 text-slate-300',
-          )}
-        >
+        <Icon className="size-8" strokeWidth={1.75} aria-hidden="true" />
+        <span className={cn('text-sm font-semibold', plan.recommended ? 'rounded-md bg-ink px-2.5 py-1 text-page' : 'text-muted')}>
           {text.tag}
         </span>
       </div>
 
-      <h3 className="mt-6 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
+      <h3 className="mt-6 font-display text-[2rem] font-bold leading-none">{text.title}</h3>
 
       <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="text-3xl font-bold tracking-tight text-white tabular-nums">{plan.price}</span>
-        <span className="text-sm font-semibold text-slate-400">{text.priceNote}</span>
+        <span className="font-display text-5xl font-extrabold leading-none tabular-nums">{plan.price}</span>
+        <span className="text-sm font-semibold text-muted">{text.priceNote}</span>
       </p>
 
-      <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-muted">{text.description}</p>
 
-      <ul className="mt-5 space-y-2.5 text-sm text-slate-300">
+      <ul className="mt-5 space-y-2.5 text-sm text-ink">
         {text.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2.5">
             <Check
-              className={cn('mt-0.5 size-4 shrink-0', plan.recommended ? 'text-electric-300' : 'text-electric-400')}
+              className={cn('mt-0.5 size-4 shrink-0', plan.recommended ? 'text-ink' : 'text-ink')}
               strokeWidth={2.5}
               aria-hidden="true"
             />
@@ -89,11 +72,11 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
           href={waLink(text.message)}
           className="w-full"
         >
-          <WhatsAppIcon className={plan.recommended ? 'size-5' : 'size-4 text-whatsapp'} />
+          <WhatsAppIcon className={plan.recommended ? 'size-5' : 'size-4'} />
           {text.button}
         </ActionLink>
       </div>
-    </GlassCard>
+    </Card>
   )
 }
 
@@ -105,21 +88,15 @@ export function Plans() {
     <section
       id="planes"
       aria-labelledby="planes-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden border-y border-navy-700/60 bg-navy-900/40 py-20 sm:py-24 lg:py-32"
+      className={SECTION}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[-10%] top-[-10%] size-[520px] rounded-full bg-electric-400/[0.08] blur-[150px]" />
-        <div className="absolute bottom-[-10%] left-[-8%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />
-      </div>
 
       <div className={CONTAINER}>
         <SectionHeading
           id="planes-titulo"
-          eyebrow={t.plans.eyebrow}
-          align="center"
           title={
             <>
-              {t.plans.titleA} <span className="text-gradient">{t.plans.titleB}</span> {t.plans.titleC}
+              {t.plans.titleA} {t.plans.titleB} {t.plans.titleC}
             </>
           }
           lead={t.plans.lead}
@@ -134,30 +111,23 @@ export function Plans() {
         {/* Nota de transparencia sobre el dinero de los anuncios */}
         <div
           data-reveal="fade"
-          className="mt-8 flex flex-col gap-4 rounded-2xl border border-electric-400/30 bg-electric-400/[0.07] p-5 sm:flex-row sm:items-start sm:p-6 lg:mt-10"
+          className="mt-10 flex max-w-4xl items-start gap-4 border-t border-line pt-8"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-electric-400/15 text-electric-300 ring-1 ring-electric-400/30 ring-inset">
-            <Info className="size-5" strokeWidth={2} aria-hidden="true" />
-          </span>
+          <Info className="mt-0.5 size-6 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <div className="min-w-0">
-            <h3 className="text-base font-bold text-white">{t.plans.noteTitle}</h3>
-            <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-slate-300">
+            <h3 className="text-base font-bold text-ink">{t.plans.noteTitle}</h3>
+            <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-ink">
               {renderNote(t.plans.noteText)}
             </p>
           </div>
         </div>
 
         {/* Negocios a los que servimos */}
-        <div data-reveal="fade" className="mt-8 flex flex-col items-center gap-3 text-center">
-          <p className="text-sm font-semibold text-slate-400">{t.plans.nichesLabel}</p>
-          <ul aria-label={t.plans.nichesLabelAria} className="flex flex-wrap justify-center gap-2.5">
+        <div data-reveal="fade" className="mt-8">
+          <p className="text-sm font-semibold text-muted">{t.plans.nichesLabel}</p>
+          <ul aria-label={t.plans.nichesLabelAria} className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-lg font-semibold">
             {t.plans.niches.map((niche) => (
-              <li
-                key={niche}
-                className="rounded-full border border-navy-600 bg-navy-800/70 px-4 py-2 text-sm font-semibold text-slate-200"
-              >
-                {niche}
-              </li>
+              <li key={niche}>{niche}</li>
             ))}
           </ul>
         </div>

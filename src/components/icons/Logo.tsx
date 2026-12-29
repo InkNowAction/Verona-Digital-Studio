@@ -11,7 +11,7 @@ import logoFijo from '../Logo/logo-mark-256.webp'
  * tapa el nombre que empieza a asomar en el borde de abajo.
  */
 const LOGO_BOX =
-  'relative shrink-0 overflow-hidden bg-[#060d1c] [mask-image:linear-gradient(to_bottom,#000_87%,transparent_95%)]'
+  'relative shrink-0 overflow-hidden bg-[#060d1c] after:absolute after:inset-x-0 after:bottom-0 after:h-[14%] after:bg-[#060d1c]'
 const LOGO_MEDIA = 'absolute left-1/2 w-[216.6%] max-w-none -translate-x-1/2'
 
 /**
@@ -90,8 +90,8 @@ export function LogoLockup({
         ) : null}
       </span>
       <span className="flex flex-col leading-none">
-        <span className="text-[17px] font-bold tracking-[0.09em] text-white">VERONA</span>{' '}
-        <span className="mt-[5px] text-[9.5px] font-bold tracking-[0.3em] text-electric-400">
+        <span className="text-[17px] font-bold tracking-[0.09em] text-ink">VERONA</span>{' '}
+        <span className="mt-[5px] text-[9.5px] font-bold tracking-[0.3em] text-ink">
           DIGITAL STUDIO
         </span>
       </span>

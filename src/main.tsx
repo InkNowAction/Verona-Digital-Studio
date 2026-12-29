@@ -1,3 +1,4 @@
+import '@fontsource-variable/big-shoulders'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'

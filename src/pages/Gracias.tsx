@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, type ReactNode } from 'react'
-import { ArrowRight, Phone } from 'lucide-react'
+import { Phone } from 'lucide-react'
 import { useLanguage } from '../i18n'
 import { LogoLockup } from '../components/icons/Logo'
 import { WhatsAppIcon } from '../components/icons/WhatsAppIcon'
@@ -48,53 +48,46 @@ export function Gracias() {
   ]
 
   return (
-    <main className="relative isolate flex min-h-dvh flex-col overflow-hidden px-5 py-6 sm:px-8">
-      {/* Fondo decorativo */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="bg-grid-fade absolute inset-0" />
-        <div className="absolute left-1/2 top-[-16rem] size-[560px] -translate-x-1/2 rounded-full bg-whatsapp/[0.16] blur-[150px]" />
-      </div>
+    <main className="flex min-h-dvh flex-col overflow-hidden px-5 py-6 sm:px-8">
 
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between">
         <a
           href={homeUrl()}
           aria-label={t.nav.home}
-          className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
+          className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ink"
         >
           <LogoLockup />
         </a>
       </header>
 
       <section aria-labelledby="gracias-titulo" className="mx-auto flex w-full max-w-xl flex-1 items-center py-10 sm:py-14">
-        <div className="edge relative w-full rounded-3xl border border-navy-600/80 bg-navy-800/80 p-6 text-center backdrop-blur-md sm:p-10">
+        <div className="w-full">
           {/* WhatsApp, y no una marca de "listo": la solicitud aún tiene que enviarse desde ahí. */}
-          <span className="mx-auto grid size-16 place-items-center rounded-full bg-whatsapp text-navy-950 shadow-[0_0_44px_-8px_rgba(37,211,102,0.85)]">
-            <WhatsAppIcon className="size-8" />
-          </span>
+          <WhatsAppIcon className="size-12 text-mark" />
 
           <h1
             id="gracias-titulo"
-            className="mt-6 text-3xl font-bold leading-tight tracking-[-0.025em] text-white sm:text-4xl"
+            className="mt-6 text-balance font-display text-[clamp(2.75rem,12vw,4.5rem)] font-extrabold leading-[0.95]"
           >
             {firstName ? text.greeting(firstName) : text.genericTitle}
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-400 sm:text-lg">{text.lead}</p>
+          <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">{text.lead}</p>
 
           {lead ? (
             <dl className="mt-6 grid gap-2 text-left text-sm">
               {summary.map(([label, value]) => (
                 <div
                   key={label}
-                  className="flex items-baseline justify-between gap-4 rounded-xl border border-navy-700/70 bg-navy-950/50 px-4 py-2.5"
+                  className="flex items-baseline justify-between gap-4 rounded-xl border border-line bg-field px-4 py-2.5"
                 >
-                  <dt className="shrink-0 font-semibold text-slate-400">{label}</dt>
-                  <dd className="text-right font-semibold text-white">{value}</dd>
+                  <dt className="shrink-0 font-semibold text-muted">{label}</dt>
+                  <dd className="text-right font-semibold text-ink">{value}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
 
-          <p className="mt-7 text-sm font-semibold text-slate-300">{text.prompt}</p>
+          <p className="mt-7 text-sm font-semibold text-ink">{text.prompt}</p>
           {/* Conversión de Google Ads: aquí, al tocar el botón (trackConversion la cuenta una sola vez). */}
           <ActionLink
             variant="whatsapp"
@@ -114,15 +107,14 @@ export function Gracias() {
 
           <a
             href={homeUrl()}
-            className="mt-6 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-slate-400 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400"
+            className="mt-6 inline-flex items-center gap-2 rounded-full text-sm font-semibold text-muted outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-ink"
           >
             {t.common.backHome}
-            <ArrowRight className="size-4" aria-hidden="true" />
           </a>
         </div>
       </section>
 
-      <footer className="mx-auto w-full max-w-7xl text-sm text-slate-400">
+      <footer className="mx-auto w-full max-w-7xl text-sm text-muted">
         © <CurrentYear /> {SITE.name} · {SITE.location}
       </footer>
     </main>
