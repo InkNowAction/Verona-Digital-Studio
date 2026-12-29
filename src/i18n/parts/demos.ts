@@ -2,6 +2,7 @@
 export const demos = {
   es: {
     eyebrow: 'Demos disponibles',
+    swipe: (count: number) => `Desliza para ver las ${count} demos`,
     titleA: 'Mira cómo se vería tu negocio',
     titleB: 'en línea',
     lead: 'Demos listas para explorar. Elige la que se parezca a tu giro y la adaptamos a tu marca: colores, logo, productos y texto.',
@@ -64,13 +65,14 @@ export const demos = {
         niche: 'HVAC y aire acondicionado',
         title: 'Alisio',
         description:
-          'Demo bilingüe mobile-first con un antes y después que enfría la sala al deslizar, proceso en 5 pasos, 4 servicios con precios de ejemplo, verificador de ZIP y formulario de cotización.',
+          'El cliente desliza y ve cómo se enfría la sala, revisa si atienden su ZIP y pide cotización, en español o inglés.',
         features: ['Bilingüe ES/EN', 'Antes y después deslizable', 'Proceso en 5 pasos', 'Cobertura en Tampa Bay'],
       },
     },
   },
   en: {
     eyebrow: 'Available demos',
+    swipe: (count: number) => `Swipe to see all ${count} demos`,
     titleA: 'See what your business would look like',
     titleB: 'online',
     lead: 'Ready-to-explore demos. Pick the one closest to your industry and we adapt it to your brand: colors, logo, products and copy.',
@@ -132,7 +134,7 @@ export const demos = {
         niche: 'HVAC & air conditioning',
         title: 'Alisio',
         description:
-          'Bilingual mobile-first HVAC demo with a slide-to-cool before/after, a 5-step process, 4 services with sample prices, a ZIP coverage checker and a quote form.',
+          'Visitors slide to watch the room cool down, check if their ZIP is covered and request a quote, in English or Spanish.',
         features: ['Bilingual ES/EN', 'Slide-to-cool before/after', '5-step process', 'Tampa Bay coverage'],
       },
     },

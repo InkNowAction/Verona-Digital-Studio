@@ -5,14 +5,14 @@ import { LeadForm } from '../LeadForm'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER } from '../ui/Primitives'
-import { HeroShowcase } from '../visuals/HeroShowcase'
+import { HeroPhones } from '../visuals/HeroPhones'
 
 /**
  * Inicio: título, llamadas a la acción y composición visual.
  *
  * En celular (pensado para las campañas de Google) lo primero que se ve, sin hacer scroll, es:
- * título → botón de WhatsApp → botón "Llamar ahora" → formulario corto.
- * La lista de servicios y la ilustración van después.
+ * título → botón de WhatsApp → botón "Llamar ahora" → trabajos de verdad. Después van el formulario
+ * corto y la lista de servicios.
  * En escritorio se mantiene el orden original: título → servicios → botones.
  */
 export function Hero() {
@@ -24,9 +24,9 @@ export function Hero() {
       aria-labelledby="inicio-titulo"
       className="relative isolate overflow-hidden pb-14 pt-[5.5rem] sm:pt-28 lg:pb-24 lg:pt-32"
     >
-      <div className={cn(CONTAINER, 'grid items-center gap-12 lg:grid-cols-12 lg:gap-8')}>
-        {/* Texto */}
-        <div className="flex flex-col lg:col-span-6">
+      <div className={cn(CONTAINER, 'flex flex-col lg:grid lg:grid-cols-12 lg:items-center lg:gap-8')}>
+        {/* Texto. En celular "contents" deja que los trabajos se coloquen entre los botones y el formulario. */}
+        <div className="contents lg:col-span-6 lg:flex lg:flex-col">
           {/* Título: el beneficio para el negocio y la zona; el nombre del estudio va justo debajo */}
           <h1
             id="inicio-titulo"
@@ -78,7 +78,7 @@ export function Hero() {
           </div>
 
           {/* Formulario corto: solo en celular y tableta */}
-          <div className="animate-rise-sm order-4 mt-3 [animation-delay:360ms] lg:hidden">
+          <div className="animate-rise-sm order-4 mt-8 [animation-delay:360ms] lg:hidden">
             <LeadForm />
           </div>
 
@@ -94,8 +94,8 @@ export function Hero() {
         </div>
 
         {/* Composición visual */}
-        <div className="-mx-3 min-w-0 lg:col-span-6 lg:mx-0 lg:-mr-6 lg:mt-4 lg:self-start">
-          <HeroShowcase className="animate-fade mx-auto w-full max-w-[600px] lg:max-w-none [animation-delay:200ms] motion-reduce:animate-none" />
+        <div className="order-3 mt-8 min-w-0 lg:order-none lg:col-span-6 lg:mt-0">
+          <HeroPhones className="mx-auto w-full max-w-[600px] lg:max-w-none" />
         </div>
       </div>
     </section>

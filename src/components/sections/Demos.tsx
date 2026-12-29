@@ -1,4 +1,4 @@
-import { ExternalLink} from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { DEMOS, type Demo } from '../../data/demos'
 import { useLanguage } from '../../i18n'
 import { cn, displayHost, waLink } from '../../lib/site'
@@ -91,7 +91,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
       data-reveal=""
       lift
       style={revealDelay((index % 3) * 90)}
-      className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-surface"
+      className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-surface max-sm:w-[86%] max-sm:shrink-0 max-sm:snap-start sm:h-full"
     >
       <div className="px-4 pt-5 sm:px-5 sm:pt-6">
         <DemoPreviewFrame demo={demo} label={t.demos.preview} />
@@ -131,9 +131,11 @@ export function Demos() {
           lead={t.demos.lead}
         />
 
-        {/* Grilla uniforme: 1 columna en celular, 2 en tablet y 3 en escritorio; todas las tarjetas
+        <p className="mt-8 text-[15px] font-semibold sm:hidden">{t.demos.swipe(count)}</p>
+
+        {/* Grilla uniforme: en celular una fila que se desliza con el dedo, 2 columnas en tablet y 3 en escritorio; todas las tarjetas
             ocupan una sola columna (ver DemoCard). */}
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
+        <div className="tira mt-4 flex gap-4 max-sm:-mx-5 max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:pb-3 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           {DEMOS.map((demo, index) => (
             <DemoCard key={demo.id} demo={demo} index={index} />
           ))}
@@ -142,7 +144,7 @@ export function Demos() {
             data-reveal=""
             style={revealDelay((count % 3) * 90)}
             className={cn(
-              'relative flex min-w-0 flex-col justify-center gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-ink/50 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:p-7',
+              'relative flex min-w-0 flex-col justify-center gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-ink/50 max-sm:w-[86%] max-sm:shrink-0 max-sm:snap-start sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:p-7',
               CTA_FULL_ROW ? 'lg:col-span-3' : 'lg:col-span-1 lg:flex-col lg:items-stretch lg:justify-center',
             )}
           >

@@ -49,7 +49,7 @@ export const inicio = {
       titleA: 'Páginas web hechas para traerte',
       titleAccent: 'más clientes en Tampa Bay',
       subtitle: 'Verona Digital Studio · Creación de Sitios Web & Sistemas Digitales',
-      mobileFirst: 'Sitios 100% mobile-first, hechos para cargar rápido y convertir desde el celular.',
+      mobileFirst: 'Tu web se ve bien en el celular, carga rápido y lleva a la gente directo a tu WhatsApp.',
       servicesLabel: 'Servicios principales',
       services: [
         'Webs Informativas',
@@ -60,7 +60,11 @@ export const inicio = {
         'Automatizaciones',
       ],
       whatsapp: 'Llámanos o escríbenos por WhatsApp',
-      showcase: 'Monitor con un panel de visitas y laptop con una página web de ejemplo',
+      showcaseReal: 'Web de Reyes Fish en un celular',
+      showcaseDemo: (name: string) => `Demo de ${name} en un celular`,
+      showcaseHvac: 'aire acondicionado',
+      showcaseBarber: 'barbería',
+      showcaseNote: 'En el centro, la web de Reyes Fish, un cliente ya publicado. A los lados, dos demos nuestras.',
       callNow: 'Llamar ahora',
       projects: 'Ver Proyectos',
     },
@@ -95,7 +99,7 @@ export const inicio = {
         },
         {
           title: 'Listo para Google',
-          description: 'Estructura y contenido optimizados para que te encuentren.',
+          description: 'Tu página explica qué haces y dónde, para que te encuentren cuando te buscan.',
         },
         {
           title: 'Atención en inglés y español',
@@ -154,7 +158,7 @@ export const inicio = {
       titleA: 'Websites designed to bring more customers',
       titleAccent: 'to your Tampa Bay business',
       subtitle: 'Verona Digital Studio · Website Design & Digital Systems',
-      mobileFirst: '100% mobile-first sites, built to load fast and convert on phones.',
+      mobileFirst: 'Your site looks right on phones, loads fast and sends people straight to your WhatsApp.',
       servicesLabel: 'Main services',
       services: [
         'Informational Websites',
@@ -165,7 +169,11 @@ export const inicio = {
         'Automations',
       ],
       whatsapp: 'Call or text us on WhatsApp',
-      showcase: 'Monitor with a visits dashboard and laptop with a sample website',
+      showcaseReal: 'Reyes Fish website on a phone',
+      showcaseDemo: (name: string) => `${name} demo on a phone`,
+      showcaseHvac: 'Air conditioning',
+      showcaseBarber: 'Barbershop',
+      showcaseNote: 'In the center, the website of Reyes Fish, a client already online. On the sides, two of our demos.',
       callNow: 'Call now',
       projects: 'View Projects',
     },
@@ -200,7 +208,7 @@ export const inicio = {
         },
         {
           title: 'Ready for Google',
-          description: 'Structure and content optimized so customers can find you.',
+          description: 'Your page says what you do and where, so people find you when they search.',
         },
         {
           title: 'Support in English & Spanish',

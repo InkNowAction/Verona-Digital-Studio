@@ -2,6 +2,8 @@
 export const servicios = {
   es: {
     eyebrow: 'Servicios',
+    more: 'Ver qué incluye',
+    less: 'Ver menos',
     titleA: 'Todo lo que tu negocio necesita para',
     titleB: 'crecer en línea',
     lead: 'Elige tu punto de partida. Cada solución está pensada para que consigas más clientes, ahorres tiempo y te encuentren en Google.',
@@ -20,7 +22,7 @@ export const servicios = {
       'sitios-empresariales': {
         title: 'Sitios Empresariales',
         description:
-          'Una web corporativa a la altura de tu empresa, con secciones para tus servicios, tu equipo y tus datos de contacto.',
+          'Una web a la altura de tu empresa, con secciones para tus servicios, tu equipo y tus datos de contacto.',
         benefits: [
           'Imagen profesional que genera confianza',
           'Correo y teléfonos siempre visibles',
@@ -53,10 +55,10 @@ export const servicios = {
       'sistemas-gestion': {
         title: 'Sistemas de Gestión a Medida',
         description:
-          'Software hecho para tu operación: inventario, citas, clientes y reportes. Menos cuadernos y hojas de cálculo, más control.',
+          'Un programa hecho para tu negocio: inventario, citas, clientes y reportes. Menos cuadernos y hojas de cálculo, más control.',
         benefits: [
           'Se adapta a cómo trabajas hoy',
-          'Reportes y estadísticas en tiempo real',
+          'Reportes siempre al día',
           'Acceso desde cualquier dispositivo',
         ],
         quoteMessage: 'Hola, me interesa cotizar un sistema de gestión a medida para mi negocio.',
@@ -76,6 +78,8 @@ export const servicios = {
   },
   en: {
     eyebrow: 'Services',
+    more: 'See what it includes',
+    less: 'See less',
     titleA: 'Everything your business needs to',
     titleB: 'grow online',
     lead: 'Pick your starting point. Every solution is designed to bring you more customers, save you time and get you found on Google.',
@@ -94,7 +98,7 @@ export const servicios = {
       'sitios-empresariales': {
         title: 'Business Websites',
         description:
-          'A corporate website on par with your company, with sections for your services, your team and your contact details.',
+          'A website worthy of your company, with sections for your services, your team and your contact details.',
         benefits: [
           'A professional image that builds trust',
           'Email and phone numbers always visible',
@@ -127,10 +131,10 @@ export const servicios = {
       'sistemas-gestion': {
         title: 'Custom Management Systems',
         description:
-          'Software built for how you operate: inventory, appointments, customers and reports. Fewer notebooks and spreadsheets, more control.',
+          'A system built for your business: inventory, appointments, customers and reports. Fewer notebooks and spreadsheets, more control.',
         benefits: [
           'Adapts to how you work today',
-          'Real-time reports and statistics',
+          'Reports that are always up to date',
           'Access from any device',
         ],
         quoteMessage: "Hi, I'd like a quote for a custom management system for my business.",

@@ -92,6 +92,6 @@ Mismo equipo y mismo método, sobre la rama `mejora-seo-estetica`:
 | Portada en inglés | 100 | 100 | 100 | 100 | 0,76 s | 0 |
 | Privacidad | 100 | 100 | 100 | 100 | 0,76 s | 0 |
 
-La portada pasa de 321 a 376 KB, sobre todo por la letra nueva de los titulares. El contraste mínimo del texto es de 5,84:1.
+La portada pasa de 321 a 474 KB, por la letra nueva de los titulares y las tres capturas de trabajos reales. En celular, la página en español mide 19.000 px de alto; antes, 26.900. El contraste mínimo del texto es de 5,84:1.
 
 **Pendiente:** el punto 2 (dirección propia para el inglés) y la ciudad del punto 3.

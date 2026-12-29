@@ -63,9 +63,9 @@ export const addons = {
         message: 'Hola, me interesa la optimización de mi perfil de Google Business.',
       },
       landing: {
-        title: 'Página adicional o landing de campaña',
+        title: 'Página adicional o para una campaña',
         scope: 'Una página enfocada en una oferta o campaña, lista para recibir las visitas de tus anuncios.',
-        message: 'Hola, me interesa una página adicional o landing para mi campaña.',
+        message: 'Hola, me interesa una página adicional para mi campaña.',
       },
       'whatsapp-sms': {
         title: 'Automatización de WhatsApp / SMS',
@@ -139,9 +139,9 @@ export const addons = {
         message: "Hi, I'm interested in optimizing my Google Business Profile.",
       },
       landing: {
-        title: 'Extra page or campaign landing page',
+        title: 'Extra page or campaign page',
         scope: 'A page focused on one offer or campaign, ready to receive your ad traffic.',
-        message: "Hi, I'm interested in an extra page or landing page for my campaign.",
+        message: "Hi, I'm interested in an extra page for my campaign.",
       },
       'whatsapp-sms': {
         title: 'WhatsApp / SMS automation',

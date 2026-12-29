@@ -16,12 +16,8 @@
   /* Entrada del inicio: el título está quieto desde el primer pintado, el texto de apoyo sube 12 px y
      los adornos solo aparecen. */
   --animate-rise-sm: rise-sm 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-fade: fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-grow: grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-arc-a: arc-a 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
-  --animate-arc-b: arc-b 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
 
-  /* Curva de salida fuerte (la misma de rise, grow y arc) para botones y micro-interacciones. */
+  /* Curva de salida fuerte (la misma de rise) para botones y micro-interacciones. */
   --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 
   @keyframes rise-sm {
@@ -35,41 +31,6 @@
     }
   }
 
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes grow {
-    from {
-      transform: scaleY(0);
-    }
-    to {
-      transform: scaleY(1);
-    }
-  }
-
-  @keyframes arc-a {
-    from {
-      stroke-dasharray: 0 100;
-    }
-    to {
-      stroke-dasharray: 68 100;
-    }
-  }
-
-  @keyframes arc-b {
-    from {
-      stroke-dasharray: 0 100;
-    }
-    to {
-      stroke-dasharray: 20 100;
-    }
-  }
 }
 
 /* Colores por su función. "inline" hace que cada uno tome el valor del tono de su sección. */
@@ -85,7 +46,7 @@
   --color-action-hover: var(--c-action-hover);
   --color-on-action: var(--c-on-action);
   --color-error: var(--c-error);
-  --color-frame: var(--il-frame);
+  --color-frame: #04160f; /* celulares dibujados */
 }
 
 /* Selva: el tono por defecto. */
@@ -102,18 +63,6 @@
   --c-on-action: #10231b;
   --c-error: #ffb4a8;
 
-  /* Ilustración del inicio */
-  --il-frame: #062219;
-  --il-frame-line: #041710;
-  --il-screen: #eef6e2;
-  --il-sidebar: #dcebcf;
-  --il-card: #ffffff;
-  --il-line: #0b3d2e;
-  --il-strong: #0b3d2e;
-  --il-text: #23523f;
-  --il-muted: #5b7d6c;
-  --il-main: #157a4e;
-  --il-alt: #a3d9b1;
 }
 
 /* Los otros tonos: una sección (o una tarjeta destacada) lleva la clase y todo lo de dentro cambia. */
@@ -258,6 +207,19 @@
 @media (hover: none), (prefers-reduced-motion: reduce) {
   [data-reveal],
   [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Fila de demos en celular: las tarjetas que esperan a un lado no dependen de la aparición al bajar. */
+@media (max-width: 39.99rem) {
+  .tira {
+    scrollbar-width: none;
+  }
+
+  .tira [data-reveal] {
     opacity: 1;
     transform: none;
     animation: none;

@@ -59,7 +59,7 @@ const head = `${fonts
       })()
     </script>
     <style>.espera-idioma #root { visibility: hidden }</style>
-    <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important } form { display: none }</style></noscript>
+    <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important } [data-plegado] { display: flex !important } form { display: none }</style></noscript>
   </head>`
 
 for (const page of PAGES) {

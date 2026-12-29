@@ -24,7 +24,7 @@ export function Card({ lift = false, className, ...rest }: CardProps) {
 export const CONTAINER = 'mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10'
 
 /** Espacio vertical común. scroll-mt: el menú fijo no tapa el título al llegar por un enlace. */
-export const SECTION = 'scroll-mt-16 py-20 sm:py-24 lg:py-32'
+export const SECTION = 'scroll-mt-16 py-16 sm:py-24 lg:py-32'
 
 interface SectionHeadingProps {
   /** Id del <h2>, para enlazarlo con su sección (aria-labelledby). */

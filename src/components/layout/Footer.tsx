@@ -42,7 +42,7 @@ export function Footer() {
         {/* Navegación */}
         <nav aria-label={t.footer.navLabel} className="md:col-span-2">
           <h2 className="text-sm font-semibold text-ink">{t.footer.navigation}</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px]">
+          <ul className="mt-4 text-[15px] max-md:columns-2 max-md:gap-x-8 [&>li]:mb-2.5 [&>li]:break-inside-avoid">
             {NAV_LINKS.map((link) => (
               <li key={link.id}>
                 <a href={`#${link.id}`} className={linkClass}>
@@ -54,7 +54,7 @@ export function Footer() {
         </nav>
 
         {/* Servicios */}
-        <div className="md:col-span-3">
+        <div className="max-md:hidden md:col-span-3">
           <h2 className="text-sm font-semibold text-ink">{t.footer.services}</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
             {SERVICES.map((service) => (

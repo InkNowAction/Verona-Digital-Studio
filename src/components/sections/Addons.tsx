@@ -46,7 +46,7 @@ export function Addons() {
 
         <div
           data-reveal="fade"
-          className="mt-12 md:rounded-2xl md:border md:border-line md:bg-field md:p-5 lg:mt-16 lg:p-6"
+          className="mt-8 md:mt-12 md:rounded-2xl md:border md:border-line md:bg-field md:p-5 lg:mt-16 lg:p-6"
         >
           <table className="w-full border-separate border-spacing-0 text-left">
             <thead className="hidden md:table-header-group">
@@ -61,7 +61,7 @@ export function Addons() {
               </tr>
             </thead>
 
-            <tbody className="space-y-3 md:space-y-0">
+            <tbody className="max-md:block">
               {ADDONS.map((addon) => {
                 const text = t.addons.items[addon.id]
                 const isSelected = isAddonSelected(addon.id)
@@ -69,7 +69,7 @@ export function Addons() {
                 return (
                   <tr
                     key={addon.id}
-                    className="block rounded-2xl border border-line bg-surface p-5 transition-colors duration-300 hover:border-ink/50 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-0"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 border-t border-line py-4 md:table-row md:border-0 md:py-0"
                   >
                     <th
                       scope="row"
@@ -84,10 +84,10 @@ export function Addons() {
                         ) : null}
                       </span>
                     </th>
-                    <td className="mt-2 block max-w-xl text-sm leading-relaxed text-muted md:table-cell md:py-5 md:pr-6 md:align-middle">
+                    <td className="col-span-2 row-start-2 mt-2 block max-w-xl text-sm leading-relaxed text-muted md:table-cell md:py-5 md:pr-6 md:align-middle">
                       {text.scope}
                     </td>
-                    <td className="mt-4 block md:table-cell md:py-5 md:text-right md:align-middle">
+                    <td className="col-start-2 row-start-1 block md:table-cell md:py-5 md:text-right md:align-middle">
                       <span className="flex items-center gap-2 md:justify-end">
                         <button
                           type="button"

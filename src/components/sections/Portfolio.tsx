@@ -154,7 +154,8 @@ export function Portfolio() {
         </div>
 
         {highlightedDemos.length > 0 ? (
-          <div className="mt-14 lg:mt-20">
+          // En celular no se repiten: las demos están completas en la sección siguiente.
+          <div className="mt-14 max-sm:hidden lg:mt-20">
             <div data-reveal="">
               <h3 className="font-display text-[2.25rem] font-bold leading-none">
                 {t.portfolio.otherTitle}

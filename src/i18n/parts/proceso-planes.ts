@@ -20,7 +20,7 @@ export const procesoPlanes = {
         {
           title: 'Publicamos tu web',
           description:
-            'Tu página queda lista en Google y funcionando perfecta en tu celular, para que tus clientes te encuentren desde el primer día.',
+            'Tu página sale al aire, funciona bien en el celular y queda lista para que Google la muestre.',
         },
       ],
     },
@@ -105,7 +105,7 @@ export const procesoPlanes = {
         {
           title: 'We publish your website',
           description:
-            'Your page goes live on Google and works perfectly on your phone, so your customers can find you from day one.',
+            'Your page goes live, works well on phones and is ready for Google to show it.',
         },
       ],
     },
@@ -136,7 +136,7 @@ export const procesoPlanes = {
           title: 'Combo: Website + Google Ads',
           priceNote: 'we price it for your business',
           description:
-            'The complete solution, not loose ads: a mobile-first website that turns visits into calls and messages, working together with your Google campaign.',
+            'The complete solution, not loose ads: a website made for phones that turns visits into calls and messages, working together with your Google campaign.',
           features: [
             'Includes everything in the Initial Setup',
             'A website focused on getting you calls and messages',
