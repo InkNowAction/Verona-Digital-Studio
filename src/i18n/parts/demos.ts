@@ -22,8 +22,8 @@ export const demos = {
         niche: 'Talleres y automoción',
         title: 'Taller Mecánico',
         description:
-          'Servicios con precios claros, citas por WhatsApp, opiniones de clientes y ubicación. Todo para que te elijan antes de abrir el capó.',
-        features: ['Servicios y precios claros', 'Citas por WhatsApp', 'Opiniones de clientes'],
+          'Servicios con precios claros, citas por WhatsApp y ubicación. Todo para que te elijan antes de abrir el capó.',
+        features: ['Servicios y precios claros', 'Citas por WhatsApp'],
       },
       barberia: {
         niche: 'Belleza y cuidado personal',
@@ -90,8 +90,8 @@ export const demos = {
         niche: 'Auto shops',
         title: 'Auto Repair Shop',
         description:
-          'Services with clear prices, appointments via WhatsApp, customer reviews and location. Everything so they pick you before popping the hood.',
-        features: ['Services with clear prices', 'Appointments via WhatsApp', 'Customer reviews'],
+          'Services with clear prices, appointments via WhatsApp and location. Everything so they pick you before popping the hood.',
+        features: ['Services with clear prices', 'Appointments via WhatsApp'],
       },
       barberia: {
         niche: 'Beauty & personal care',
