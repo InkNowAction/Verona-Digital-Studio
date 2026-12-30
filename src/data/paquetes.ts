@@ -8,7 +8,7 @@ export interface SitePackage {
   price: string
   /** Precio de referencia que se muestra tachado (ej.: '$399'). '' = no se muestra. */
   anchorPrice?: string
-  /** El paquete destacado con la etiqueta "Más popular". */
+  /** El paquete destacado con la etiqueta "Recomendado". */
   popular?: boolean
 }
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { cn } from '../../lib/site'
-// Logo de Verona Digital Studio: la animación (video corto en bucle) y la imagen fija de respaldo.
+// Logo de Verona Digital Studio: la animación (video corto, una sola vez) y la imagen fija de respaldo.
 import logoAnimado from '../Logo/logo gif.mp4'
 import logoFijo from '../Logo/logo-mark-256.webp'
 
@@ -20,6 +20,7 @@ const LOGO_MEDIA = 'absolute left-1/2 w-[216.6%] max-w-none -translate-x-1/2'
  * La imagen fija es pequeña y viaja con la página. El video (160 KB) no pesa en la carga inicial:
  * solo se pide cuando la página ya terminó de cargar. Y si el visitante pidió reducir el movimiento
  * en su sistema, el logo se queda en la imagen fija.
+ * Sin "loop": dura 3 segundos y se detiene, porque lo que se mueve más de 5 necesita botón de pausa.
  */
 export function LogoLockup({
   className,
@@ -80,7 +81,6 @@ export function LogoLockup({
             src={logoAnimado}
             autoPlay
             muted
-            loop
             playsInline
             preload="auto"
             aria-hidden="true"

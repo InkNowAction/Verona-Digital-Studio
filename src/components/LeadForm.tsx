@@ -15,6 +15,7 @@ import { navigate } from '../lib/router'
 import { trackEvent } from '../lib/track'
 import { WhatsAppIcon } from './icons/WhatsAppIcon'
 import { actionClasses } from './ui/ActionLink'
+import { PrivacyNote } from './ui/PrivacyNote'
 
 const EMPTY: LeadValues = { name: '', business: '', phone: '', service: '' }
 
@@ -208,6 +209,7 @@ export function LeadForm() {
       >
         {attempted && firstField ? t.leadForm.errors[firstField] : t.leadForm.privacy}
       </p>
+      <PrivacyNote />
     </form>
   )
 }

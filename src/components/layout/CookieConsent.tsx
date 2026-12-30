@@ -10,11 +10,11 @@ import { actionClasses } from '../ui/ActionLink'
 // Botones de la barra: más compactos que los del sitio para que el aviso quepa en una línea en celular.
 const BAR_BUTTON =
   'inline-flex min-h-9 shrink-0 cursor-pointer items-center justify-center rounded-full px-3 py-1.5 text-[13px] font-semibold leading-snug outline-none transition-colors duration-200 select-none focus-visible:ring-2 focus-visible:ring-electric-400 sm:min-h-10 sm:px-4 sm:text-sm'
-const BAR_SECONDARY = cn(
+// "Solo las necesarias" y "Aceptar" se ven igual a propósito: ninguna opción debe destacar sobre la otra.
+const BAR_CHOICE = cn(
   BAR_BUTTON,
   'border border-white/20 bg-white/[0.04] text-white hover:border-white/35 hover:bg-white/[0.07]',
 )
-const BAR_ACCEPT = cn(BAR_BUTTON, 'bg-whatsapp text-navy-950 hover:bg-whatsapp-400')
 
 /**
  * Aviso de cookies (solo en la página principal).
@@ -155,11 +155,11 @@ export function CookieConsent() {
           {text.barTextLong}
         </p>
 
-        <button type="button" onClick={() => save(false)} className={BAR_SECONDARY}>
+        <button type="button" onClick={() => save(false)} className={BAR_CHOICE}>
           <span className="sm:hidden">{text.onlyNecessaryShort}</span>
           <span className="hidden sm:inline">{text.onlyNecessary}</span>
         </button>
-        <button type="button" onClick={() => save(true)} className={BAR_ACCEPT}>
+        <button type="button" onClick={() => save(true)} className={BAR_CHOICE}>
           <span className="sm:hidden">{text.acceptShort}</span>
           <span className="hidden sm:inline">{text.acceptAll}</span>
         </button>

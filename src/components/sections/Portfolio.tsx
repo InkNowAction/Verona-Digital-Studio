@@ -24,10 +24,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
       <div className="flex min-w-0 flex-col p-6 sm:p-9 lg:col-span-5 lg:p-11">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-whatsapp/30 bg-whatsapp/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-whatsapp">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-whatsapp opacity-60 motion-reduce:animate-none" />
-              <span className="relative inline-flex size-2 rounded-full bg-whatsapp" />
-            </span>
+            <span className="size-2 rounded-full bg-whatsapp" />
             {t.portfolio.live}
           </span>
           <span className="rounded-full border border-navy-600 bg-navy-900/70 px-3 py-1 text-xs font-semibold text-slate-300">

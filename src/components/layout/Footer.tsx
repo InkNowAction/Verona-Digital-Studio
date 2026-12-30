@@ -12,7 +12,7 @@ import { CurrentYear } from '../ui/CurrentYear'
 import { CONTAINER } from '../ui/Primitives'
 
 const linkClass =
-  'inline-flex items-center gap-2 text-slate-400 transition-colors duration-200 outline-none hover:text-white focus-visible:text-white'
+  'inline-flex items-center gap-2 text-slate-400 rounded-sm transition-colors duration-200 outline-none hover:text-white focus-visible:text-white focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950'
 
 /** Pie de página. */
 export function Footer() {

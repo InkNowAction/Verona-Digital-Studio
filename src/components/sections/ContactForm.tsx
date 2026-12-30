@@ -14,6 +14,7 @@ import { trackConversion } from '../../lib/track'
 import { useSelectedAddons } from '../../lib/selected-addons'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
+import { PrivacyNote } from '../ui/PrivacyNote'
 
 interface FormValues {
   name: string
@@ -282,9 +283,12 @@ export function ContactForm() {
         {text.submit}
       </ActionLink>
 
-      <p className="text-center text-xs leading-relaxed text-slate-400" aria-live="polite">
-        {sent ? text.sentNote : text.readyNote(SITE.phoneDisplay)}
-      </p>
+      <div>
+        <p className="text-center text-xs leading-relaxed text-slate-400" aria-live="polite">
+          {sent ? text.sentNote : text.readyNote(SITE.phoneDisplay)}
+        </p>
+        <PrivacyNote />
+      </div>
     </form>
   )
 }

@@ -11,7 +11,7 @@ export const servicios = {
         description:
           'Tu negocio presentado en línea de forma clara y profesional: quién eres, qué ofreces y cómo contactarte.',
         benefits: [
-          'Apareces en Google cuando te buscan',
+          'Preparada para que Google la muestre',
           'Botón de contacto directo a tu WhatsApp',
           'Carga rápida en cualquier celular',
         ],
@@ -85,7 +85,7 @@ export const servicios = {
         description:
           'Your business presented online in a clear, professional way: who you are, what you offer and how to contact you.',
         benefits: [
-          'You show up on Google when customers search',
+          'Set up so Google can show it',
           'A contact button that goes straight to your WhatsApp',
           'Fast loading on any phone',
         ],

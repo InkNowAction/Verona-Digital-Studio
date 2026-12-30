@@ -17,6 +17,8 @@ export const inicio = {
     },
     common: {
       quote: 'Cotizar',
+      /** Va delante del enlace a la política, debajo de cada formulario. */
+      privacyLead: 'Cómo cuidamos tus datos:',
       backToTop: 'Volver al inicio',
       backHome: 'Volver al inicio',
       legalInfo: 'Información legal',
@@ -63,6 +65,8 @@ export const inicio = {
       whatsapp: 'Llámanos o escríbenos por WhatsApp',
       callNow: 'Llamar ahora',
       projects: 'Ver Proyectos',
+      pauseMotion: 'Pausar animación',
+      playMotion: 'Reanudar animación',
     },
     leadForm: {
       heading1: 'Cuéntanos de tu negocio',
@@ -122,6 +126,7 @@ export const inicio = {
     },
     common: {
       quote: 'Get a quote',
+      privacyLead: 'How we handle your data:',
       backToTop: 'Back to top',
       backHome: 'Back to home',
       legalInfo: 'Legal information',
@@ -168,6 +173,8 @@ export const inicio = {
       whatsapp: 'Call or text us on WhatsApp',
       callNow: 'Call now',
       projects: 'View Projects',
+      pauseMotion: 'Pause animation',
+      playMotion: 'Resume animation',
     },
     leadForm: {
       heading1: 'Tell us about your business',

@@ -11,7 +11,7 @@ export const paquetes = {
     titleA: 'Un paquete claro',
     titleB: 'para cada etapa',
     lead: 'Elige tu punto de partida. Cada paquete dice por escrito lo que incluye, y todos se ven bien y cargan rápido en el celular.',
-    popular: 'Más popular',
+    popular: 'Recomendado',
     start: 'Empezar proyecto',
     request: 'Solicitar cotización',
     items: {
@@ -83,7 +83,7 @@ export const paquetes = {
     titleA: 'A clear package',
     titleB: 'for every stage',
     lead: 'Pick your starting point. Every package spells out what it includes, and all of them look right and load fast on phones.',
-    popular: 'Most popular',
+    popular: 'Recommended',
     start: 'Start Project',
     request: 'Request Quote',
     items: {

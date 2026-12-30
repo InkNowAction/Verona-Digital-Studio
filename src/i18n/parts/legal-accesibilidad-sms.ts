@@ -4,6 +4,7 @@
  * (las operadoras exigen avisos concretos para los mensajes SMS).
  */
 const UPDATED = { es: '19 de diciembre de 2026', en: 'December 19, 2026' }
+const UPDATED_ACCESIBILIDAD = { es: '30 de diciembre de 2026', en: 'December 30, 2026' }
 
 export const legalAccesibilidadSms = {
   es: {
@@ -11,7 +12,7 @@ export const legalAccesibilidadSms = {
       title: 'Declaración de Accesibilidad',
       description:
         'Compromiso de Verona Digital Studio con un sitio web que todas las personas puedan usar: contraste, teclado, lectores de pantalla y celulares.',
-      updated: UPDATED.es,
+      updated: UPDATED_ACCESIBILIDAD.es,
       intro: 'Queremos que cualquier persona pueda usar nuestro sitio con facilidad, sin importar cómo navegue.',
       sections: [
         {
@@ -29,12 +30,13 @@ export const legalAccesibilidadSms = {
             'Mensajes de error que explican qué corregir.',
             'Diseño que se adapta a celulares, tabletas y lectores de pantalla.',
             'Se respeta la preferencia de tu dispositivo de reducir las animaciones.',
+            'El logo del menú se anima una sola vez y la ilustración del inicio tiene un botón para pausarla.',
           ],
         },
         {
           heading: 'Límites conocidos',
           paragraphs: [
-            'El logo animado del menú es decorativo y no afecta la lectura. Las demos y los sitios de ejemplo enlazados desde nuestra página no son operados por nosotros.',
+            'Las demos enlazadas desde nuestra página son muestras creadas por nosotros y todavía no las hemos revisado con estas pautas. El sitio de Reyes Fish es de un cliente, que lo administra.',
           ],
         },
         {
@@ -99,7 +101,7 @@ export const legalAccesibilidadSms = {
       title: 'Accessibility Statement',
       description:
         "Verona Digital Studio's commitment to a website everyone can use: contrast, keyboard, screen readers and phones.",
-      updated: UPDATED.en,
+      updated: UPDATED_ACCESIBILIDAD.en,
       intro: 'We want anyone to be able to use our site with ease, no matter how they browse.',
       sections: [
         {
@@ -117,12 +119,13 @@ export const legalAccesibilidadSms = {
             'Error messages that explain what to fix.',
             'A design that adapts to phones, tablets and screen readers.',
             "Your device's preference to reduce animations is respected.",
+            'The menu logo animates only once and the home page illustration has a pause button.',
           ],
         },
         {
           heading: 'Known limitations',
           paragraphs: [
-            'The animated logo in the menu is decorative and does not affect reading. The demos and sample sites linked from our page are not operated by us.',
+            'The demos linked from our page are samples we created, and we have not yet reviewed them against these guidelines. The Reyes Fish site belongs to a client, who manages it.',
           ],
         },
         {

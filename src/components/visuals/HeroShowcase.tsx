@@ -1,12 +1,15 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import {
   ChartColumn,
   CodeXml,
   Database,
+  Pause,
+  Play,
   Rocket,
   ShoppingCart,
   type LucideIcon,
 } from 'lucide-react'
+import { useLanguage } from '../../i18n'
 import { cn } from '../../lib/site'
 import { useUid } from '../../lib/ui'
 
@@ -123,7 +126,12 @@ function VeronaMark({
  * Todo está dibujado en SVG, así que se ve nítido en cualquier tamaño.
  */
 export function HeroShowcase({ className }: { className?: string }) {
+  const { t } = useLanguage()
   const uid = useUid('hs')
+  const [paused, setPaused] = useState(false)
+  // El botón solo sale cuando ya funciona: sin JavaScript no serviría.
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
   const id = (name: string) => `${uid}-${name}`
   const url = (name: string) => `url(#${uid}-${name})`
 
@@ -526,7 +534,7 @@ export function HeroShowcase({ className }: { className?: string }) {
             position,
             animation,
           )}
-          style={{ animationDelay: delay }}
+          style={{ animationDelay: delay, animationPlayState: paused ? 'paused' : undefined }}
         >
           <div className="absolute inset-1 rounded-2xl bg-electric-400/30 blur-lg" />
           <div className="relative grid size-full place-items-center rounded-2xl border border-electric-400/35 bg-navy-800/75 text-electric-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_18px_40px_-18px_rgba(0,0,0,0.9)] backdrop-blur-md">
@@ -534,6 +542,23 @@ export function HeroShowcase({ className }: { className?: string }) {
           </div>
         </div>
       ))}
+
+      {/* Los iconos se mueven sin parar: quien lo necesite puede detenerlos (WCAG 2.2.2). */}
+      {ready ? (
+        <button
+          type="button"
+          aria-label={paused ? t.hero.playMotion : t.hero.pauseMotion}
+          title={paused ? t.hero.playMotion : t.hero.pauseMotion}
+          onClick={() => setPaused((value) => !value)}
+          className="absolute bottom-0 right-3 grid size-9 cursor-pointer place-items-center rounded-full border border-white/20 bg-navy-900/80 text-slate-300 outline-none transition-colors duration-200 hover:border-white/35 hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400 motion-reduce:hidden"
+        >
+          {paused ? (
+            <Play className="size-4" aria-hidden="true" />
+          ) : (
+            <Pause className="size-4" aria-hidden="true" />
+          )}
+        </button>
+      ) : null}
     </div>
   )
 }

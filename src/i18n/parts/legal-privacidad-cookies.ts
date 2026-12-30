@@ -4,6 +4,7 @@
  * Sus parejas en español e inglés deben tener la misma estructura.
  */
 const UPDATED = { es: '19 de diciembre de 2026', en: 'December 19, 2026' }
+const UPDATED_COOKIES = { es: '30 de diciembre de 2026', en: 'December 30, 2026' }
 
 export const legalPrivacidadCookies = {
   es: {
@@ -69,7 +70,7 @@ export const legalPrivacidadCookies = {
       title: 'Política de Cookies',
       description:
         'Qué almacenamiento usa el sitio de Verona Digital Studio, qué cookies de terceros puede cargar solo con tu permiso y cómo cambiar tu decisión.',
-      updated: UPDATED.es,
+      updated: UPDATED_COOKIES.es,
       intro: 'Te explicamos qué guarda este sitio en tu navegador y cómo decides tú qué se puede usar.',
       sections: [
         {
@@ -104,7 +105,7 @@ export const legalPrivacidadCookies = {
         {
           heading: 'Enlaces a otros sitios',
           paragraphs: [
-            'Los botones de WhatsApp y los enlaces a demos o sitios de ejemplo llevan a páginas de otras empresas, con sus propias políticas de cookies.',
+            'Los botones de WhatsApp llevan a una aplicación de otra empresa, con su propia política. Las demos las creamos nosotros, pero están alojadas en servicios de otras empresas (Lovable y Vercel). El sitio de Reyes Fish es de un cliente. Esta política no cubre esos sitios, que pueden usar sus propias cookies.',
           ],
         },
       ],
@@ -173,7 +174,7 @@ export const legalPrivacidadCookies = {
       title: 'Cookie Policy',
       description:
         'What storage the Verona Digital Studio site uses, which third-party cookies it may load only with your permission, and how to change your decision.',
-      updated: UPDATED.en,
+      updated: UPDATED_COOKIES.en,
       intro: 'Here we explain what this site stores in your browser and how you decide what can be used.',
       sections: [
         {
@@ -208,7 +209,7 @@ export const legalPrivacidadCookies = {
         {
           heading: 'Links to other sites',
           paragraphs: [
-            'The WhatsApp buttons and the links to demos or sample sites lead to pages belonging to other companies, with their own cookie policies.',
+            'The WhatsApp buttons lead to an app run by another company, with its own policy. We created the demos, but they are hosted on other companies\' services (Lovable and Vercel). The Reyes Fish site belongs to a client. This policy does not cover those sites, which may use their own cookies.',
           ],
         },
       ],

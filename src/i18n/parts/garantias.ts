@@ -10,8 +10,8 @@ export const garantias = {
         description: 'El dominio, el diseño y el código son del cliente.',
       },
       diseno: {
-        title: 'Diseño 100% a medida',
-        description: 'Sin plantillas genéricas reutilizadas.',
+        title: 'Diseño a tu medida',
+        description: 'Adaptado a tu marca: colores, logo, productos y textos.',
       },
       rapido: {
         title: 'Rápido y pensado para el celular',
@@ -31,8 +31,8 @@ export const garantias = {
         description: 'The domain, design and code belong to you.',
       },
       diseno: {
-        title: '100% custom design',
-        description: 'No generic, reused templates.',
+        title: 'Designed around you',
+        description: 'Adapted to your brand: colors, logo, products and copy.',
       },
       rapido: {
         title: 'Fast and made for phones',
