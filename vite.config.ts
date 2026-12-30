@@ -27,6 +27,12 @@ export default defineConfig(({ mode }) => {
           accesibilidad: 'accesibilidad/index.html',
           sms: 'sms/index.html',
         },
+        output: {
+          // Las fotos conservan siempre el mismo nombre (img/barberia.webp). Con un código en el nombre,
+          // cada publicación borraba el archivo anterior y quien tenía la web abierta las veía rotas.
+          assetFileNames: ({ names }) =>
+            names.some((name) => name.endsWith('.webp')) ? 'img/[name][extname]' : 'assets/[name]-[hash][extname]',
+        },
       },
     },
   }

@@ -116,4 +116,24 @@ for (const page of PAGES) {
   console.log(`postbuild: ${file} con contenido (${Math.round(result.length / 1024)} KB).`)
 }
 
+// Nombres que tuvieron las fotos hasta el 30/12/2026. Se mantienen para quien aún tenga abierta una versión
+// anterior de la web; las nuevas ya no cambian de nombre (ver assetFileNames en vite.config.ts).
+const OLD_IMAGES = {
+  'alisio-hvac': ['alisio-hvac-DxYYGODJ.jpeg', 'alisio-hvac-C6O37WQC.webp'],
+  barberia: ['barberia-DWzMRXJZ.jpeg', 'barberia-DiyFf7fC.webp'],
+  'car-detailing': ['car-detailing-CwdvWF2l.jpeg', 'car-detailing-BWMG2M6A.webp'],
+  landscaping: ['landscaping-3lYZ-1KP.jpeg', 'landscaping-Ds2aOHPg.webp'],
+  mecanico: ['mecanico-B6rAhS8e.jpeg', 'mecanico-BtKF9U9s.webp'],
+  renovacion: ['renovacion-7oYg94gS.jpeg', 'renovacion-Bd7HnWZe.webp'],
+  'salon-de-belleza': ['salon-de-belleza-CL6qlP_e.jpeg', 'salon-de-belleza-DS9YpfFr.webp'],
+  'reyes-fish-desktop': ['reyes-fish-desktop-x8vvmWCJ.webp'],
+  'reyes-fish-mobile': ['reyes-fish-mobile-CqfKYCt0.webp'],
+  'logo-mark-256': ['logo-mark-256-Cgn6ABgP.webp'],
+}
+for (const [name, old] of Object.entries(OLD_IMAGES)) {
+  // Si una foto se retira del sitio, su nombre antiguo deja de hacer falta.
+  if (!existsSync(`${DIST}/img/${name}.webp`)) continue
+  for (const file of old) copyFileSync(`${DIST}/img/${name}.webp`, `${DIST}/assets/${file}`)
+}
+
 rmSync(SSR_DIR, { recursive: true, force: true })
