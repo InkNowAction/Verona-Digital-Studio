@@ -8,7 +8,7 @@ import {
 import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../../data/services'
 import { useLanguage } from '../../i18n'
-import { newLeadId, openWhatsAppWith, saveLead, savesLeads } from '../../lib/leads'
+import { isValidPhone, newLeadId, openWhatsAppWith, saveLead, savesLeads } from '../../lib/leads'
 import { cn, SITE, waLink } from '../../lib/site'
 import { trackConversion } from '../../lib/track'
 import { useSelectedAddons } from '../../lib/selected-addons'
@@ -19,6 +19,7 @@ import { PrivacyNote } from '../ui/PrivacyNote'
 interface FormValues {
   name: string
   business: string
+  phone: string
   service: string
   message: string
 }
@@ -26,7 +27,7 @@ interface FormValues {
 type FormField = keyof FormValues
 type FieldEvent = ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
 
-const EMPTY_VALUES: FormValues = { name: '', business: '', service: '', message: '' }
+const EMPTY_VALUES: FormValues = { name: '', business: '', phone: '', service: '', message: '' }
 
 // 16 px como mínimo: con menos, Safari en iPhone acerca la página al tocar un campo.
 const FIELD =
@@ -98,6 +99,7 @@ export function ContactForm() {
     const lines = [
       text.message.intro(current.name),
       text.message.business(current.business),
+      text.message.phone(current.phone.trim()),
       text.message.service(current.service),
     ]
     if (current.message.trim() !== '') lines.push(text.message.note(current.message))
@@ -110,9 +112,10 @@ export function ContactForm() {
   const errors: Partial<Record<FormField, boolean>> = {
     name: values.name.trim().length < 2,
     business: values.business.trim().length < 2,
+    phone: !isValidPhone(values.phone),
     service: values.service === '',
   }
-  const isValid = !errors.name && !errors.business && !errors.service
+  const isValid = !errors.name && !errors.business && !errors.phone && !errors.service
   const errorFor = (field: FormField) => (attempted && errors[field] ? text.errors[field as keyof typeof text.errors] : '')
   const fieldClass = (field: FormField) => cn(FIELD, errorFor(field) ? FIELD_ERROR : FIELD_OK)
 
@@ -139,7 +142,7 @@ export function ContactForm() {
     const message = [values.message.trim(), ...selectedAddons.map((addon) => t.addons.items[addon].title)]
       .filter(Boolean)
       .join(' · ')
-    void saveLead({ id, form: 'contact', lang, name: values.name.trim(), business: values.business.trim(), phone: '', service, message })
+    void saveLead({ id, form: 'contact', lang, name: values.name.trim(), business: values.business.trim(), phone: values.phone.trim(), service, message })
   }
 
   const openWhatsApp = (): void => {
@@ -210,37 +213,56 @@ export function ContactForm() {
         </Field>
       </div>
 
-      <Field id="contacto-servicio" label={text.service} error={errorFor('service')}>
-        <div className="relative">
-          <select
-            id="contacto-servicio"
-            name="service"
-            autoComplete="off"
-            value={values.service}
-            onChange={update('service')}
-            aria-invalid={errorFor('service') !== ''}
-            aria-describedby={errorFor('service') ? 'contacto-servicio-error' : undefined}
-            className={cn(
-              fieldClass('service'),
-              'h-12 cursor-pointer appearance-none pr-11',
-              values.service === '' && 'text-slate-400',
-            )}
-          >
-            <option value="" disabled>
-              {text.servicePlaceholder}
-            </option>
-            {serviceOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-slate-400"
-            aria-hidden="true"
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id="contacto-telefono" label={text.phone} error={errorFor('phone')}>
+          <input
+            id="contacto-telefono"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder={text.phonePlaceholder}
+            value={values.phone}
+            onChange={update('phone')}
+            onKeyDown={onEnter}
+            aria-invalid={errorFor('phone') !== ''}
+            aria-describedby={errorFor('phone') ? 'contacto-telefono-error' : undefined}
+            className={cn(fieldClass('phone'), 'h-12')}
           />
-        </div>
-      </Field>
+        </Field>
+
+        <Field id="contacto-servicio" label={text.service} error={errorFor('service')}>
+          <div className="relative">
+            <select
+              id="contacto-servicio"
+              name="service"
+              autoComplete="off"
+              value={values.service}
+              onChange={update('service')}
+              aria-invalid={errorFor('service') !== ''}
+              aria-describedby={errorFor('service') ? 'contacto-servicio-error' : undefined}
+              className={cn(
+                fieldClass('service'),
+                'h-12 cursor-pointer appearance-none pr-11',
+                values.service === '' && 'text-slate-400',
+              )}
+            >
+              <option value="" disabled>
+                {text.servicePlaceholder}
+              </option>
+              {serviceOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+              aria-hidden="true"
+            />
+          </div>
+        </Field>
+      </div>
 
       <Field id="contacto-mensaje" label={text.messageLabel} optional optionalText={text.optional} error={errorFor('message')}>
         <textarea

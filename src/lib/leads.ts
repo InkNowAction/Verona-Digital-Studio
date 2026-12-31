@@ -36,13 +36,18 @@ export interface Lead extends LeadValues {
 /** Campos incompletos (los mensajes de error están en src/i18n/parts/inicio.ts). */
 export type LeadErrors = Partial<Record<keyof LeadValues, true>>
 
+/** ¿Es un teléfono completo? Entre 10 y 15 dígitos, sin contar espacios, guiones ni paréntesis. */
+export function isValidPhone(phone: string): boolean {
+  const digits = phone.replace(/\D/g, '')
+  return digits.length >= 10 && digits.length <= 15
+}
+
 /** Revisa los datos y marca los campos incompletos. */
 export function validateLead(values: LeadValues): LeadErrors {
-  const digits = values.phone.replace(/\D/g, '')
   return {
     ...(values.name.trim().length < 2 ? { name: true } : {}),
     ...(values.business.trim().length < 2 ? { business: true } : {}),
-    ...(digits.length < 10 || digits.length > 15 ? { phone: true } : {}),
+    ...(isValidPhone(values.phone) ? {} : { phone: true }),
     ...(values.service === '' ? { service: true } : {}),
   }
 }
@@ -102,7 +107,6 @@ export interface LeadRecord {
   lang: string
   name: string
   business: string
-  /** El formulario de contacto no lo pide. */
   phone: string
   service: string
   message: string

@@ -54,11 +54,13 @@ export const faqContacto = {
     contactForm: {
       name: 'Nombre',
       business: 'Negocio',
+      phone: 'Teléfono',
       service: 'Servicio',
       messageLabel: 'Mensaje',
       optional: '(opcional)',
       namePlaceholder: 'Tu nombre',
       businessPlaceholder: 'Nombre de tu negocio',
+      phonePlaceholder: 'Tu teléfono',
       servicePlaceholder: 'Elige una opción…',
       messagePlaceholder: 'Cuéntanos brevemente qué necesitas…',
       notSure: 'Aún no lo tengo claro',
@@ -67,6 +69,7 @@ export const faqContacto = {
       errors: {
         name: 'Escribe tu nombre.',
         business: 'Escribe el nombre de tu negocio.',
+        phone: 'Escribe un teléfono válido, ej. 813-555-0100.',
         service: 'Elige el servicio que te interesa.',
       },
       submit: 'Enviar por WhatsApp',
@@ -78,6 +81,7 @@ export const faqContacto = {
       message: {
         intro: (name: string) => `Hola, mi nombre es ${name}.`,
         business: (value: string) => `Negocio: ${value}`,
+        phone: (value: string) => `Teléfono: ${value}`,
         service: (value: string) => `Servicio que me interesa: ${value}`,
         note: (value: string) => `Mensaje: ${value}`,
       },
@@ -151,11 +155,13 @@ export const faqContacto = {
     contactForm: {
       name: 'Name',
       business: 'Business',
+      phone: 'Phone',
       service: 'Service',
       messageLabel: 'Message',
       optional: '(optional)',
       namePlaceholder: 'Your name',
       businessPlaceholder: 'Your business name',
+      phonePlaceholder: 'Your phone',
       servicePlaceholder: 'Choose an option…',
       messagePlaceholder: 'Tell us briefly what you need…',
       notSure: 'Not sure yet',
@@ -164,6 +170,7 @@ export const faqContacto = {
       errors: {
         name: 'Enter your name.',
         business: 'Enter your business name.',
+        phone: 'Enter a valid phone, e.g. 813-555-0100.',
         service: 'Choose the service you are interested in.',
       },
       submit: 'Send via WhatsApp',
@@ -173,6 +180,7 @@ export const faqContacto = {
       message: {
         intro: (name: string) => `Hi, my name is ${name}.`,
         business: (value: string) => `Business: ${value}`,
+        phone: (value: string) => `Phone: ${value}`,
         service: (value: string) => `Service I am interested in: ${value}`,
         note: (value: string) => `Message: ${value}`,
       },
