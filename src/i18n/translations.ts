@@ -32,6 +32,7 @@ import { garantias } from './parts/garantias'
 import { inicio } from './parts/inicio'
 import { legalAccesibilidadSms } from './parts/legal-accesibilidad-sms'
 import { legalPrivacidadCookies } from './parts/legal-privacidad-cookies'
+import { enganche } from './parts/enganche'
 import { paginas } from './parts/paginas'
 import { paquetes } from './parts/paquetes'
 import { portafolio } from './parts/portafolio'
@@ -48,6 +49,7 @@ const legalEn: typeof legalEs = { ...legalPrivacidadCookies.en, ...legalAccesibi
 export const es = {
   ...inicio.es,
   pages: paginas.es,
+  hook: enganche.es,
   services: servicios.es,
   packages: paquetes.es,
   portfolio: portafolio.es,
@@ -69,6 +71,7 @@ export type Dictionary = typeof es
 export const en: Dictionary = {
   ...inicio.en,
   pages: paginas.en,
+  hook: enganche.en,
   services: servicios.en,
   packages: paquetes.en,
   portfolio: portafolio.en,

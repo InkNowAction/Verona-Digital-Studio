@@ -1,130 +1,158 @@
-import { ArrowRight, Languages, Phone } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, Phone } from 'lucide-react'
+import { NAME_MAX, TRADES, tradeFromUrl } from '../../data/oficios'
+import { PACKAGES } from '../../data/paquetes'
 import { useLanguage } from '../../i18n'
-import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
+import type { TradeId } from '../../i18n/parts/enganche'
+import { TEL_LINK, cn, waLink } from '../../lib/site'
 import { LeadForm } from '../LeadForm'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
 import { EnglishNotice } from '../ui/EnglishNotice'
 import { CONTAINER } from '../ui/Primitives'
-import { HeroShowcase } from '../visuals/HeroShowcase'
+import { SitePreview } from '../visuals/SitePreview'
 
 /**
- * Inicio: título, llamadas a la acción y composición visual.
+ * Inicio: el visitante escribe el nombre de su negocio, elige su oficio y ve su web en el celular.
+ * El nombre vive solo en esta pantalla: no se guarda ni se envía hasta que la persona manda el WhatsApp.
  *
- * En celular (pensado para las campañas de Google) lo primero que se ve, sin hacer scroll, es:
- * título → botón de WhatsApp → botón "Llamar ahora" → formulario corto.
- * La lista de servicios y la ilustración van después.
- * En escritorio se mantiene el orden original: título → servicios → botones.
+ * En celular: título → nombre y oficio → celular → botones → formulario corto.
  */
 export function Hero() {
   const { t } = useLanguage()
+  const [name, setName] = useState('')
+  const [trade, setTrade] = useState<TradeId>(TRADES[0])
+  const text = t.hook
+  const cleanName = name.replace(/\s+/g, ' ').trim()
+
+  // Enlaces de los SMS: ?oficio=techos. Va después de pintar para que coincida con el HTML ya generado.
+  useEffect(() => {
+    const fromUrl = tradeFromUrl(window.location.search)
+    if (fromUrl) setTrade(fromUrl)
+  }, [])
 
   return (
     <section
       id="inicio"
       aria-labelledby="inicio-titulo"
-      className="relative isolate overflow-hidden pb-14 pt-[4.5rem] sm:pt-32 lg:pb-24 lg:pt-40"
+      className="relative isolate overflow-hidden pb-14 pt-[4.75rem] sm:pt-28 lg:pb-20 lg:pt-32"
     >
-      {/* Fondo decorativo */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="bg-grid-fade absolute inset-0" />
-        <div className="absolute -top-56 right-[-12%] size-[620px] rounded-full bg-electric-400/[0.13] blur-[130px]" />
-        <div className="absolute left-[-18%] top-[30%] size-[520px] rounded-full bg-sky-500/[0.12] blur-[140px]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-navy-950" />
+        <div className="absolute right-[-6%] top-[8%] size-[620px] rounded-full bg-electric-400/[0.12] blur-[130px]" />
       </div>
 
-      <div className={cn(CONTAINER, 'grid items-center gap-12 lg:grid-cols-12 lg:gap-8')}>
-        {/* Texto */}
-        <div className="flex flex-col lg:col-span-6">
+      <div className={cn(CONTAINER, 'grid gap-x-12 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr]')}>
+        {/* Título y controles */}
+        <div className="flex flex-col lg:col-span-7 lg:row-start-2">
           <EnglishNotice />
-
-          {/* Etiqueta */}
-          <p className="animate-fade inline-flex items-center gap-2.5 rounded-full border border-navy-700 bg-navy-800/70 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-slate-200 backdrop-blur sm:self-start">
-            <span className="grid size-6 place-items-center rounded-full bg-electric-400/15">
-              <Languages className="size-3.5 text-electric-400" aria-hidden="true" />
-            </span>
-            {t.hero.badge}
-          </p>
-
-          {/* Título: el beneficio para el negocio y la zona; el nombre del estudio va justo debajo */}
           <h1
             id="inicio-titulo"
-            className="order-1 mt-5 text-pretty text-[clamp(1.75rem,7.6vw,2.5rem)] font-bold leading-[1.08] tracking-tight text-white sm:mt-6 lg:text-[clamp(2.25rem,3.6vw,2.875rem)] lg:leading-[1.1]"
+            className="text-balance text-[clamp(1.75rem,8vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white lg:text-[clamp(3rem,4.7vw,4.25rem)]"
           >
-            {t.hero.titleA} <span className="text-gradient">{t.hero.titleAccent}</span>
+            {text.titleA} <span className="text-gradient -mb-[0.14em] block pb-[0.14em]">{text.titleB}</span>
           </h1>
-
-          <p className="animate-rise-sm order-2 mt-2.5 bg-linear-to-r from-white to-[#38bdf8] bg-clip-text text-pretty text-lg font-bold leading-snug text-transparent [animation-delay:100ms] sm:mt-4 sm:text-[clamp(1.25rem,1.8vw,1.5rem)]">
-            {t.hero.subtitle}
+          <p className="mt-2 text-pretty text-[15px] leading-snug text-slate-300 sm:text-lg lg:mt-5 lg:text-xl">
+            {text.lead(PACKAGES[0].price)}
           </p>
 
-          {/* Enfoque en el celular, dicho sin tecnicismos */}
-          <p className="animate-rise-sm order-2 mt-2 text-[15px] font-semibold text-slate-300 [animation-delay:180ms]">
-            {t.hero.mobileFirst}
-          </p>
+          <div className="mt-3 max-w-xl lg:mt-8">
+            <label htmlFor="negocio-ejemplo" className="mb-1.5 block text-sm font-semibold text-slate-200">
+              {text.nameLabel}
+            </label>
+            <input
+              id="negocio-ejemplo"
+              type="text"
+              value={name}
+              maxLength={NAME_MAX}
+              autoComplete="off"
+              autoCapitalize="words"
+              spellCheck={false}
+              enterKeyHint="done"
+              placeholder={text.namePlaceholder}
+              onChange={(event) => setName(event.target.value.slice(0, NAME_MAX))}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') event.currentTarget.blur()
+              }}
+              className="h-12 w-full rounded-xl border border-navy-500 bg-navy-950/80 px-4 text-base font-semibold text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:font-normal placeholder:text-slate-400 hover:border-electric-400/60 focus:border-electric-400 focus:ring-4 focus:ring-electric-400/20 lg:h-14 lg:text-lg"
+            />
 
-          {/* Llamadas a la acción */}
-          <div className="animate-rise-sm order-3 mt-4 flex flex-col gap-3 [animation-delay:280ms] sm:mt-8 sm:flex-row sm:items-center sm:gap-4 lg:order-4">
-            {/* Botón principal: WhatsApp + teléfono */}
-            <a
-              href={waLink(t.messages.default)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-4 rounded-2xl bg-whatsapp py-3 pl-3 pr-6 text-navy-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_14px_40px_-14px_rgba(37,211,102,0.85)] transition-[translate,scale,background-color,box-shadow] duration-200 ease-out-strong active:duration-[160ms] outline-none motion-safe:hover:-translate-y-0.5 hover:bg-whatsapp-400 focus-visible:ring-2 focus-visible:ring-electric-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 active:translate-y-0 motion-safe:active:scale-[0.98]"
+            <fieldset className="mt-2.5 lg:mt-4">
+              <legend className="sr-only">{text.tradeLabel}</legend>
+              <div className="grid grid-cols-3 gap-2">
+                {TRADES.map((id) => (
+                  <label
+                    key={id}
+                    className={cn(
+                      'flex min-h-11 cursor-pointer select-none items-center justify-center rounded-xl border px-1.5 text-center text-sm font-bold transition-[background-color,border-color,color,scale] duration-200 ease-out-strong has-focus-visible:ring-2 has-focus-visible:ring-electric-400 has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-navy-950 motion-safe:active:scale-[0.97] lg:min-h-12 lg:text-base',
+                      trade === id
+                        ? 'border-electric-400 bg-electric-400 text-navy-950'
+                        : 'border-white/20 bg-navy-900 text-white hover:border-white/40',
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="oficio-ejemplo"
+                      value={id}
+                      checked={trade === id}
+                      onChange={() => setTrade(id)}
+                      className="sr-only"
+                    />
+                    {text.trades[id].name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        {/* La web de ejemplo. En celular se ve la parte de arriba; en escritorio, el celular entero */}
+        <div className="mt-3 lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:self-center">
+          <p className="mb-2 text-center text-[13px] font-semibold text-slate-300">{text.example}</p>
+          <div className="mx-auto h-[392px] w-[min(100%,300px)] overflow-hidden rounded-t-[2.6rem] max-lg:[mask-image:linear-gradient(to_bottom,#000_91%,transparent)] lg:h-auto lg:w-[320px] lg:overflow-visible">
+            <SitePreview trade={trade} name={cleanName} />
+          </div>
+        </div>
+
+        {/* Acciones */}
+        <div className="mt-1 lg:col-span-7 lg:row-start-3 lg:mt-7">
+          <div className="flex flex-col gap-3 sm:flex-row lg:max-w-xl">
+            <ActionLink
+              variant="whatsapp"
+              size="lg"
+              external
+              href={waLink(text.message(cleanName, text.trades[trade].name.toLowerCase()))}
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-950/[0.12] transition-transform duration-200 ease-out-strong motion-safe:group-hover:scale-105">
-                <WhatsAppIcon className="size-6" />
-              </span>
-              <span className="flex flex-col text-left leading-tight">
-                <span className="text-xs font-semibold text-navy-950/75 min-[380px]:text-[13px]">
-                  {t.hero.whatsapp}
-                </span>
-                <span className="mt-0.5 text-[22px] font-bold tracking-tight tabular-nums">
-                  {SITE.phoneDisplay}
-                </span>
-              </span>
-            </a>
+              <WhatsAppIcon className="size-5" />
+              {text.cta}
+            </ActionLink>
+            <ActionLink size="lg" href={TEL_LINK}>
+              <Phone className="size-4" aria-hidden="true" />
+              {t.nav.call}
+            </ActionLink>
+          </div>
 
-            {/* Desde tablet los dos botones se colocan junto al de WhatsApp. En celular llevan menos
-                relleno y letra un punto menor, para que la etiqueta quepa en una sola línea. */}
-            <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:contents">
-              <ActionLink href={TEL_LINK} className="w-full sm:w-auto lg:hidden max-sm:px-4 max-sm:text-sm">
-                <Phone className="size-4" aria-hidden="true" />
-                {t.hero.callNow}
-              </ActionLink>
-              <ActionLink href="#portafolio" className="w-full sm:w-auto max-sm:px-4 max-sm:text-sm">
-                {t.hero.projects}
-                <ArrowRight
-                  className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1"
-                  aria-hidden="true"
-                />
-              </ActionLink>
-            </div>
+          <div className="mt-8 max-w-xl border-t border-white/10 pt-6">
+            <p className="text-pretty text-lg font-bold leading-snug text-white">
+              {t.hero.titleA} {t.hero.titleAccent}
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-slate-300">{t.hero.mobileFirst}</p>
+            <a
+              href="#portafolio"
+              className="group mt-2 inline-flex min-h-11 items-center gap-2 rounded text-[15px] font-bold text-electric-400 outline-none hover:text-electric-300 focus-visible:ring-2 focus-visible:ring-electric-400"
+            >
+              {t.hero.projects}
+              <ArrowRight
+                className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
           </div>
 
           {/* Formulario corto: solo en celular y tableta */}
-          <div className="animate-rise-sm order-4 mt-3 [animation-delay:360ms] lg:hidden">
+          <div className="mt-5 lg:hidden">
             <LeadForm />
           </div>
-
-          <ul
-            aria-label={t.hero.servicesLabel}
-            className="animate-fade order-5 mt-6 flex flex-wrap gap-2.5 [animation-delay:420ms] lg:[animation-delay:200ms] lg:order-3 lg:max-w-[520px]"
-          >
-            {t.hero.services.map((item) => (
-              <li
-                key={item}
-                className="whitespace-nowrap rounded-full border border-navy-700 bg-navy-800/70 px-2.5 py-1.5 text-[13px] font-semibold text-slate-200 sm:px-3 sm:text-sm"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Composición visual */}
-        <div className="-mx-5 min-w-0 lg:col-span-6 lg:mx-0">
-          <HeroShowcase className="animate-fade mx-auto w-full max-w-[600px] [animation-delay:200ms] motion-reduce:animate-none" />
         </div>
       </div>
     </section>

@@ -288,3 +288,17 @@
 .navegador-ingles .aviso-idioma {
   display: inline-flex;
 }
+
+/* ── Portada: el botón de la web de ejemplo crece hasta ser la web nueva ── */
+.web-nueva {
+  animation: web-nueva 0.7s var(--ease-out-strong) backwards;
+}
+
+@keyframes web-nueva {
+  from {
+    clip-path: inset(34% 24% 60% 24% round 40px);
+  }
+  to {
+    clip-path: inset(0 round 0px);
+  }
+}
