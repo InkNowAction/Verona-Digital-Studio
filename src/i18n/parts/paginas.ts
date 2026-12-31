@@ -73,7 +73,20 @@ export const paginas = {
       belleza: { title: 'Belleza', text: 'Barbería y salón.' },
       casa: { title: 'Casa y patio', text: 'Aire acondicionado, remodelación y jardinería.' },
     },
-    demosNav: 'Ir a una demo',
+    demosNav: 'Más demos',
+    demoPick: {
+      question: '¿Qué negocio tienes?',
+      other: 'No veo mi negocio',
+      names: {
+        'taller-mecanico': 'Taller',
+        barberia: 'Barbería',
+        'salon-belleza': 'Salón',
+        jardineria: 'Jardinería',
+        'auto-detailing': 'Detailing',
+        'remodelacion-casas': 'Remodelación',
+        'hvac-alisio': 'Aire acondicionado',
+      },
+    },
     demosRequest: { address: 'Tu dirección web', title: 'Tu negocio aquí' },
     webHero: {
       titleA: 'Páginas web para tu negocio,',
@@ -151,7 +164,20 @@ export const paginas = {
       belleza: { title: 'Beauty', text: 'Barbershop and salon.' },
       casa: { title: 'Home & yard', text: 'Air conditioning, remodeling and landscaping.' },
     },
-    demosNav: 'Go to a demo',
+    demosNav: 'More demos',
+    demoPick: {
+      question: 'What business do you have?',
+      other: "I don't see my business",
+      names: {
+        'taller-mecanico': 'Auto shop',
+        barberia: 'Barbershop',
+        'salon-belleza': 'Salon',
+        jardineria: 'Landscaping',
+        'auto-detailing': 'Detailing',
+        'remodelacion-casas': 'Remodeling',
+        'hvac-alisio': 'HVAC',
+      },
+    },
     demosRequest: { address: 'Your web address', title: 'Your business here' },
     webHero: {
       titleA: 'Websites for your business,',

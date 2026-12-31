@@ -1,3 +1,4 @@
+import type { DemoId } from '../i18n/parts/demos'
 import type { TradeId } from '../i18n/parts/enganche'
 
 /**
@@ -20,12 +21,42 @@ const ALIASES: Readonly<Record<string, TradeId>> = {
   plumbing: 'plomeria',
 }
 
-/** Oficio que trae el enlace, para los SMS: https://verona-digital-studio.com/?oficio=techos */
-export function tradeFromUrl(search: string): TradeId | undefined {
+/** Lo mismo para la página de Demos: cada palabra lleva a una de las demos de src/data/demos.ts. */
+const DEMO_ALIASES: Readonly<Record<string, DemoId>> = {
+  taller: 'taller-mecanico',
+  mecanico: 'taller-mecanico',
+  autoshop: 'taller-mecanico',
+  barberia: 'barberia',
+  barber: 'barberia',
+  barbershop: 'barberia',
+  salon: 'salon-belleza',
+  belleza: 'salon-belleza',
+  jardineria: 'jardineria',
+  landscaping: 'jardineria',
+  detailing: 'auto-detailing',
+  remodelacion: 'remodelacion-casas',
+  remodeling: 'remodelacion-casas',
+  hvac: 'hvac-alisio',
+  aire: 'hvac-alisio',
+}
+
+/** Palabra del enlace, sin tildes ni mayúsculas. */
+function tradeWord(search: string): string {
   const params = new URLSearchParams(search)
-  const value = (params.get('oficio') ?? params.get('trade') ?? '')
+  return (params.get('oficio') ?? params.get('trade') ?? '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-  return Object.hasOwn(ALIASES, value) ? ALIASES[value] : undefined
+}
+
+/** Oficio que trae el enlace, para los SMS: https://verona-digital-studio.com/?oficio=techos */
+export function tradeFromUrl(search: string): TradeId | undefined {
+  const word = tradeWord(search)
+  return Object.hasOwn(ALIASES, word) ? ALIASES[word] : undefined
+}
+
+/** Demo que trae el enlace: https://verona-digital-studio.com/demos/?oficio=barberia */
+export function demoFromUrl(search: string): DemoId | undefined {
+  const word = tradeWord(search)
+  return Object.hasOwn(DEMO_ALIASES, word) ? DEMO_ALIASES[word] : undefined
 }

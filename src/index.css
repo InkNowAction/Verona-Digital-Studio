@@ -327,3 +327,15 @@
   border-radius: 50%;
   background: var(--color-navy-950);
 }
+
+/* ── Demos: la demo elegida sube dentro del celular ── */
+.demo-nueva {
+  animation: demo-nueva 0.5s var(--ease-out-strong) backwards;
+}
+
+@keyframes demo-nueva {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+  }
+}

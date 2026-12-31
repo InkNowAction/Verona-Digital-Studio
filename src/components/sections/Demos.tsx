@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import { DEMOS, type Demo } from '../../data/demos'
+import { demoFromUrl } from '../../data/oficios'
 import { useLanguage } from '../../i18n'
+import type { DemoId } from '../../i18n/parts/demos'
 import type { DemoGroup } from '../../i18n/parts/paginas'
 import { cn, displayHost, waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
@@ -156,45 +159,127 @@ function RequestCard({ index }: { index: number }) {
   )
 }
 
-/** Entrada: las demos en fila, en su celular. Cada una baja a su tarjeta. */
+/**
+ * Entrada: el visitante toca su tipo de negocio y esa demo sale primera y en grande. Las demás quedan
+ * debajo, en fila, y cada una baja a su tarjeta. El catálogo de abajo no cambia.
+ */
 function DemosHero() {
   const { t } = useLanguage()
+  const [picked, setPicked] = useState<DemoId>(DEMOS[0].id)
+  const text = t.pages.demoPick
+  const demo = DEMOS.find((item) => item.id === picked) ?? DEMOS[0]
+  const details = t.demos.items[demo.id]
+
+  // Enlaces con el oficio elegido (?oficio=barberia). Va después de pintar para que coincida con el HTML.
+  useEffect(() => {
+    const fromUrl = demoFromUrl(window.location.search)
+    if (fromUrl) setPicked(fromUrl)
+  }, [])
 
   return (
     <section
       id="demos"
       aria-labelledby="demos-titulo"
-      className="relative isolate overflow-hidden border-b border-navy-700/60 bg-navy-900/40 pt-24 sm:pt-32 lg:pt-36"
+      className="relative isolate overflow-hidden border-b border-navy-700/60 bg-navy-900/40 pt-[5.25rem] sm:pt-28 lg:pt-32"
     >
       <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0 -z-10" />
-      <div className={cn(CONTAINER, 'flex flex-col')}>
-        <EnglishNotice />
-        <div className="grid gap-x-14 gap-y-5 lg:grid-cols-12 lg:items-end">
+      <div className={cn(CONTAINER, 'grid gap-x-12 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr]')}>
+        <div className="flex flex-col lg:col-span-7 lg:row-start-2">
+          <EnglishNotice />
           <h1
             id="demos-titulo"
-            className="text-balance text-[clamp(2.1rem,9vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white lg:col-span-7 lg:text-[clamp(3rem,4.6vw,4rem)]"
+            className="text-balance text-[clamp(1.75rem,7.8vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white lg:text-[clamp(2.75rem,4.2vw,3.75rem)]"
           >
             {t.demos.titleA} <span className="text-gradient">{t.demos.titleB}</span>
           </h1>
-          <p className="max-w-xl text-pretty text-lg leading-relaxed text-slate-300 lg:col-span-5">{t.demos.lead}</p>
+
+          <fieldset className="mt-4 lg:mt-8">
+            <legend className="mb-2.5 text-lg font-bold text-white lg:text-xl">{text.question}</legend>
+            <div className="flex flex-wrap gap-2">
+              {DEMOS.map((item) => (
+                <label
+                  key={item.id}
+                  className={cn(
+                    'flex min-h-11 cursor-pointer select-none items-center rounded-xl border px-3.5 text-sm font-bold transition-[background-color,border-color,color,scale] duration-200 ease-out-strong has-focus-visible:ring-2 has-focus-visible:ring-electric-400 has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-navy-950 motion-safe:active:scale-[0.97] lg:px-4 lg:text-base',
+                    demo.id === item.id
+                      ? 'border-electric-400 bg-electric-400 text-navy-950'
+                      : 'border-white/20 bg-navy-900 text-white hover:border-white/40',
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="negocio-demo"
+                    value={item.id}
+                    checked={demo.id === item.id}
+                    onChange={() => setPicked(item.id)}
+                    className="sr-only"
+                  />
+                  {text.names[item.id]}
+                </label>
+              ))}
+              <a
+                href={waLink(t.demos.ctaMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-bold text-electric-400 underline decoration-electric-400/40 underline-offset-4 outline-none hover:text-electric-300 focus-visible:ring-2 focus-visible:ring-electric-400 lg:text-base"
+              >
+                <WhatsAppIcon className="size-4" />
+                {text.other}
+              </a>
+            </div>
+          </fieldset>
+        </div>
+
+        {/* La demo elegida, en grande. En celular se ve la parte de arriba. */}
+        <div className="mt-5 lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:self-end">
+          <div className="mx-auto h-[330px] max-w-[330px] overflow-hidden rounded-[2.2rem] border-[7px] border-navy-600 bg-navy-950 sm:h-[420px] lg:h-[560px] lg:rounded-b-none lg:border-b-0">
+            <img
+              key={demo.id}
+              src={demo.image}
+              alt={t.demos.previewAlt(details.title)}
+              width={720}
+              height={1360}
+              decoding="async"
+              className="demo-nueva aspect-[9/17] w-full object-cover object-top"
+            />
+          </div>
+        </div>
+
+        <div className="relative rounded-2xl border border-white/10 bg-navy-800 p-5 max-lg:mt-4 lg:col-span-7 lg:row-start-3 lg:mt-7 lg:p-6">
+          <div aria-live="polite">
+            <h2 className="text-xl font-bold tracking-tight text-white lg:text-2xl">{details.title}</h2>
+            <p className="mt-1.5 text-pretty text-[15px] leading-relaxed text-slate-300 lg:min-h-[2lh] lg:text-base">
+              {details.description}
+            </p>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <ActionLink variant="primary" external href={demo.url || waLink(t.demos.requestMessage(details.title))}>
+              <ExternalLink className="size-4" aria-hidden="true" />
+              {demo.url ? t.demos.open : t.demos.request}
+            </ActionLink>
+            <ActionLink variant="ghost" size="link" external href={waLink(t.demos.quoteMessage(details.title))}>
+              {t.common.quote}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </ActionLink>
+          </div>
         </div>
       </div>
 
-      <nav aria-label={t.pages.demosNav} className="mx-auto mt-10 max-w-[90rem] lg:mt-14">
+      <nav aria-label={t.pages.demosNav} className="relative border-t border-navy-700/60 bg-navy-950 max-lg:mt-8">
+        <div className={cn(CONTAINER, 'pt-6 lg:pt-8')}>
+          <p className="text-base font-bold text-white">{t.pages.demosNav}</p>
+        </div>
         {/* En celular la fila se desliza con el dedo; en escritorio caben todas. */}
-        <ul className="flex h-[250px] snap-x scroll-px-5 gap-3 overflow-x-auto overflow-y-hidden px-5 pt-2 sm:h-[290px] lg:h-[min(20vw,290px)] [scrollbar-width:none] sm:gap-4 sm:px-8 lg:gap-5 lg:px-10">
-          {DEMOS.map((demo, index) => (
-            <li
-              key={demo.id}
-              className={cn('w-[42vw] max-w-[190px] shrink-0 snap-start lg:w-auto lg:max-w-none lg:flex-1', index % 2 === 1 && 'pt-7')}
-            >
+        <ul className="mx-auto flex h-[200px] max-w-[84rem] snap-x scroll-px-5 gap-3 overflow-x-auto overflow-y-hidden px-5 pt-3 [scrollbar-width:none] sm:gap-4 sm:px-8 lg:h-[270px] lg:gap-5 lg:px-10">
+          {DEMOS.filter((item) => item.id !== demo.id).map((item) => (
+            <li key={item.id} className="w-[34vw] max-w-[170px] shrink-0 snap-start lg:w-auto lg:max-w-none lg:flex-1">
               <a
-                href={`#demo-${demo.id}`}
-                aria-label={t.demos.items[demo.id].title}
+                href={`#demo-${item.id}`}
                 className="block rounded-t-[1.4rem] outline-none transition-[translate] duration-300 ease-out-strong focus-visible:ring-2 focus-visible:ring-electric-400 motion-safe:hover:-translate-y-1.5"
               >
+                <span className="mb-2 block text-sm font-semibold leading-tight text-slate-300">{text.names[item.id]}</span>
                 <img
-                  src={demo.image}
+                  src={item.image}
                   alt=""
                   width={720}
                   height={1360}
