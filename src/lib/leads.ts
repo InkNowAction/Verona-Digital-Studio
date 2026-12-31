@@ -14,7 +14,8 @@ import { trackConversion } from './track'
  * Vacía: no se guarda nada y la conversión de Google Ads se cuenta al abrir WhatsApp, como antes.
  * Con dirección: la conversión se cuenta solo cuando la hoja confirma que guardó la solicitud.
  */
-export const LEADS_ENDPOINT = ''
+export const LEADS_ENDPOINT: string =
+  'https://script.google.com/macros/s/AKfycbw44iYCdXzvP65xZujvU_aGOFmK_EdP2Zm1_88pNUItcJxD2UMo4UiaO9PH8QY-RgB1/exec'
 
 /** ¿Las solicitudes se guardan en la hoja de Google? */
 export const savesLeads = (): boolean => LEADS_ENDPOINT !== ''
