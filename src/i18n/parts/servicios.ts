@@ -9,8 +9,8 @@ export const servicios = {
       webs: {
         title: 'Páginas web',
         text: 'Quién eres, qué ofreces y cómo contactarte, claro desde el celular.',
-        source: 'Demo Río Manso',
-        alt: 'Portada de la demo Río Manso, una web de plomería',
+        source: 'Demo Tejaluna',
+        alt: 'Portada de la demo Tejaluna, una web de techos: una casa de teja al atardecer',
       },
       tiendas: {
         title: 'Catálogos y tiendas',
@@ -103,8 +103,8 @@ export const servicios = {
       webs: {
         title: 'Websites',
         text: 'Who you are, what you offer and how to reach you, clear on any phone.',
-        source: 'Río Manso demo',
-        alt: 'Home screen of the Río Manso demo, a plumbing website',
+        source: 'Tejaluna demo',
+        alt: 'Home screen of the Tejaluna demo, a roofing website: a tile-roof house at dusk',
       },
       tiendas: {
         title: 'Catalogs and stores',

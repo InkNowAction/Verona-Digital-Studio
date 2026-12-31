@@ -37,7 +37,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
   {
     id: 'webs',
     services: ['webs-informativas', 'sitios-empresariales'],
-    url: 'https://rio-manso-plomeria.vercel.app/',
+    url: 'https://tejaluna-techos.vercel.app/',
     image: webImage,
     imageEn: webImageEn,
   },

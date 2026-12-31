@@ -93,8 +93,8 @@ function ServiceGroupCard({ group, index }: { group: ServiceGroup; index: number
           <img
             src={lang === 'en' && group.imageEn ? group.imageEn : group.image}
             alt={text.alt}
-            width={640}
-            height={400}
+            width={800}
+            height={500}
             loading="lazy"
             fetchPriority="low"
             decoding="async"
