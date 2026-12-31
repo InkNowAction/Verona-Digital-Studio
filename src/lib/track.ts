@@ -28,10 +28,10 @@ import { hasMarketingConsent } from './consent'
 // ═══════════════════════════════════════════════════════════════════════════
 
 /** ID de conversión de Google Ads. Formato: 'AW-123456789' */
-export const GOOGLE_ADS_CONVERSION_ID = ''
+export const GOOGLE_ADS_CONVERSION_ID: string = 'AW-18667435776'
 
 /** Etiqueta de conversión (conversion label). Texto corto, ej. 'AbCdEfGh' */
-export const GOOGLE_ADS_CONVERSION_LABEL = ''
+export const GOOGLE_ADS_CONVERSION_LABEL: string = '2NFhCILkktkdEIDuqcVF'
 
 /**
  * Opcional: etiquetas de dos conversiones secundarias, una para cada toque en "Llamar" y otra
