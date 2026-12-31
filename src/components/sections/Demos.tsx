@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { DEMOS, demoImage, type Demo } from '../../data/demos'
+import { DEMOS, FIRST_DEMO, demoImage, type Demo } from '../../data/demos'
 import { demoFromUrl } from '../../data/oficios'
 import { useLanguage } from '../../i18n'
 import type { DemoId } from '../../i18n/parts/demos'
@@ -33,6 +33,7 @@ function DemoPreviewFrame({ demo, label }: { demo: Demo; label: string }) {
       <div className={cn('relative overflow-hidden', FRAME_ASPECT)}>
         <DemoPreview
           imageSrc={demoImage(demo, lang)}
+          focus={demo.focus}
           alt={t.demos.previewAlt(text.title)}
           className="absolute inset-0 size-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
         />
@@ -166,7 +167,7 @@ function RequestCard({ index }: { index: number }) {
  */
 function DemosHero() {
   const { lang, t } = useLanguage()
-  const [picked, setPicked] = useState<DemoId>(DEMOS[0].id)
+  const [picked, setPicked] = useState<DemoId>(FIRST_DEMO)
   const text = t.pages.demoPick
   const demo = DEMOS.find((item) => item.id === picked) ?? DEMOS[0]
   const details = t.demos.items[demo.id]
@@ -184,7 +185,7 @@ function DemosHero() {
       className="relative isolate overflow-hidden border-b border-navy-700/60 bg-navy-900/40 pt-[5.25rem] sm:pt-28 lg:pt-32"
     >
       <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0 -z-10" />
-      <div className={cn(CONTAINER, 'grid gap-x-12 lg:grid-cols-12 lg:grid-rows-[1fr_auto_auto_1fr]')}>
+      <div className={cn(CONTAINER, 'grid gap-x-12 lg:grid-cols-12 max-lg:pb-10 lg:grid-rows-[1fr_auto_auto_1fr]')}>
         <div className="flex flex-col lg:col-span-7 lg:row-start-2">
           <EnglishNotice />
           <h1
@@ -266,11 +267,11 @@ function DemosHero() {
         </div>
       </div>
 
-      <nav aria-label={t.pages.demosNav} className="relative border-t border-navy-700/60 bg-navy-950 max-lg:mt-8">
+      <nav aria-label={t.pages.demosNav} className="relative border-t border-navy-700/60 bg-navy-950 max-lg:hidden">
         <div className={cn(CONTAINER, 'pt-6 lg:pt-8')}>
           <p className="text-base font-bold text-white">{t.pages.demosNav}</p>
         </div>
-        {/* En celular la fila se desliza con el dedo; en escritorio caben todas. */}
+        {/* Solo en computadora: en celular ya están los botones de arriba y las tarjetas de abajo. */}
         {/* key: al cambiar de demo, la fila vuelve al principio */}
         <ul key={demo.id} className="mx-auto flex h-[200px] max-w-[84rem] snap-x scroll-px-5 gap-3 overflow-x-auto overflow-y-hidden px-5 pt-3 [scrollbar-width:none] sm:gap-4 sm:px-8 lg:h-[270px] lg:gap-5 lg:px-10">
           {DEMOS.filter((item) => item.id !== demo.id).map((item) => (
@@ -285,6 +286,7 @@ function DemosHero() {
                   alt=""
                   width={720}
                   height={1360}
+                  loading="lazy"
                   decoding="async"
                   className="aspect-[9/17] w-full rounded-[1.4rem] border-4 border-navy-600 bg-navy-950 object-cover object-top"
                 />

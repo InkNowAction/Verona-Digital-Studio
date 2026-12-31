@@ -325,7 +325,7 @@ export function ContactForm() {
 
       <div>
         <p className="text-center text-xs leading-relaxed text-slate-400" aria-live="polite">
-          {sent ? text.sentNote : text.readyNote(SITE.phoneDisplay)}
+          {sent ? text.sentNote : text.readyNote(SITE.phoneDisplay.replaceAll('-', '\u2011'))}
         </p>
         <PrivacyNote />
       </div>

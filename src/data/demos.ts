@@ -57,9 +57,14 @@ export interface Demo {
   image: string
   /** Captura para la versión en inglés, si la demo cambia de idioma. Sin ella se usa "image". */
   imageEn?: string
+  /** Qué altura de la captura se ve en las tarjetas, en % (0 = arriba). Sirve para que el titular salga entero. */
+  focus?: number
   /** Mostrar también en la portada. */
   inPortfolio: boolean
 }
+
+/** Demo que sale elegida al abrir la página de Demos. */
+export const FIRST_DEMO: DemoId = 'techos'
 
 /** Captura de una demo en el idioma de la página. */
 export const demoImage = (demo: Demo, lang: Language): string => (lang === 'en' && demo.imageEn) || demo.image
@@ -70,6 +75,7 @@ export const DEMOS: readonly Demo[] = [
     group: 'autos',
     url: 'https://mobile-first-momento.lovable.app/',
     image: tallerMecanicoImage,
+    focus: 55,
     inPortfolio: true,
   },
   {
@@ -77,6 +83,7 @@ export const DEMOS: readonly Demo[] = [
     group: 'belleza',
     url: 'https://silla-lista-barberia.lovable.app',
     image: barberiaImage,
+    focus: 16,
     inPortfolio: true,
   },
   {
@@ -84,6 +91,7 @@ export const DEMOS: readonly Demo[] = [
     group: 'belleza',
     url: 'https://glow-and-go-lumina.lovable.app',
     image: salonBellezaImage,
+    focus: 23,
     inPortfolio: false,
   },
   {
@@ -107,6 +115,7 @@ export const DEMOS: readonly Demo[] = [
     group: 'casa',
     url: 'https://screenshot-shape-shifter-539.lovable.app',
     image: jardineriaImage,
+    focus: 16,
     inPortfolio: false,
   },
   {
@@ -114,6 +123,7 @@ export const DEMOS: readonly Demo[] = [
     group: 'autos',
     url: 'https://tampa-shine-auto-care.lovable.app',
     image: autoDetailingImage,
+    focus: 10,
     inPortfolio: false,
   },
   {
@@ -121,6 +131,7 @@ export const DEMOS: readonly Demo[] = [
     group: 'casa',
     url: 'https://suncoast-renovation-chat.lovable.app',
     image: remodelacionCasasImage,
+    focus: 57,
     inPortfolio: false,
   },
   {

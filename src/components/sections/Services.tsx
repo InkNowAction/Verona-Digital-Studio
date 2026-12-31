@@ -93,11 +93,11 @@ function ServiceGroupCard({ group, index }: { group: ServiceGroup; index: number
           <img
             src={lang === 'en' && group.imageEn ? group.imageEn : group.image}
             alt={text.alt}
-            width={720}
-            height={450}
+            width={640}
+            height={400}
             loading="lazy"
+            fetchPriority="low"
             decoding="async"
-            style={{ objectPosition: group.position }}
             className="size-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
           />
         </span>

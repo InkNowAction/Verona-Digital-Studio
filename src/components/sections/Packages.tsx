@@ -25,10 +25,11 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
       style={revealDelay((index % 2) * 110)}
       className="group relative flex h-full flex-col rounded-2xl bg-navy-800/80 p-6 backdrop-blur-md sm:p-8"
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className={cn('flex items-start justify-between gap-3', !pkg.popular && 'max-sm:hidden')}>
         <span
           className={cn(
             ICON_BOX,
+            'max-sm:hidden',
             pkg.popular
               ? 'bg-electric-400 text-navy-950 ring-electric-300/60 shadow-[0_0_24px_-8px_rgba(0,212,255,0.55)]'
               : 'bg-electric-400/10 text-electric-400 ring-electric-400/25 transition-colors duration-300 group-hover:bg-electric-400/15',
@@ -43,7 +44,7 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
         ) : null}
       </div>
 
-      <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{text.name}</h3>
+      <h3 className={cn('text-2xl font-bold tracking-tight text-white sm:mt-6', pkg.popular && 'mt-4')}>{text.name}</h3>
       <p className="mt-1 text-sm font-semibold text-electric-400">{text.subtitle}</p>
       <p className="mt-4 text-[15px] leading-relaxed text-slate-400 md:min-h-[2lh]">{text.tagline}</p>
 

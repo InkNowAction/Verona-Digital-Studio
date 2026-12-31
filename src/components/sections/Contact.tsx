@@ -35,7 +35,7 @@ export function Contact() {
             className="pointer-events-none absolute -bottom-40 -right-24 size-[440px] rounded-full bg-whatsapp/[0.1] blur-[130px]"
           />
 
-          <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
+          <div className="relative grid gap-10 px-4 py-7 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
             {/* Invitación y contacto directo */}
             <div className="flex flex-col lg:justify-center">
               <SectionHeading
@@ -88,7 +88,7 @@ export function Contact() {
             </div>
 
             {/* Formulario */}
-            <div className="rounded-2xl border border-white/10 bg-navy-950/70 p-6 sm:p-8">
+            <div className="rounded-2xl border border-white/10 bg-navy-950/70 px-4 py-6 sm:p-8">
               <h3 className="text-xl font-bold tracking-tight text-white">{t.contact.formTitle}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-400">{t.contact.formLead}</p>
               <ContactForm />

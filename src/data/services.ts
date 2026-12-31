@@ -2,9 +2,9 @@ import { Bot, Building, Database, Globe, LayoutGrid, ShoppingCart, type LucideIc
 import type { ServiceGroupId, ServiceId } from '../i18n/parts/servicios'
 import barberiaCitasImage from '../assets/demos/barberia-citas-es.webp'
 import barberiaCitasImageEn from '../assets/demos/barberia-citas-en.webp'
-import plomeriaImage from '../assets/demos/plomeria-es.webp'
-import plomeriaImageEn from '../assets/demos/plomeria-en.webp'
-import reyesFishMobile from '../assets/portfolio/reyes-fish-mobile.webp'
+import webImage from '../assets/demos/servicio-web-es.webp'
+import webImageEn from '../assets/demos/servicio-web-en.webp'
+import tiendaImage from '../assets/demos/servicio-tienda.webp'
 
 export interface Service {
   id: ServiceId
@@ -30,8 +30,6 @@ export interface ServiceGroup {
   image: string
   /** Captura para la versión en inglés, si la web cambia de idioma. */
   imageEn?: string
-  /** Qué parte de la captura se ve (object-position). */
-  position: string
 }
 
 /** Las tres tarjetas de la página Páginas web. Entre las tres están los 6 servicios. */
@@ -40,17 +38,15 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     id: 'webs',
     services: ['webs-informativas', 'sitios-empresariales'],
     url: 'https://rio-manso-plomeria.vercel.app/',
-    image: plomeriaImage,
-    imageEn: plomeriaImageEn,
-    position: '50% 0%',
+    image: webImage,
+    imageEn: webImageEn,
   },
   {
     // Reyes Fish es un cliente real, no una demo: es la única tienda publicada.
     id: 'tiendas',
     services: ['catalogos-digitales', 'tiendas-online'],
     url: 'https://www.reyesfish.com',
-    image: reyesFishMobile,
-    position: '50% 87%',
+    image: tiendaImage,
   },
   {
     id: 'sistemas',
@@ -58,6 +54,5 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     url: 'https://silla-lista-barberia.lovable.app',
     image: barberiaCitasImage,
     imageEn: barberiaCitasImageEn,
-    position: '50% 0%',
   },
 ]

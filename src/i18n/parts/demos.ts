@@ -76,7 +76,7 @@ export const demos = {
       },
       'hvac-alisio': {
         niche: 'HVAC y aire acondicionado',
-        title: 'Alisio',
+        title: 'Aire Acondicionado',
         description:
           'El cliente desliza y ve cómo se enfría la sala, revisa si atienden su ZIP y pide cotización, en español o inglés.',
         features: ['Bilingüe ES/EN', 'Antes y después deslizable', 'Proceso en 5 pasos', 'Cobertura en Tampa Bay'],
@@ -158,7 +158,7 @@ export const demos = {
       },
       'hvac-alisio': {
         niche: 'HVAC & air conditioning',
-        title: 'Alisio',
+        title: 'Air Conditioning',
         description:
           'Visitors slide to watch the room cool down, check if their ZIP is covered and request a quote, in English or Spanish.',
         features: ['Bilingual ES/EN', 'Slide-to-cool before/after', '5-step process', 'Tampa Bay coverage'],

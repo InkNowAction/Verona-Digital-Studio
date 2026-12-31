@@ -20,9 +20,9 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-navy-700/70 bg-navy-950">
-      <div className={cn(CONTAINER, 'grid gap-x-8 gap-y-10 py-14 md:grid-cols-12 lg:py-16')}>
+      <div className={cn(CONTAINER, 'grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-12 md:gap-x-8 lg:py-16')}>
         {/* Marca */}
-        <div className="md:col-span-4">
+        <div className="max-md:col-span-2 md:col-span-4">
           <a
             href={currentPage() === 'inicio' ? '#inicio' : homeUrl(lang)}
             aria-label={t.nav.home}
@@ -68,7 +68,7 @@ export function Footer() {
         </div>
 
         {/* Contacto */}
-        <div className="md:col-span-3">
+        <div className="max-md:col-span-2 md:col-span-3">
           <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">{t.footer.contact}</h2>
           <ul className="mt-4 space-y-3 text-[15px]">
             <li>

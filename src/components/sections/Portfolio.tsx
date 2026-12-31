@@ -104,6 +104,7 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
       <div className="aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-lg ring-1 ring-navy-600 sm:w-[124px]">
         <DemoPreview
           imageSrc={demoImage(demo, lang)}
+          focus={demo.focus}
           alt={t.demos.previewAlt(text.title)}
           className="size-full"
         />

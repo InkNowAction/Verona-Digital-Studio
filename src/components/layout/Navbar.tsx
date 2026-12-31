@@ -137,7 +137,7 @@ export function Navbar() {
             size="sm"
             external
             href={waLink(t.messages.default)}
-            className="max-lg:min-h-11! max-sm:hidden whitespace-nowrap lg:hidden xl:inline-flex"
+            className={cn('max-lg:min-h-11! max-sm:hidden whitespace-nowrap lg:hidden xl:inline-flex', open && 'max-lg:hidden')}
           >
             <WhatsAppIcon className="size-4" />
             {t.nav.quote}

@@ -8,12 +8,15 @@ import { cn } from '../../lib/site'
 export function DemoPreview({
   imageSrc,
   alt,
+  focus = 0,
   className,
 }: {
   /** Captura de la demo: la imagen importada que trae "image" en src/data/demos.ts. */
   imageSrc: string
   /** Texto alternativo de la captura, en el idioma de la página. */
   alt: string
+  /** Altura de la captura que se ve, en % (0 = arriba). */
+  focus?: number
   className?: string
 }) {
   if (!imageSrc) return null
@@ -26,7 +29,8 @@ export function DemoPreview({
       height={1360}
       loading="lazy"
       decoding="async"
-      className={cn('object-cover object-top', className)}
+      style={{ objectPosition: `50% ${focus}%` }}
+      className={cn('object-cover', className)}
     />
   )
 }
