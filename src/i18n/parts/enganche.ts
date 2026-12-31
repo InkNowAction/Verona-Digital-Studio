@@ -3,6 +3,7 @@ export const enganche = {
   es: {
     titleA: 'Mira cómo se vería',
     titleB: 'la web de tu negocio',
+    titleC: 'en Tampa Bay',
     lead: (price: string) => `Escribe el nombre y elige tu oficio. Páginas desde ${price}.`,
     nameLabel: 'Nombre de tu negocio',
     namePlaceholder: 'Ej.: Los Primos',
@@ -42,8 +43,9 @@ export const enganche = {
     },
   },
   en: {
-    titleA: 'See what your business',
-    titleB: 'website could look like',
+    titleA: 'See how your business',
+    titleB: 'website could look',
+    titleC: 'in Tampa Bay',
     lead: (price: string) => `Type the name and pick your trade. Websites from ${price}.`,
     nameLabel: 'Your business name',
     namePlaceholder: 'E.g. Cousins & Co.',

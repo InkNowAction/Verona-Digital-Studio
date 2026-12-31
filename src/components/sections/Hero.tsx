@@ -50,7 +50,9 @@ export function Hero() {
             id="inicio-titulo"
             className="text-balance text-[clamp(1.75rem,8vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white lg:text-[clamp(3rem,4.7vw,4.25rem)]"
           >
-            {text.titleA} <span className="text-gradient -mb-[0.14em] block pb-[0.14em]">{text.titleB}</span>
+            {text.titleA} <span className="text-gradient -mb-[0.14em] block pb-[0.14em]">
+              {text.titleB} <span className="block">{text.titleC}</span>
+            </span>
           </h1>
           <p className="mt-2 text-pretty text-[15px] leading-snug text-slate-300 sm:text-lg lg:mt-5 lg:text-xl">
             {text.lead(PACKAGES[0].price)}
@@ -109,7 +111,7 @@ export function Hero() {
         {/* La web de ejemplo. En celular se ve la parte de arriba; en escritorio, el celular entero */}
         <div className="mt-3 lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:self-center">
           <p className="mb-2 text-center text-[13px] font-semibold text-slate-300">{text.example}</p>
-          <div className="mx-auto h-[392px] w-[min(100%,300px)] overflow-hidden rounded-t-[2.6rem] max-lg:[mask-image:linear-gradient(to_bottom,#000_91%,transparent)] lg:h-auto lg:w-[320px] lg:overflow-visible">
+          <div className="mx-auto h-[360px] w-[min(100%,300px)] overflow-hidden rounded-t-[2.6rem] max-lg:[mask-image:linear-gradient(to_bottom,#000_91%,transparent)] lg:h-auto lg:w-[320px] lg:overflow-visible">
             <SitePreview trade={trade} name={cleanName} />
           </div>
         </div>
