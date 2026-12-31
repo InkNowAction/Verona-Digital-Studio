@@ -1,4 +1,5 @@
 import {
+  useRef,
   useState,
   type ChangeEvent,
   type KeyboardEvent,
@@ -89,6 +90,8 @@ export function ContactForm() {
   const [trap, setTrap] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [sent, setSent] = useState(false)
+  // Última solicitud enviada: pulsar otra vez sin cambiar nada es la misma, no una nueva.
+  const lastSent = useRef({ content: '', id: '' })
   // Mejoras marcadas en la tabla de Add-ons: se muestran y se incluyen en el mensaje.
   const selectedAddons = useSelectedAddons()
 
@@ -145,8 +148,15 @@ export function ContactForm() {
     void saveLead({ id, form: 'contact', lang, name: values.name.trim(), business: values.business.trim(), phone: values.phone.trim(), service, message })
   }
 
+  /** Id de la solicitud. Se repite si no cambió nada: así la hoja y Google Ads la cuentan una sola vez. */
+  const currentId = (): string => {
+    const content = JSON.stringify([values, selectedAddons])
+    if (lastSent.current.content !== content) lastSent.current = { content, id: newLeadId() }
+    return lastSent.current.id
+  }
+
   const openWhatsApp = (): void => {
-    const id = newLeadId()
+    const id = currentId()
     save(id)
     openWhatsAppWith(waLink(buildMessage(values)), id)
   }
@@ -171,7 +181,7 @@ export function ContactForm() {
       event.preventDefault()
       return
     }
-    const id = newLeadId()
+    const id = currentId()
     save(id)
     // Sin hoja de solicitudes, la conversión se cuenta aquí, al abrir WhatsApp.
     if (!savesLeads()) trackConversion(id)

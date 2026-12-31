@@ -1,13 +1,14 @@
 # Seguridad
 
 Qué se revisó en el sitio, qué protecciones tiene, cuáles faltan y qué hacer el día que exista un
-servidor detrás. Última revisión: **27 de diciembre de 2026**.
+servidor detrás. Última revisión: **31 de diciembre de 2026**.
 
 ## Qué es este sitio
 
 Una aplicación estática (React + Vite) publicada en GitHub Pages. GitHub entrega archivos ya
-compilados: no hay servidor propio, base de datos ni inicio de sesión. Los formularios no envían
-datos a ningún servidor; abren WhatsApp con el mensaje ya escrito.
+compilados: no hay servidor propio, base de datos ni inicio de sesión. Los formularios hacen dos cosas:
+abren WhatsApp con el mensaje ya escrito y mandan la solicitud a un Google Apps Script, que la guarda en
+una hoja de Google privada y avisa por correo (`scripts/google-apps-script/solicitudes.gs`).
 
 Por eso los riesgos típicos de un backend (inyección SQL, robo de sesión, acceso a la base de datos)
 hoy no aplican. Los que sí aplican a un sitio estático son estos:
@@ -18,17 +19,18 @@ hoy no aplican. Los que sí aplican a un sitio estático son estos:
 | Enlaces que abren pestañas nuevas | Todos llevan `rel="noopener noreferrer"` (`ActionLink` lo agrega con `external`). |
 | Mensajes de WhatsApp | `waLink()` en `src/lib/site.ts` codifica el texto con `encodeURIComponent`. |
 | Spam en los formularios | Campo trampa (honeypot) en `LeadForm.tsx` y `ContactForm.tsx`: si viene lleno, no se abre WhatsApp ni se guarda nada. |
-| Datos que salen del navegador | Los formularios no envían nada a un servidor: abren WhatsApp con el mensaje escrito. A Google solo va el nombre del servicio elegido y un id aleatorio de la solicitud; nunca el nombre, el teléfono ni el negocio del visitante. |
+| Datos que salen del navegador | La solicitud va a la hoja de Google y a WhatsApp. A Google Ads, y solo si el visitante aceptó las cookies, va el nombre del servicio elegido y un id aleatorio de la solicitud; nunca el nombre, el teléfono ni el negocio del visitante. |
 | Cookies propias | La cookie `vds_lang` (idioma) lleva `SameSite=Lax` y `Secure`, y solo acepta `es` o `en`. |
 | Datos para Google (JSON-LD) | Es fijo y está escrito a mano en `index.html`; no contiene nada que escriba el visitante. |
 | Secretos en el código | No hay llaves, tokens ni contraseñas en `src/`, `public/`, `Dockerfile` ni `Caddyfile`. `.gitignore` excluye los archivos `.env`. |
-| Dependencias con fallos conocidos | `npm audit` (27/12/2026): 0 vulnerabilidades; el `package-lock.json` no cambió desde el 19/12/2026. |
+| Dependencias con fallos conocidos | `npm audit` (31/12/2026): 0 vulnerabilidades. |
 | Publicación | `.github/workflows/deploy-pages.yml` usa permisos mínimos (`contents: read`, `pages: write`, `id-token: write`) e instala con `npm ci`. |
 
 Limitaciones conocidas:
 
-- Los formularios solo se revisan en el navegador (`src/lib/leads.ts` y `ContactForm.tsx`). Basta
-  mientras no haya un servidor; el día que lo haya, hay que repetir toda revisión allí.
+- La dirección del Apps Script es pública, como la de cualquier formulario: alguien puede mandarle
+  solicitudes falsas sin pasar por la web. El script vuelve a revisar los datos, los recorta, evita
+  fórmulas y repetidos, y no permite leer ni borrar nada; pero no tiene límite de envíos ni CAPTCHA.
 - GitHub Pages no permite enviar cabeceras de seguridad propias; solo la HSTS que ya añade (ver la
   sección siguiente).
 
@@ -111,7 +113,11 @@ La CSP es la lista de lo que la página tiene permitido cargar. Cerrada de más 
 avisar, así que se recomienda probarla primero en modo aviso
 (`Content-Security-Policy-Report-Only`) mirando la consola del navegador.
 
-### Hoy (sin etiqueta de Google)
+### Sin la etiqueta de Google
+
+Desde el 31/12/2026 el sitio usa la etiqueta de Google Ads y la hoja de solicitudes: a esta lista hay que
+sumarle la de la sección siguiente y `https://script.google.com https://script.googleusercontent.com` en
+`connect-src`.
 
 Todo sale del propio dominio: el código y los estilos de Vite, la fuente (empaquetada con
 `@fontsource`), el video y la imagen del logo, y las capturas del portafolio. No se carga nada de
@@ -163,7 +169,7 @@ bloquea. Para probarla sin riesgo, usa `npm run preview`, que sirve lo compilado
 
 ## Si se agrega un backend, una API o un webhook
 
-La parte que ve el visitante (este sitio) **no ejecuta SQL ni guarda datos**. Esos riesgos nacen el
+La parte que ve el visitante (este sitio) **no ejecuta SQL**; las solicitudes las guarda el Apps Script. Esos riesgos nacen el
 día que un servidor reciba lo que escriben los formularios. Reglas para ese servidor:
 
 ### 1. Inyección SQL: consultas parametrizadas

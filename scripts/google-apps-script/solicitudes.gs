@@ -35,7 +35,15 @@ function doPost(e) {
     const solicitud = limpiar(datos)
 
     // Datos incompletos: no se guarda nada.
-    if (solicitud.id === '' || solicitud.name.length < 2 || solicitud.business.length < 2 || solicitud.service === '') {
+    const digitos = solicitud.phone.replace(/\D/g, '').length
+    if (
+      solicitud.id === '' ||
+      solicitud.name.length < 2 ||
+      solicitud.business.length < 2 ||
+      solicitud.service === '' ||
+      digitos < 10 ||
+      digitos > 15
+    ) {
       return respuesta(false)
     }
 
@@ -54,7 +62,12 @@ function doPost(e) {
       lock.releaseLock()
     }
 
-    avisar(solicitud)
+    // Ya está guardada: si el correo falla (Google limita cuántos se mandan al día), la solicitud cuenta igual.
+    try {
+      avisar(solicitud)
+    } catch (error) {
+      console.error(error)
+    }
     return respuesta(true)
   } catch (error) {
     console.error(error)
@@ -131,7 +144,7 @@ function avisar(s) {
     '',
     'Nombre: ' + s.name,
     'Negocio: ' + s.business,
-    'Teléfono: ' + (s.phone || '(no lo pide este formulario)'),
+    'Teléfono: ' + s.phone,
     'Servicio: ' + s.service,
   ]
   if (s.message) lineas.push('Mensaje: ' + s.message)
