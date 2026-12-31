@@ -9,6 +9,8 @@ export const enganche = {
     namePlaceholder: 'Ej.: Los Primos',
     tradeLabel: 'Tu oficio',
     cta: 'Quiero esta web',
+    /** Enlace a la demo del oficio elegido, en la página de Demos. */
+    demo: (trade: string) => `Abrir una demo de ${trade}`,
     example: 'Vista de ejemplo',
     alt: (name: string, trade: string) => `Vista de ejemplo de una web de ${trade} para ${name}`,
     message: (name: string, trade: string) =>
@@ -51,6 +53,7 @@ export const enganche = {
     namePlaceholder: 'E.g. Cousins & Co.',
     tradeLabel: 'Your trade',
     cta: 'I want this website',
+    demo: (trade: string) => `Open a ${trade} demo`,
     example: 'Example preview',
     alt: (name: string, trade: string) => `Example preview of a ${trade} website for ${name}`,
     message: (name: string, trade: string) =>

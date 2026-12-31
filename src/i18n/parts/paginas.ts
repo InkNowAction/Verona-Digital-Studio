@@ -71,7 +71,7 @@ export const paginas = {
     demoGroups: {
       autos: { title: 'Autos', text: 'Taller mecánico, lavado y detailing.' },
       belleza: { title: 'Belleza', text: 'Barbería y salón.' },
-      casa: { title: 'Casa y patio', text: 'Aire acondicionado, remodelación y jardinería.' },
+      casa: { title: 'Casa y patio', text: 'Techos, plomería, aire acondicionado, remodelación y jardinería.' },
     },
     demosNav: 'Más demos',
     demoPick: {
@@ -81,6 +81,8 @@ export const paginas = {
         'taller-mecanico': 'Taller',
         barberia: 'Barbería',
         'salon-belleza': 'Salón',
+        techos: 'Techos',
+        plomeria: 'Plomería',
         jardineria: 'Jardinería',
         'auto-detailing': 'Detailing',
         'remodelacion-casas': 'Remodelación',
@@ -162,7 +164,7 @@ export const paginas = {
     demoGroups: {
       autos: { title: 'Cars', text: 'Auto repair, car wash and detailing.' },
       belleza: { title: 'Beauty', text: 'Barbershop and salon.' },
-      casa: { title: 'Home & yard', text: 'Air conditioning, remodeling and landscaping.' },
+      casa: { title: 'Home & yard', text: 'Roofing, plumbing, air conditioning, remodeling and landscaping.' },
     },
     demosNav: 'More demos',
     demoPick: {
@@ -172,6 +174,8 @@ export const paginas = {
         'taller-mecanico': 'Auto shop',
         barberia: 'Barbershop',
         'salon-belleza': 'Salon',
+        techos: 'Roofing',
+        plomeria: 'Plumbing',
         jardineria: 'Landscaping',
         'auto-detailing': 'Detailing',
         'remodelacion-casas': 'Remodeling',

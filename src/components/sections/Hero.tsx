@@ -4,6 +4,7 @@ import { NAME_MAX, TRADES, tradeFromUrl } from '../../data/oficios'
 import { PACKAGES } from '../../data/paquetes'
 import { useLanguage } from '../../i18n'
 import type { TradeId } from '../../i18n/parts/enganche'
+import { linkTo } from '../../lib/router'
 import { TEL_LINK, cn, waLink } from '../../lib/site'
 import { LeadForm } from '../LeadForm'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -19,7 +20,7 @@ import { SitePreview } from '../visuals/SitePreview'
  * En celular: título → nombre y oficio → celular → botones → formulario corto.
  */
 export function Hero() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const [name, setName] = useState('')
   const [trade, setTrade] = useState<TradeId>(TRADES[0])
   const text = t.hook
@@ -133,6 +134,16 @@ export function Hero() {
               {t.nav.call}
             </ActionLink>
           </div>
+          <a
+            href={`${linkTo('demos', lang)}?oficio=${trade}`}
+            className="group mt-2 flex min-h-11 items-center justify-center gap-2 rounded text-[15px] font-bold text-electric-400 outline-none hover:text-electric-300 focus-visible:ring-2 focus-visible:ring-electric-400 sm:inline-flex"
+          >
+            {text.demo(text.trades[trade].name.toLowerCase())}
+            <ArrowRight
+              className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </a>
 
           <div className="mt-8 max-w-xl border-t border-white/10 pt-6">
             <p className="text-pretty text-lg font-bold leading-snug text-white">

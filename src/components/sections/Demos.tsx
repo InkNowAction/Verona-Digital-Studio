@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { DEMOS, type Demo } from '../../data/demos'
+import { DEMOS, demoImage, type Demo } from '../../data/demos'
 import { demoFromUrl } from '../../data/oficios'
 import { useLanguage } from '../../i18n'
 import type { DemoId } from '../../i18n/parts/demos'
@@ -20,7 +20,7 @@ const FRAME_ASPECT = 'aspect-[16/10]'
 
 /** Captura de la demo dentro de su marco de navegador. Toma las imágenes importadas en src/data/demos.ts. */
 function DemoPreviewFrame({ demo, label }: { demo: Demo; label: string }) {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const hasUrl = demo.url.trim() !== ''
   const text = t.demos.items[demo.id]
 
@@ -32,7 +32,7 @@ function DemoPreviewFrame({ demo, label }: { demo: Demo; label: string }) {
     >
       <div className={cn('relative overflow-hidden', FRAME_ASPECT)}>
         <DemoPreview
-          imageSrc={demo.image}
+          imageSrc={demoImage(demo, lang)}
           alt={t.demos.previewAlt(text.title)}
           className="absolute inset-0 size-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
         />
@@ -164,7 +164,7 @@ function RequestCard({ index }: { index: number }) {
  * debajo, en fila, y cada una baja a su tarjeta. El catálogo de abajo no cambia.
  */
 function DemosHero() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const [picked, setPicked] = useState<DemoId>(DEMOS[0].id)
   const text = t.pages.demoPick
   const demo = DEMOS.find((item) => item.id === picked) ?? DEMOS[0]
@@ -235,7 +235,7 @@ function DemosHero() {
           <div className="mx-auto h-[330px] max-w-[330px] overflow-hidden rounded-[2.2rem] border-[7px] border-navy-600 bg-navy-950 sm:h-[420px] lg:h-[560px] lg:rounded-b-none lg:border-b-0">
             <img
               key={demo.id}
-              src={demo.image}
+              src={demoImage(demo, lang)}
               alt={t.demos.previewAlt(details.title)}
               width={720}
               height={1360}
@@ -279,7 +279,7 @@ function DemosHero() {
               >
                 <span className="mb-2 block text-sm font-semibold leading-tight text-slate-300">{text.names[item.id]}</span>
                 <img
-                  src={item.image}
+                  src={demoImage(item, lang)}
                   alt=""
                   width={720}
                   height={1360}

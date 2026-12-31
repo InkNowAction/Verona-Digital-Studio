@@ -1,4 +1,4 @@
-/** Textos de la sección Demos: encabezado, botones y las 7 demos. */
+/** Textos de la sección Demos: encabezado, botones y las 9 demos. */
 export const demos = {
   es: {
     eyebrow: 'Demos disponibles',
@@ -52,6 +52,20 @@ export const demos = {
         description:
           'Paquetes de lavado con precios de referencia, galería de resultados y contacto rápido por WhatsApp o teléfono.',
         features: ['Paquetes con precios', 'Galería de resultados', 'Precio por WhatsApp'],
+      },
+      techos: {
+        niche: 'Techos y goteras',
+        title: 'Techos',
+        description:
+          'El teléfono sale primero, para quien tiene una gotera. Después, precios de reparación y un comparador de tipos de techo.',
+        features: ['Botón de llamar siempre a la vista', 'Precios desde', 'Bilingüe ES/EN'],
+      },
+      plomeria: {
+        niche: 'Plomería y drenajes',
+        title: 'Plomería',
+        description:
+          'Hecha para la emergencia: llamar en un toque, qué hacer mientras llega el plomero y desde cuánto cuesta cada arreglo.',
+        features: ['Botón de llamar siempre a la vista', 'Precios desde', 'Bilingüe ES/EN'],
       },
       'remodelacion-casas': {
         niche: 'Remodelaciones y contratistas',
@@ -120,6 +134,20 @@ export const demos = {
         description:
           'Wash packages with reference prices, a gallery of results and quick contact via WhatsApp or phone.',
         features: ['Priced packages', 'Results gallery', 'Price via WhatsApp'],
+      },
+      techos: {
+        niche: 'Roofing & leak repair',
+        title: 'Roofing',
+        description:
+          'The phone number comes first, for anyone with a leak. Then repair prices and a way to compare roof types.',
+        features: ['Call button always in view', 'Starting prices', 'Bilingual ES/EN'],
+      },
+      plomeria: {
+        niche: 'Plumbing & drains',
+        title: 'Plumbing',
+        description:
+          'Built for emergencies: one-tap calling, what to do until the plumber arrives and starting prices for each repair.',
+        features: ['Call button always in view', 'Starting prices', 'Bilingual ES/EN'],
       },
       'remodelacion-casas': {
         niche: 'Remodeling & contractors',

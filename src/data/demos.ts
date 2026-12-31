@@ -1,5 +1,6 @@
 import type { DemoId } from '../i18n/parts/demos'
 import type { DemoGroup } from '../i18n/parts/paginas'
+import type { Language } from '../i18n/translations'
 // Capturas de presentación de cada demo (se empaquetan junto con el sitio).
 // Los .jpeg de la misma carpeta son los originales: la web usa las copias .webp, que pesan menos.
 import barberiaImage from '../assets/demos/barberia.webp'
@@ -9,6 +10,10 @@ import tallerMecanicoImage from '../assets/demos/mecanico.webp'
 import remodelacionCasasImage from '../assets/demos/renovacion.webp'
 import salonBellezaImage from '../assets/demos/salon-de-belleza.webp'
 import alisioHvacImage from '../assets/demos/alisio-hvac.webp'
+import techosImage from '../assets/demos/techos-es.webp'
+import techosImageEn from '../assets/demos/techos-en.webp'
+import plomeriaImage from '../assets/demos/plomeria-es.webp'
+import plomeriaImageEn from '../assets/demos/plomeria-en.webp'
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
@@ -49,9 +54,14 @@ export interface Demo {
   url: string
   /** Captura de la demo: imagen importada de src/assets/demos/ (o ruta de /public). '' = marco vacío. */
   image: string
+  /** Captura para la versión en inglés, si la demo cambia de idioma. Sin ella se usa "image". */
+  imageEn?: string
   /** Mostrar también en la portada. */
   inPortfolio: boolean
 }
+
+/** Captura de una demo en el idioma de la página. */
+export const demoImage = (demo: Demo, lang: Language): string => (lang === 'en' && demo.imageEn) || demo.image
 
 export const DEMOS: readonly Demo[] = [
   {
@@ -73,6 +83,22 @@ export const DEMOS: readonly Demo[] = [
     group: 'belleza',
     url: 'https://glow-and-go-lumina.lovable.app',
     image: salonBellezaImage,
+    inPortfolio: false,
+  },
+  {
+    id: 'techos',
+    group: 'casa',
+    url: 'https://tejaluna-techos.vercel.app/',
+    image: techosImage,
+    imageEn: techosImageEn,
+    inPortfolio: false,
+  },
+  {
+    id: 'plomeria',
+    group: 'casa',
+    url: 'https://rio-manso-plomeria.vercel.app/',
+    image: plomeriaImage,
+    imageEn: plomeriaImageEn,
     inPortfolio: false,
   },
   {

@@ -1,5 +1,5 @@
 import { ArrowRight, Check, ExternalLink, LayoutGrid } from 'lucide-react'
-import { DEMOS, type Demo } from '../../data/demos'
+import { DEMOS, demoImage, type Demo } from '../../data/demos'
 import { LIVE_PROJECTS, type LiveProject } from '../../data/proyectos'
 import { useLanguage } from '../../i18n'
 import { linkTo } from '../../lib/router'
@@ -90,7 +90,7 @@ function FeaturedProject({ project }: { project: LiveProject }) {
 
 /** Tarjeta compacta de una demo, para la parte baja del Portafolio. */
 function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const hasUrl = demo.url.trim() !== ''
   const text = t.demos.items[demo.id]
 
@@ -103,7 +103,7 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
     >
       <div className="aspect-[4/3] w-[104px] shrink-0 overflow-hidden rounded-lg ring-1 ring-navy-600 sm:w-[124px]">
         <DemoPreview
-          imageSrc={demo.image}
+          imageSrc={demoImage(demo, lang)}
           alt={t.demos.previewAlt(text.title)}
           className="size-full"
         />
