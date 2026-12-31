@@ -3,7 +3,7 @@ import type { TradeId } from '../i18n/parts/enganche'
 
 /**
  * Oficios de la vista de ejemplo de la portada, en el orden de los botones. Los textos están en
- * src/i18n/parts/enganche.ts y los dibujos en src/components/visuals/SitePreview.tsx.
+ * src/i18n/parts/enganche.ts y las fotos en src/components/visuals/SitePreview.tsx.
  */
 export const TRADES: readonly TradeId[] = ['barberia', 'techos', 'plomeria']
 
@@ -39,6 +39,8 @@ const DEMO_ALIASES: Readonly<Record<string, DemoId>> = {
   jardineria: 'jardineria',
   landscaping: 'jardineria',
   detailing: 'auto-detailing',
+  wraps: 'wraps',
+  wrap: 'wraps',
   remodelacion: 'remodelacion-casas',
   remodeling: 'remodelacion-casas',
   hvac: 'hvac-alisio',

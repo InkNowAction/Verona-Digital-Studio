@@ -15,6 +15,15 @@ import techosImage from '../assets/demos/techos-es.webp'
 import techosImageEn from '../assets/demos/techos-en.webp'
 import plomeriaImage from '../assets/demos/plomeria-es.webp'
 import plomeriaImageEn from '../assets/demos/plomeria-en.webp'
+import wrapsImage from '../assets/demos/wraps-es.webp'
+import wrapsImageEn from '../assets/demos/wraps-en.webp'
+import tallerCard from '../assets/demos/taller-tarjeta.webp'
+import detailingCard from '../assets/demos/detailing-tarjeta-es.webp'
+import detailingCardEn from '../assets/demos/detailing-tarjeta-en.webp'
+import techosCard from '../assets/demos/techos-tarjeta-es.webp'
+import techosCardEn from '../assets/demos/techos-tarjeta-en.webp'
+import wrapsCard from '../assets/demos/wraps-tarjeta-es.webp'
+import wrapsCardEn from '../assets/demos/wraps-tarjeta-en.webp'
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
@@ -59,6 +68,8 @@ export interface Demo {
   imageEn?: string
   /** Qué altura de la captura se ve en las tarjetas, en % (0 = arriba). Sirve para que el titular salga entero. */
   focus?: number
+  /** Captura horizontal (16:10) solo para la tarjeta, cuando la vertical no enseña lo mejor de la demo. */
+  card?: Record<Language, string>
   /** Mostrar también en la portada. */
   inPortfolio: boolean
 }
@@ -69,6 +80,9 @@ export const FIRST_DEMO: DemoId = 'techos'
 /** Captura de una demo en el idioma de la página. */
 export const demoImage = (demo: Demo, lang: Language): string => (lang === 'en' && demo.imageEn) || demo.image
 
+/** Captura de la tarjeta: la horizontal si la tiene. */
+export const cardImage = (demo: Demo, lang: Language): string => demo.card?.[lang] ?? demoImage(demo, lang)
+
 export const DEMOS: readonly Demo[] = [
   {
     id: 'taller-mecanico',
@@ -76,6 +90,7 @@ export const DEMOS: readonly Demo[] = [
     url: 'https://mobile-first-momento.lovable.app/',
     image: tallerMecanicoImage,
     focus: 55,
+    card: { es: tallerCard, en: tallerCard },
     inPortfolio: true,
   },
   {
@@ -100,6 +115,7 @@ export const DEMOS: readonly Demo[] = [
     url: 'https://tejaluna-techos.vercel.app/',
     image: techosImage,
     imageEn: techosImageEn,
+    card: { es: techosCard, en: techosCardEn },
     inPortfolio: false,
   },
   {
@@ -123,7 +139,16 @@ export const DEMOS: readonly Demo[] = [
     group: 'autos',
     url: 'https://tampa-shine-auto-care.lovable.app',
     image: autoDetailingImage,
-    focus: 10,
+    card: { es: detailingCard, en: detailingCardEn },
+    inPortfolio: false,
+  },
+  {
+    id: 'wraps',
+    group: 'autos',
+    url: 'https://anolis-wraps.vercel.app/',
+    image: wrapsImage,
+    imageEn: wrapsImageEn,
+    card: { es: wrapsCard, en: wrapsCardEn },
     inPortfolio: false,
   },
   {

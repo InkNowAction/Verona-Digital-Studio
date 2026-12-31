@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { DEMOS, FIRST_DEMO, demoImage, type Demo } from '../../data/demos'
+import { DEMOS, FIRST_DEMO, cardImage, demoImage, type Demo } from '../../data/demos'
 import { demoFromUrl } from '../../data/oficios'
 import { useLanguage } from '../../i18n'
 import type { DemoId } from '../../i18n/parts/demos'
@@ -32,8 +32,8 @@ function DemoPreviewFrame({ demo, label }: { demo: Demo; label: string }) {
     >
       <div className={cn('relative overflow-hidden', FRAME_ASPECT)}>
         <DemoPreview
-          imageSrc={demoImage(demo, lang)}
-          focus={demo.focus}
+          imageSrc={cardImage(demo, lang)}
+          focus={demo.card ? undefined : demo.focus}
           alt={t.demos.previewAlt(text.title)}
           className="absolute inset-0 size-full transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
         />
@@ -234,7 +234,7 @@ function DemosHero() {
 
         {/* La demo elegida, en grande. En celular se ve la parte de arriba. */}
         <div className="mt-5 lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:self-end">
-          <div className="mx-auto h-[330px] max-w-[330px] overflow-hidden rounded-[2.2rem] border-[7px] border-navy-600 bg-navy-950 sm:h-[420px] lg:h-[560px] lg:rounded-b-none lg:border-b-0">
+          <div className="mx-auto h-[330px] max-w-[330px] overflow-hidden rounded-[2.2rem] max-sm:h-[352px] max-sm:max-w-[270px] max-sm:border-[6px] border-[7px] border-navy-600 bg-navy-950 sm:h-[420px] lg:h-[560px] lg:rounded-b-none lg:border-b-0">
             <img
               key={demo.id}
               src={demoImage(demo, lang)}
@@ -255,8 +255,12 @@ function DemosHero() {
             </p>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <ActionLink variant="primary" external href={demo.url || waLink(t.demos.requestMessage(details.title))}>
-              <ExternalLink className="size-4" aria-hidden="true" />
+            <ActionLink
+              variant={demo.url ? 'primary' : 'whatsapp'}
+              external
+              href={demo.url || waLink(t.demos.requestMessage(details.title))}
+            >
+              {demo.url ? <ExternalLink className="size-4" aria-hidden="true" /> : <WhatsAppIcon className="size-4" />}
               {demo.url ? t.demos.open : t.demos.request}
             </ActionLink>
             <ActionLink variant="ghost" size="link" external href={waLink(t.demos.quoteMessage(details.title))}>
@@ -280,7 +284,7 @@ function DemosHero() {
                 href={`#demo-${item.id}`}
                 className="block rounded-t-[1.4rem] outline-none transition-[translate] duration-300 ease-out-strong focus-visible:ring-2 focus-visible:ring-electric-400 motion-safe:hover:-translate-y-1.5"
               >
-                <span className="mb-2 block text-sm font-semibold leading-tight text-slate-300">{text.names[item.id]}</span>
+                <span className="mb-2 flex min-h-[2lh] items-end text-sm font-semibold leading-tight text-slate-300">{text.names[item.id]}</span>
                 <img
                   src={demoImage(item, lang)}
                   alt=""
@@ -314,6 +318,43 @@ export function Demos() {
       {GROUPS.map((group, position) => {
         const demos = DEMOS.filter((demo) => demo.group === group)
         const text = t.pages.demoGroups[group]
+        const last = position === GROUPS.length - 1
+        // Con un número impar de tarjetas, el título ocupa la casilla que quedaría vacía (desde tablet).
+        const inGrid = (demos.length + (last ? 1 : 0)) % 2 === 1
+        const heading = (
+          <div
+            className={cn(
+              'flex flex-col gap-x-10 gap-y-2',
+              inGrid ? 'sm:justify-center' : 'sm:flex-row sm:items-baseline sm:justify-between',
+            )}
+          >
+            <h2
+              id={`${group}-titulo`}
+              className="shrink-0 text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white lg:text-5xl"
+            >
+              {text.title}
+            </h2>
+            <p className="text-base leading-relaxed text-slate-400 lg:text-lg">{text.text}</p>
+            {inGrid && (
+              <ul className="mt-6 border-t border-white/10 max-sm:hidden">
+                {demos.map((demo) => (
+                  <li key={demo.id} className="border-b border-white/10">
+                    <a
+                      href={`#demo-${demo.id}`}
+                      className="group flex min-h-16 items-center justify-between gap-4 rounded text-xl font-bold text-white outline-none transition-colors hover:text-electric-400 focus-visible:ring-2 focus-visible:ring-electric-400 lg:min-h-20 lg:text-2xl"
+                    >
+                      {t.pages.demoPick.names[demo.id]}
+                      <ArrowRight
+                        className="size-5 text-electric-400 transition-[translate] duration-200 ease-out-strong motion-safe:group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )
         return (
           <section
             key={group}
@@ -326,20 +367,13 @@ export function Demos() {
             )}
           >
             <div className={CONTAINER}>
-              <div className="flex flex-col gap-x-10 gap-y-2 sm:flex-row sm:items-baseline sm:justify-between">
-                <h2
-                  id={`${group}-titulo`}
-                  className="shrink-0 text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white lg:text-5xl"
-                >
-                  {text.title}
-                </h2>
-                <p className="text-base leading-relaxed text-slate-400 lg:text-lg">{text.text}</p>
-              </div>
-              <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:gap-6">
+              {!inGrid && heading}
+              <div className={cn('grid gap-5 sm:grid-cols-2 lg:gap-6', !inGrid && 'mt-7 lg:mt-10')}>
+                {inGrid && heading}
                 {demos.map((demo, index) => (
                   <DemoCard key={demo.id} demo={demo} index={index} />
                 ))}
-                {position === GROUPS.length - 1 && <RequestCard index={demos.length} />}
+                {last && <RequestCard index={demos.length} />}
               </div>
             </div>
           </section>

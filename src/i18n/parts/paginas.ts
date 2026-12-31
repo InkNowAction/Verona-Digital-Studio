@@ -69,7 +69,7 @@ export const paginas = {
       demosLink: 'Ver demos por negocio',
     },
     demoGroups: {
-      autos: { title: 'Autos', text: 'Taller mecánico, lavado y detailing.' },
+      autos: { title: 'Autos', text: 'Taller mecánico, detailing y wraps.' },
       belleza: { title: 'Belleza', text: 'Barbería y salón.' },
       casa: { title: 'Casa y patio', text: 'Techos, plomería, aire acondicionado, remodelación y jardinería.' },
     },
@@ -85,6 +85,7 @@ export const paginas = {
         plomeria: 'Plomería',
         jardineria: 'Jardinería',
         'auto-detailing': 'Detailing',
+        wraps: 'Wraps',
         'remodelacion-casas': 'Remodelación',
         'hvac-alisio': 'Aire acondicionado',
       },
@@ -162,7 +163,7 @@ export const paginas = {
       demosLink: 'See demos by business',
     },
     demoGroups: {
-      autos: { title: 'Cars', text: 'Auto repair, car wash and detailing.' },
+      autos: { title: 'Cars', text: 'Auto repair, detailing and wraps.' },
       belleza: { title: 'Beauty', text: 'Barbershop and salon.' },
       casa: { title: 'Home & yard', text: 'Roofing, plumbing, air conditioning, remodeling and landscaping.' },
     },
@@ -178,6 +179,7 @@ export const paginas = {
         plomeria: 'Plumbing',
         jardineria: 'Landscaping',
         'auto-detailing': 'Detailing',
+        wraps: 'Wraps',
         'remodelacion-casas': 'Remodeling',
         'hvac-alisio': 'HVAC',
       },

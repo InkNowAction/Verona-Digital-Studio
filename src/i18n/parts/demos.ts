@@ -53,6 +53,13 @@ export const demos = {
           'Paquetes de lavado con precios de referencia, galería de resultados y contacto rápido por WhatsApp o teléfono.',
         features: ['Paquetes con precios', 'Galería de resultados', 'Precio por WhatsApp'],
       },
+      wraps: {
+        niche: 'Wraps y protección de pintura',
+        title: 'Wraps',
+        description:
+          'El cliente prueba colores sobre el auto, ve cómo se instala el vinilo y calcula desde cuánto sale el suyo.',
+        features: ['Prueba de colores', 'Cotizador con precios', 'Bilingüe ES/EN'],
+      },
       techos: {
         niche: 'Techos y goteras',
         title: 'Techos',
@@ -134,6 +141,13 @@ export const demos = {
         description:
           'Wash packages with reference prices, a gallery of results and quick contact via WhatsApp or phone.',
         features: ['Priced packages', 'Results gallery', 'Price via WhatsApp'],
+      },
+      wraps: {
+        niche: 'Wraps & paint protection',
+        title: 'Wraps',
+        description:
+          'Customers try colors on the car, see how the vinyl goes on and work out a starting price for theirs.',
+        features: ['Color preview', 'Quote with prices', 'Bilingual ES/EN'],
       },
       techos: {
         niche: 'Roofing & leak repair',
