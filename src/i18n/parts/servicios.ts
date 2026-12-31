@@ -1,10 +1,30 @@
-/** Textos de la sección Servicios (las 6 tarjetas) y el mensaje de WhatsApp de cada una. */
+/** Textos de la sección Servicios (3 tarjetas que reúnen los 6 servicios) y el mensaje de WhatsApp de cada una. */
 export const servicios = {
   es: {
     eyebrow: 'Servicios',
     titleA: 'Todo lo que tu negocio necesita para',
     titleB: 'crecer en línea',
     lead: 'Elige tu punto de partida. Cada solución está pensada para que consigas más clientes, ahorres tiempo y te encuentren en Google.',
+    groups: {
+      webs: {
+        title: 'Páginas web',
+        text: 'Quién eres, qué ofreces y cómo contactarte, claro desde el celular.',
+        source: 'Demo Río Manso',
+        alt: 'Portada de la demo Río Manso, una web de plomería',
+      },
+      tiendas: {
+        title: 'Catálogos y tiendas',
+        text: 'Tus productos con fotos y precios. El pedido te llega por WhatsApp.',
+        source: 'Reyes Fish',
+        alt: 'Catálogo de Reyes Fish, una pescadería, con fotos, precios y botón de pedir',
+      },
+      sistemas: {
+        title: 'Citas y sistemas',
+        text: 'Citas, inventario y recordatorios en un solo lugar, sin cuadernos.',
+        source: 'Demo Barbería',
+        alt: 'Reserva de cita de la demo de barbería: el cliente elige día y hora',
+      },
+    },
     items: {
       'webs-informativas': {
         title: 'Webs Informativas',
@@ -79,6 +99,26 @@ export const servicios = {
     titleA: 'Everything your business needs to',
     titleB: 'grow online',
     lead: 'Pick your starting point. Every solution is designed to bring you more customers, save you time and get you found on Google.',
+    groups: {
+      webs: {
+        title: 'Websites',
+        text: 'Who you are, what you offer and how to reach you, clear on any phone.',
+        source: 'Río Manso demo',
+        alt: 'Home screen of the Río Manso demo, a plumbing website',
+      },
+      tiendas: {
+        title: 'Catalogs and stores',
+        text: 'Your products with photos and prices. Orders reach you on WhatsApp.',
+        source: 'Reyes Fish',
+        alt: 'Catalog of Reyes Fish, a fish market, with photos, prices and an order button',
+      },
+      sistemas: {
+        title: 'Booking and systems',
+        text: 'Appointments, inventory and reminders in one place, no notebooks.',
+        source: 'Barbershop demo',
+        alt: 'Booking screen of the barbershop demo: the customer picks a day and time',
+      },
+    },
     items: {
       'webs-informativas': {
         title: 'Informational Websites',
@@ -152,3 +192,6 @@ export const servicios = {
 
 /** Ids de los servicios (cada uno tiene sus textos arriba). */
 export type ServiceId = keyof typeof servicios.es.items
+
+/** Tarjetas en las que se reúnen los servicios. */
+export type ServiceGroupId = keyof typeof servicios.es.groups

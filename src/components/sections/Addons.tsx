@@ -1,6 +1,8 @@
-import { Check, Plus } from 'lucide-react'
+import { useState } from 'react'
+import { Check, ChevronDown, Plus } from 'lucide-react'
 import { ADDONS } from '../../data/addons'
 import { useLanguage } from '../../i18n'
+import type { AddonId } from '../../i18n/parts/addons'
 import { cn, waLink } from '../../lib/site'
 import { clearAddons, isAddonSelected, toggleAddon, useSelectedAddons } from '../../lib/selected-addons'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -18,19 +20,21 @@ const PRICE_MONTHLY =
   'whitespace-nowrap rounded-full border border-electric-400/40 bg-electric-400/10 px-2.5 py-0.5 text-xs font-bold text-electric-300 tabular-nums'
 
 /**
- * Tabla de Add-ons. En computadora es una tabla; en celular, una lista compacta con el botón al lado
- * del nombre, sin scroll horizontal. Cada mejora se puede marcar, y las
+ * Tabla de Add-ons. En computadora es una tabla; en celular, una lista cerrada: se ven el nombre, el
+ * precio y "Agregar", y al tocar el nombre se abre lo que incluye. Cada mejora se puede marcar, y las
  * marcadas aparecen en el formulario de contacto.
  */
 export function Addons() {
   const { t } = useLanguage()
   const selected = useSelectedAddons()
+  // Fila abierta en celular. En computadora la explicación siempre se ve.
+  const [open, setOpen] = useState<AddonId | null>(null)
 
   return (
     <section
       id="addons"
       aria-labelledby="addons-titulo"
-      className="relative isolate -scroll-mt-14 overflow-hidden bg-navy-900/40 py-20 sm:py-24 lg:py-32"
+      className="relative isolate -scroll-mt-10 overflow-hidden bg-navy-900/40 py-14 sm:py-24 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-[-8%] top-[-10%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />
@@ -70,17 +74,48 @@ export function Addons() {
               {ADDONS.map((addon) => {
                 const text = t.addons.items[addon.id]
                 const isSelected = isAddonSelected(addon.id)
+                const isOpen = open === addon.id
 
                 return (
                   <tr
                     key={addon.id}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 border-b border-white/10 py-5 md:table-row md:border-0 md:py-0"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 border-b border-white/10 py-2 md:table-row md:border-0 md:py-0"
                   >
                     <th
                       scope="row"
                       className="block md:table-cell md:py-5 md:pr-6 md:align-middle"
                     >
-                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`mejora-${addon.id}`}
+                        onClick={() => setOpen(isOpen ? null : addon.id)}
+                        className="flex min-h-12 w-full cursor-pointer items-center gap-2.5 rounded-lg py-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-electric-400 md:hidden"
+                      >
+                        <ChevronDown
+                          className={cn(
+                            'size-5 shrink-0 text-electric-400 transition-transform duration-200 ease-out',
+                            isOpen && 'rotate-180',
+                          )}
+                          aria-hidden="true"
+                        />
+                        <span className="min-w-0">
+                          <span className="block text-[15px] font-bold leading-snug tracking-tight text-white">
+                            {text.title}
+                          </span>
+                          {addon.price ? (
+                            <span
+                              className={cn(
+                                'mt-0.5 block text-sm font-semibold tabular-nums',
+                                addon.monthly ? 'text-electric-300' : 'text-slate-300',
+                              )}
+                            >
+                              {addon.monthly ? `${addon.price} ${t.addons.perMonth}` : addon.price}
+                            </span>
+                          ) : null}
+                        </span>
+                      </button>
+                      <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5 max-md:hidden">
                         <span className="text-base font-bold tracking-tight text-white">{text.title}</span>
                         {addon.price ? (
                           <span className={addon.monthly ? PRICE_MONTHLY : PRICE}>
@@ -89,7 +124,13 @@ export function Addons() {
                         ) : null}
                       </span>
                     </th>
-                    <td className="col-span-2 row-start-2 mt-2 block max-w-xl text-sm leading-relaxed text-slate-400 md:table-cell md:py-5 md:pr-6 md:align-middle">
+                    <td
+                      id={`mejora-${addon.id}`}
+                      className={cn(
+                        'col-span-2 row-start-2 block max-w-xl pb-3 pl-[1.875rem] text-[15px] leading-relaxed text-slate-300 md:table-cell md:py-5 md:pl-0 md:pr-6 md:align-middle md:text-sm md:text-slate-400',
+                        !isOpen && 'max-md:hidden',
+                      )}
+                    >
                       {text.scope}
                     </td>
                     <td className="col-start-2 row-start-1 block md:table-cell md:py-5 md:text-right md:align-middle">
@@ -99,7 +140,7 @@ export function Addons() {
                           aria-pressed={isSelected}
                           onClick={() => toggleAddon(addon.id)}
                           className={cn(
-                            'inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
+                            'inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-bold outline-none transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95',
                             isSelected
                               ? 'border-electric-400 bg-electric-400 text-navy-950'
                               : 'border-white/20 bg-white/[0.04] text-white hover:border-white/35 hover:bg-white/[0.07]',

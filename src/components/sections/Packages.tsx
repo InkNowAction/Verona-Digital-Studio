@@ -94,7 +94,7 @@ export function Packages() {
     <section
       id="paquetes"
       aria-labelledby="paquetes-titulo"
-      className="relative isolate -scroll-mt-14 overflow-hidden py-20 sm:py-24 lg:py-32"
+      className="relative isolate -scroll-mt-10 overflow-hidden py-14 sm:py-24 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-0 size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-400/[0.07] blur-[140px]" />
@@ -113,7 +113,7 @@ export function Packages() {
           lead={t.packages.lead}
         />
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:gap-6">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:gap-6">
           {PACKAGES.map((pkg, index) => (
             <PackageCard key={pkg.id} pkg={pkg} index={index} />
           ))}

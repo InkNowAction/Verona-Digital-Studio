@@ -21,7 +21,7 @@ export function Faq({ ids, defaultOpen }: { ids: readonly FaqId[]; defaultOpen?:
     <section
       id="faq"
       aria-labelledby="faq-titulo"
-      className="relative isolate -scroll-mt-14 overflow-hidden py-20 sm:py-24 lg:py-32"
+      className="relative isolate -scroll-mt-10 overflow-hidden py-14 sm:py-24 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-0 size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-400/[0.07] blur-[140px]" />
@@ -40,7 +40,7 @@ export function Faq({ ids, defaultOpen }: { ids: readonly FaqId[]; defaultOpen?:
           lead={t.faq.lead}
         />
 
-        <div data-reveal="" className="mx-auto mt-12 grid max-w-3xl gap-3 lg:mt-16">
+        <div data-reveal="" className="mx-auto mt-8 grid max-w-3xl gap-3 lg:mt-16">
           {ids.map((id) => {
             const item = t.faq.items[id]
             const isOpen = open.includes(id)
