@@ -43,8 +43,8 @@ export function Navbar() {
 
   const closeMenu = () => setOpen(false)
 
-  // Enlaces del panel de celular: los de escritorio más Inicio, que ahí no tiene otro nombre que el logo.
-  const mobileLinks = [
+  // Los mismos enlaces en computadora y en celular. Inicio va primero: mucha gente no sabe que el logo lleva ahí.
+  const links = [
     {
       id: 'inicio',
       href: currentPage() === 'inicio' ? '#inicio' : homeUrl(lang),
@@ -86,30 +86,27 @@ export function Navbar() {
 
         {/* Enlaces de escritorio. Hasta xl llevan px-3, para no apretar el logo a 1024 px. */}
         <ul className="hidden items-center gap-1 lg:flex">
-          {NAV_IDS.map((id) => {
-            const isActive = active === id
-            return (
-              <li key={id}>
-                <a
-                  href={navHref(id, lang)}
-                  aria-current={isActive ? (id === currentPage() ? 'page' : 'true') : undefined}
+          {links.map(({ id, href, label, isActive }) => (
+            <li key={id}>
+              <a
+                href={href}
+                aria-current={isActive ? (id === currentPage() ? 'page' : 'true') : undefined}
+                className={cn(
+                  'relative flex h-[74px] items-center px-3 text-sm font-semibold xl:px-3.5 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
+                  isActive ? 'text-white' : 'text-slate-400 hover:text-white',
+                )}
+              >
+                {label}
+                <span
+                  aria-hidden="true"
                   className={cn(
-                    'relative flex h-[74px] items-center px-3 text-sm font-semibold xl:px-3.5 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-white',
+                    'absolute inset-x-3 bottom-0 h-0.5 xl:inset-x-3.5 rounded-full bg-electric-400 shadow-[0_0_12px_rgba(0,212,255,0.9)] transition-opacity duration-300',
+                    isActive ? 'opacity-100' : 'opacity-0',
                   )}
-                >
-                  {t.nav.links[id]}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'absolute inset-x-3 bottom-0 h-0.5 xl:inset-x-3.5 rounded-full bg-electric-400 shadow-[0_0_12px_rgba(0,212,255,0.9)] transition-opacity duration-300',
-                      isActive ? 'opacity-100' : 'opacity-0',
-                    )}
-                  />
-                </a>
-              </li>
-            )
-          })}
+                />
+              </a>
+            </li>
+          ))}
         </ul>
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -189,7 +186,7 @@ export function Navbar() {
           {/* En pantallas bajas (celular acostado o muy pequeño) los enlaces van en dos columnas, para que
               WhatsApp y el teléfono se vean sin deslizar. */}
           <ul className="grid gap-x-3 [@media(max-height:600px)]:grid-cols-2">
-            {mobileLinks.map((link) => (
+            {links.map((link) => (
               <li key={link.id}>
                 <a
                   href={link.href}
