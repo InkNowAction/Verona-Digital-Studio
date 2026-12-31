@@ -1,5 +1,26 @@
 @import "tailwindcss";
 
+/* Letras de las webs de ejemplo de la portada: son las de cada demo. Solo se descargan ahí.
+   Licencias (OFL) en src/assets/fonts. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/barlow-condensed-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: Gloock;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/gloock.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bagel Fat One";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/bagel-fat-one.woff2") format("woff2");
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    IDENTIDAD DE MARCA — Verona Digital Studio
    La paleta y las animaciones se definen una sola vez aquí.
