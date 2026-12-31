@@ -53,13 +53,14 @@ function DemoDetails({ demo }: { demo: Demo }) {
   const text = t.demos.items[demo.id]
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col p-6 sm:p-7">
+    <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7">
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-electric-400">{text.niche}</p>
 
       <h3 className="mt-3 text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{text.title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{text.description}</p>
 
-      <ul className="mt-4 flex flex-wrap gap-2">
+      {/* En celular solo se ven la descripción y los botones: con 9 demos, la página se hacía larga. */}
+      <ul className="mt-4 flex flex-wrap gap-2 max-sm:hidden">
         {text.features.map((feature) => (
           <li
             key={feature}
@@ -73,7 +74,7 @@ function DemoDetails({ demo }: { demo: Demo }) {
       {/* Un solo botón por tarjeta: "Cotizar" va como enlace de texto. flex-wrap: si no caben juntos,
           el enlace baja a su propia fila en vez de salirse de la tarjeta. mt-auto: las acciones quedan
           al pie en todas las tarjetas de la fila. */}
-      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-7">
+      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-5 sm:pt-7">
         {hasUrl ? (
           <ActionLink variant="primary" external href={demo.url}>
             <ExternalLink className="size-4" aria-hidden="true" />
@@ -270,7 +271,8 @@ function DemosHero() {
           <p className="text-base font-bold text-white">{t.pages.demosNav}</p>
         </div>
         {/* En celular la fila se desliza con el dedo; en escritorio caben todas. */}
-        <ul className="mx-auto flex h-[200px] max-w-[84rem] snap-x scroll-px-5 gap-3 overflow-x-auto overflow-y-hidden px-5 pt-3 [scrollbar-width:none] sm:gap-4 sm:px-8 lg:h-[270px] lg:gap-5 lg:px-10">
+        {/* key: al cambiar de demo, la fila vuelve al principio */}
+        <ul key={demo.id} className="mx-auto flex h-[200px] max-w-[84rem] snap-x scroll-px-5 gap-3 overflow-x-auto overflow-y-hidden px-5 pt-3 [scrollbar-width:none] sm:gap-4 sm:px-8 lg:h-[270px] lg:gap-5 lg:px-10">
           {DEMOS.filter((item) => item.id !== demo.id).map((item) => (
             <li key={item.id} className="w-[34vw] max-w-[170px] shrink-0 snap-start lg:w-auto lg:max-w-none lg:flex-1">
               <a
@@ -316,7 +318,7 @@ export function Demos() {
             id={group}
             aria-labelledby={`${group}-titulo`}
             className={cn(
-              'relative -scroll-mt-8 py-14 sm:py-20 lg:py-24',
+              'relative -scroll-mt-4 py-10 sm:py-20 lg:py-24',
               position > 0 && 'border-t border-navy-700/60',
               position % 2 === 1 && 'bg-navy-900/40',
             )}
