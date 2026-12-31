@@ -4,7 +4,8 @@ import { flushSync } from 'react-dom'
 import '@fontsource-variable/plus-jakarta-sans'
 import './index.css'
 import App from './App.tsx'
-import { detectLanguage, openHome } from './i18n/detect'
+import { SITE_MAP } from './data/pages'
+import { detectLanguage, openPage } from './i18n/detect'
 
 const container = document.getElementById('root')!
 const app = (
@@ -15,9 +16,9 @@ const app = (
 
 const base = import.meta.env.BASE_URL
 
-if (openHome(base)) {
-  // Va camino de la portada en el otro idioma: no hay nada que dibujar aquí.
-} else if (container.hasChildNodes() && detectLanguage(base) === document.documentElement.lang) {
+if (openPage(base, SITE_MAP)) {
+  // Va camino de otra página (otro idioma o una sección que se mudó): no hay nada que dibujar aquí.
+} else if (container.hasChildNodes() && detectLanguage(base, SITE_MAP) === document.documentElement.lang) {
   // El HTML ya trae la página en este idioma: React la aprovecha sin volver a dibujarla.
   hydrateRoot(container, app)
 } else {

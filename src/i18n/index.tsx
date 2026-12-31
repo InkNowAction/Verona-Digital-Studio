@@ -1,7 +1,9 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import { trackEvent } from '../lib/track'
-import { homeUrl, isHome, standalonePage } from '../lib/router'
+import { SITE_MAP } from '../data/pages'
+import { currentPage, isBilingualPage, pathTo, standalonePage } from '../lib/router'
 import { detectLanguage } from './detect'
+import { pageMeta } from './meta'
 import { DICTIONARIES, type Dictionary, type Language } from './translations'
 
 const STORAGE_KEY = 'vds_lang'
@@ -54,13 +56,13 @@ function rememberVisit(lang: Language) {
 }
 
 /**
- * Al cambiar de idioma con el selector, la dirección se actualiza sin recargar ("/" o "/en/", y
+ * Al cambiar de idioma con el selector, la dirección se actualiza sin recargar ("/" o "/en/"…, y
  * ?lang= si lo traía): así, al recargar o compartir el enlace, se abre en el idioma elegido.
  */
 function syncUrlLanguage(lang: Language) {
   try {
     const url = new URL(window.location.href)
-    if (isHome()) url.pathname = homeUrl(lang)
+    if (isBilingualPage()) url.pathname = pathTo(currentPage(), lang)
     if (url.searchParams.has('lang')) url.searchParams.set('lang', lang)
     window.history.replaceState(window.history.state, '', url)
   } catch {
@@ -81,22 +83,23 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
 
 /**
  * Aplica el idioma a la pestaña: el atributo lang, el título y las meta etiquetas que dependen
- * del idioma (descripción, Open Graph y Twitter). El título y las metas solo se ponen en la
- * página principal: las páginas sueltas (gracias, legales) escriben el suyo propio.
+ * del idioma (descripción, Open Graph y Twitter). El título y las metas solo se ponen en las
+ * páginas con dos direcciones: las páginas sueltas (gracias, legales) escriben el suyo propio.
  */
 function applyToDocument(lang: Language) {
   const t = DICTIONARIES[lang]
   document.documentElement.lang = t.meta.lang
   if (standalonePage(window.location.pathname)) return
-  document.title = t.meta.title
-  upsertMeta('name', 'description', t.meta.description)
-  upsertMeta('property', 'og:title', t.meta.ogTitle)
-  upsertMeta('property', 'og:description', t.meta.ogDescription)
-  upsertMeta('property', 'og:locale', t.meta.locale)
-  upsertMeta('name', 'twitter:title', t.meta.ogTitle)
-  upsertMeta('name', 'twitter:description', t.meta.ogDescription)
-  upsertMeta('property', 'og:url', t.meta.url)
-  document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', t.meta.url)
+  const meta = pageMeta(currentPage(), lang)
+  document.title = meta.title
+  upsertMeta('name', 'description', meta.description)
+  upsertMeta('property', 'og:title', meta.ogTitle)
+  upsertMeta('property', 'og:description', meta.ogDescription)
+  upsertMeta('property', 'og:locale', meta.locale)
+  upsertMeta('name', 'twitter:title', meta.ogTitle)
+  upsertMeta('name', 'twitter:description', meta.ogDescription)
+  upsertMeta('property', 'og:url', meta.url)
+  document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', meta.url)
 }
 
 /**
@@ -107,7 +110,7 @@ function applyToDocument(lang: Language) {
 export function LanguageProvider({ children, serverLang = 'es' }: { children: ReactNode; serverLang?: Language }) {
   const [lang, setLangState] = useState<Language>(() =>
     // Al compilar el HTML no hay navegador: el idioma lo pone cada página (src/entry-server.tsx).
-    typeof window === 'undefined' ? serverLang : detectLanguage(import.meta.env.BASE_URL),
+    typeof window === 'undefined' ? serverLang : detectLanguage(import.meta.env.BASE_URL, SITE_MAP),
   )
 
   // Al entrar: se aplica antes del primer pintado, para que la pestaña no muestre un instante

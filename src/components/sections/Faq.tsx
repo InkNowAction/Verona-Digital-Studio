@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { FAQ_IDS } from '../../data/faq'
+import type { FaqId } from '../../i18n/parts/faq-contacto'
 import { useLanguage } from '../../i18n'
 import { cn } from '../../lib/site'
 import { CONTAINER, SectionHeading } from '../ui/Primitives'
@@ -9,10 +9,11 @@ import { CONTAINER, SectionHeading } from '../ui/Primitives'
  * Preguntas frecuentes en acordeón.
  * Cada pregunta es un botón (se usa con teclado y con lector de pantalla);
  * el contenido cerrado queda oculto también para las tecnologías de apoyo.
+ * Cada página elige sus preguntas (src/data/faq.ts).
  */
-export function Faq() {
+export function Faq({ ids, defaultOpen }: { ids: readonly FaqId[]; defaultOpen?: FaqId }) {
   const { t } = useLanguage()
-  const [open, setOpen] = useState<readonly string[]>([])
+  const [open, setOpen] = useState<readonly string[]>(defaultOpen ? [defaultOpen] : [])
   const toggle = (id: string) =>
     setOpen((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]))
 
@@ -40,7 +41,7 @@ export function Faq() {
         />
 
         <div data-reveal="" className="mx-auto mt-12 grid max-w-3xl gap-3 lg:mt-16">
-          {FAQ_IDS.map((id) => {
+          {ids.map((id) => {
             const item = t.faq.items[id]
             const isOpen = open.includes(id)
             const buttonId = `faq-boton-${id}`

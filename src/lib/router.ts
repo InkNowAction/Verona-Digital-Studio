@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import { PAGES, PAGE_IDS, type PageId } from '../data/pages'
 import { LEGAL_IDS, type LegalId } from '../data/legal'
 import type { Language } from '../i18n/translations'
 
 /**
- * El sitio es estático y puede estar publicado en la raíz de un dominio ('/') o dentro
- * de una carpeta ('/mi-repo/'). Estas funciones averiguan la carpeta sobre la marcha.
+ * El sitio es estático: cada página es una carpeta con su index.html. Puede estar en la raíz de un
+ * dominio ('/') o dentro de una carpeta ('/mi-repo/', con VITE_BASE_PATH).
  */
 
 /** Ruta que se está escribiendo al compilar el HTML, donde no hay navegador. */
@@ -18,27 +19,37 @@ const currentPath = (): string => (typeof window === 'undefined' ? serverPath : 
 const PAGE_PATTERN = new RegExp(`(gracias|${LEGAL_IDS.join('|')})\\/?$`, 'i')
 
 /** Carpeta donde está publicado el sitio, con barra final: '/', '/mi-repo/'… */
-export function basePath(): string {
-  const base = currentPath()
-    .replace(PAGE_PATTERN, '')
-    .replace(/index\.html$/, '')
-    .replace(/\/en\/?$/, '/')
-  return base.endsWith('/') ? base : `${base}/`
+const BASE: string = import.meta.env.BASE_URL
+
+const currentSlug = (): string =>
+  currentPath().replace(/index\.html$/, '').replace(/\/?$/, '/').slice(BASE.length)
+
+const findPage = (): PageId | undefined => {
+  const slug = currentSlug()
+  return PAGE_IDS.find((id) => PAGES[id].es === slug || PAGES[id].en === slug)
+}
+
+/** Página actual. Una dirección que no existe muestra la portada. */
+export const currentPage = (): PageId => findPage() ?? 'inicio'
+
+/** ¿La dirección actual es de una página con versión en los dos idiomas? */
+export const isBilingualPage = (): boolean => findPage() !== undefined
+
+/** Dirección de una página en un idioma: '/paginas-web/' o '/en/websites/'. */
+export const pathTo = (page: PageId, lang: Language): string => `${BASE}${PAGES[page][lang]}`
+
+/** Enlace a una página o a una de sus secciones. Dentro de la misma página es solo '#seccion'. */
+export function linkTo(page: PageId, lang: Language, section?: string): string {
+  if (section && currentPage() === page) return `#${section}`
+  return `${pathTo(page, lang)}${section ? `#${section}` : ''}`
 }
 
 /** Portada de cada idioma: '/' en español y '/en/' en inglés. */
-export const homeUrl = (lang: Language): string => `${basePath()}${lang === 'en' ? 'en/' : ''}`
-
-/** ¿La dirección actual es una de las dos portadas? (una dirección que no existe no lo es) */
-export function isHome(): boolean {
-  const path = currentPath().replace(/index\.html$/, '')
-  const base = import.meta.env.BASE_URL
-  return path === base || path === `${base}en/`
-}
+export const homeUrl = (lang: Language): string => pathTo('inicio', lang)
 
 /** Dirección de una página suelta del sitio: '/cookies/' o '/mi-repo/cookies/'. */
 export function pageUrl(page: 'gracias' | LegalId): string {
-  return `${basePath()}${page}/`
+  return `${BASE}${page}/`
 }
 
 /** ¿Qué página suelta se está viendo? null = la página principal. */
@@ -67,7 +78,7 @@ export function usePathname(): string {
  * lee con `routeState()`.
  */
 export function navigate(to: string, state: Record<string, unknown> = {}): void {
-  window.history.pushState({ ...state }, '', to.startsWith('/') ? `${basePath()}${to.slice(1)}` : to)
+  window.history.pushState({ ...state }, '', to.startsWith('/') ? `${BASE}${to.slice(1)}` : to)
   window.dispatchEvent(new PopStateEvent('popstate'))
 }
 

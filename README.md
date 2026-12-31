@@ -36,7 +36,11 @@ texto (enlaces, iconos, precios) está en `src/data/`.
 | Iconos y orden de los servicios      | `src/data/services.ts`                                      |
 | Enlace y capturas de Reyes Fish      | `src/data/proyectos.ts`                                     |
 | Orden de los pasos de "Cómo trabajamos" | `src/data/process.ts`                                   |
-| Orden de las secciones del menú      | `src/data/navigation.ts`                                    |
+| Enlaces del menú                     | `src/data/navigation.ts`                                    |
+| Direcciones de las páginas           | `src/data/pages.ts` (y `public/sitemap.xml`)                |
+| Qué secciones lleva cada página      | `src/App.tsx`                                               |
+| Título y descripción en Google       | `src/i18n/parts/paginas.ts` (los de la portada, en `inicio.ts`) |
+| Preguntas frecuentes de cada página  | `src/data/faq.ts`                                           |
 | Precios de los planes                | `src/data/planes.ts`                                        |
 | Teléfono, WhatsApp, dominio, ciudad  | `src/lib/site.ts`                                           |
 | Colores y tipografía                 | `src/index.css`                                             |
@@ -52,8 +56,8 @@ Al cambiar teléfono, WhatsApp o dominio, revisa también `index.html`, `public/
 3. Cambia el nombre, el giro, la descripción y pega el enlace en `url`.
    - Con enlace: el botón dice "Abrir demo".
    - Sin enlace (`url: ''`): el botón dice "Pedir demo por WhatsApp".
-4. Guarda. La demo aparece sola en la sección "Demos" (y en "Portafolio" si dejas
-   `inPortfolio: true`).
+4. Guarda. La demo aparece sola en la página de Demos (y en la portada si dejas
+   `inPortfolio: true`; lo ideal son 3).
 
 ## Campañas de Google Ads
 
@@ -68,9 +72,16 @@ la página directa, sin saltos:
 Los enlaces viejos con `?lang=en` siguen funcionando: llevan a `/en/` sin perder el resto de la
 dirección (gclid, `#planes`…).
 
-**Enlaces de sitio (sitelinks).** Secciones que ya existen en la página:
-`#paquetes` (paquetes de sitio web desde $399), `#planes` (puesta en marcha y manejo mensual de
-Google Ads), `#portafolio` y `#contacto`. Ejemplo: `https://verona-digital-studio.com/en/#paquetes`.
+**Enlaces de sitio (sitelinks).** Cada servicio tiene su página, en español e inglés:
+
+| Página      | Español         | Inglés             |
+| ----------- | --------------- | ------------------ |
+| Páginas web | `/paginas-web/` | `/en/websites/`    |
+| Google Ads  | `/google-ads/`  | `/en/google-ads/`  |
+| Demos       | `/demos/`       | `/en/demos/`       |
+
+Los enlaces viejos a secciones de la portada (`/#paquetes`, `/en/#planes`…) siguen funcionando: llevan
+a la página nueva sin perder el gclid.
 
 **Solicitudes.** Cada envío del formulario corto o del de contacto se guarda en tu hoja de Google
 "Solicitudes web" y te llega por correo, aunque el visitante no pulse Enviar en WhatsApp. El código
@@ -136,7 +147,7 @@ GitHub Pages no permite enviar y el checklist para un futuro backend están en [
 index.html                  SEO, datos para Google e imagen al compartir enlaces
 public/                     Iconos, imagen al compartir, robots.txt, sitemap.xml
 src/
-  App.tsx                   Une todas las secciones en orden
+  App.tsx                   Las páginas y qué secciones lleva cada una, en orden
   index.css                 Colores, tipografía y estilos base
   i18n/                    Todos los textos del sitio, en español e inglés (carpeta parts/)
   data/                     Estructura del contenido: enlaces, iconos, precios

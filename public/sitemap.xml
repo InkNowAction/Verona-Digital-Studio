@@ -5,7 +5,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/" />
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,9 +14,63 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/" />
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://verona-digital-studio.com/paginas-web/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/paginas-web/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/paginas-web/" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://verona-digital-studio.com/en/websites/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/paginas-web/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/paginas-web/" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://verona-digital-studio.com/google-ads/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/google-ads/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/google-ads/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/google-ads/" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://verona-digital-studio.com/en/google-ads/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/google-ads/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/google-ads/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/google-ads/" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://verona-digital-studio.com/demos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/demos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/demos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/demos/" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://verona-digital-studio.com/en/demos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://verona-digital-studio.com/demos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://verona-digital-studio.com/en/demos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://verona-digital-studio.com/demos/" />
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://verona-digital-studio.com/privacidad/</loc>

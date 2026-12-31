@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { CookieConsent } from './components/layout/CookieConsent'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
@@ -12,22 +12,26 @@ import { Guarantees } from './components/sections/Guarantees'
 import { Hero } from './components/sections/Hero'
 import { Metrics } from './components/sections/Metrics'
 import { Packages } from './components/sections/Packages'
+import { PackagesSummary } from './components/sections/PackagesSummary'
 import { Plans } from './components/sections/Plans'
 import { Portfolio } from './components/sections/Portfolio'
 import { Process } from './components/sections/Process'
-import { Reasons } from './components/sections/Reasons'
+import { Routes } from './components/sections/Routes'
 import { Services } from './components/sections/Services'
 import { Testimonials } from './components/sections/Testimonials'
+import { WebHero } from './components/sections/WebHero'
+import { FAQ_ADS, FAQ_HOME, FAQ_WEB } from './data/faq'
+import type { PageId } from './data/pages'
 import { useClickTracking } from './hooks/useClickTracking'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 import { LanguageProvider, useLanguage } from './i18n'
 import type { Language } from './i18n/translations'
-import { standalonePage, usePathname } from './lib/router'
+import { currentPage, standalonePage, usePathname } from './lib/router'
 import { loadGoogleTag } from './lib/track'
 import { Gracias } from './pages/Gracias'
 
-/** Página principal (una sola pantalla larga). */
-function Landing() {
+/** Lo que comparten la portada y las páginas de servicios: menú, contacto, pie y aviso de cookies. */
+function Page({ children }: { children: ReactNode }) {
   // Al cambiar de idioma se vuelven a revisar los elementos con aparición suave,
   // para que ninguno quede oculto.
   const { lang, t } = useLanguage()
@@ -46,19 +50,7 @@ function Landing() {
       <Navbar />
 
       <main id="contenido" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Reasons />
-        <Services />
-        <Portfolio />
-        <Demos />
-        <Process />
-        <Packages />
-        <Guarantees />
-        <Addons />
-        <Plans />
-        <Metrics />
-        <Testimonials />
-        <Faq />
+        {children}
         <Contact />
       </main>
 
@@ -67,6 +59,39 @@ function Landing() {
       <CookieConsent />
     </>
   )
+}
+
+/** Secciones de cada página, antes del contacto. */
+const PAGE_CONTENT: Record<PageId, ReactNode> = {
+  inicio: (
+    <>
+      <Hero />
+      <Routes />
+      <Portfolio />
+      <PackagesSummary />
+      <Metrics />
+      <Testimonials />
+      <Faq ids={FAQ_HOME} />
+    </>
+  ),
+  'paginas-web': (
+    <>
+      <WebHero />
+      <Services />
+      <Packages />
+      <Guarantees />
+      <Addons />
+      <Process />
+      <Faq ids={FAQ_WEB} defaultOpen="como-se-paga" />
+    </>
+  ),
+  'google-ads': (
+    <>
+      <Plans />
+      <Faq ids={FAQ_ADS} />
+    </>
+  ),
+  demos: <Demos />,
 }
 
 function Site() {
@@ -81,10 +106,10 @@ function Site() {
     loadGoogleTag()
   }, [])
 
-  // Página suelta (/gracias/, /privacidad/, /cookies/, /accesibilidad/, /sms/) o la principal.
+  // Página suelta (/gracias/, /privacidad/, /cookies/, /accesibilidad/, /sms/) o una de las del menú.
   const page = standalonePage(pathname)
 
-  return page === 'gracias' ? <Gracias /> : page ? <LegalPage page={page} /> : <Landing />
+  return page === 'gracias' ? <Gracias /> : page ? <LegalPage page={page} /> : <Page>{PAGE_CONTENT[currentPage()]}</Page>
 }
 
 /** Raíz de la aplicación: el proveedor de idioma (es | en) envuelve todo el sitio. */

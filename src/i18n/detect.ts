@@ -1,8 +1,9 @@
+import type { SiteMap } from '../data/pages'
 import type { Language } from './translations'
 
 /**
- * Cada idioma tiene su portada: "/" en español y "/en/" en inglés. Ahí manda la dirección, para que
- * Google siempre vea el mismo idioma en cada una.
+ * La portada y las páginas de servicios tienen una dirección por idioma ("/" y "/en/", "/paginas-web/" y
+ * "/en/websites/"…). Ahí manda la dirección, para que Google siempre vea el mismo idioma en cada una.
  *
  * En las demás páginas (gracias y legales), que tienen una sola dirección, el idioma es: el del enlace
  * (?lang=en | ?lang=es), el de la portada de la que se viene, el que el visitante ya eligió
@@ -11,14 +12,17 @@ import type { Language } from './translations'
  * OJO: las dos funciones de este archivo no pueden usar nada de fuera (ni importaciones ni constantes
  * del archivo). scripts/postbuild.mjs las copia tal cual dentro del HTML.
  *
- * `base` es la carpeta donde está publicado el sitio, con barra final ('/' en el dominio propio).
+ * `base` es la carpeta donde está publicado el sitio, con barra final ('/' en el dominio propio), y `site`
+ * trae las direcciones de cada página (SITE_MAP, en src/data/pages.ts).
  */
-export function detectLanguage(base: string): Language {
+export function detectLanguage(base: string, site: SiteMap): Language {
   const valid = (value: unknown): value is Language => value === 'es' || value === 'en'
 
-  const path = window.location.pathname.replace(/index\.html$/, '')
-  if (path === base) return 'es'
-  if (path === `${base}en/` || path === `${base}en`) return 'en'
+  const path = window.location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')
+  for (const page of Object.values(site.pages)) {
+    if (path === base + page.es) return 'es'
+    if (path === base + page.en) return 'en'
+  }
 
   try {
     const fromUrl = new URLSearchParams(window.location.search).get('lang')?.toLowerCase()
@@ -42,18 +46,22 @@ export function detectLanguage(base: string): Language {
 }
 
 /**
- * Al entrar a una portada: si el enlace trae ?lang= del otro idioma (anuncios y enlaces ya
- * compartidos), o si el visitante eligió inglés en otra visita, lo lleva a la portada que toca con el
- * resto de la dirección intacto (gclid, #planes…). Devuelve true si está cambiando de página.
+ * Al entrar a una página con dos idiomas, lleva a la dirección que toca, con el resto intacto (gclid…):
+ *  - si el enlace trae ?lang= del otro idioma (anuncios y enlaces ya compartidos), o si el visitante
+ *    eligió inglés en otra visita, a la misma página en ese idioma;
+ *  - si es un enlace viejo a una sección que ya no está en la portada (/#paquetes, /#planes…), a su
+ *    página nueva.
+ * Devuelve true si está cambiando de página.
  *
- * El idioma del navegador NO redirige: el de Google suele ser inglés y dejaría de ver la portada en
+ * El idioma del navegador NO redirige: el de Google suele ser inglés y dejaría de ver las páginas en
  * español. En ese caso solo se enseña el enlace "Read in English" (clase "navegador-ingles").
  */
-export function openHome(base: string): boolean {
+export function openPage(base: string, site: SiteMap): boolean {
   const { pathname, search, hash } = window.location
-  const path = pathname.replace(/index\.html$/, '')
-  const isSpanish = path === base
-  if (!isSpanish && path !== `${base}en/`) return false
+  const path = pathname.replace(/index\.html$/, '').replace(/\/?$/, '/')
+  const id = Object.keys(site.pages).find((key) => path === base + site.pages[key].es || path === base + site.pages[key].en)
+  if (!id) return false
+  const isSpanish = path === base + site.pages[id].es
 
   let wanted: string | null | undefined = null
   try {
@@ -64,8 +72,12 @@ export function openHome(base: string): boolean {
   }
   if (isSpanish && !wanted) wanted = document.cookie.match(/(?:^|;\s*)vds_lang=(es|en)/)?.[1]
 
-  if (isSpanish ? wanted === 'en' : wanted === 'es') {
-    window.location.replace(`${base}${isSpanish ? 'en/' : ''}${search}${hash}`)
+  const section = hash.slice(1)
+  const target = id === 'inicio' && Object.keys(site.moved).includes(section) ? site.moved[section] : id
+  const lang = wanted === 'es' || wanted === 'en' ? wanted : isSpanish ? 'es' : 'en'
+  const url = base + site.pages[target][lang]
+  if (url !== path) {
+    window.location.replace(url + search + hash)
     return true
   }
   if (isSpanish && !wanted) {

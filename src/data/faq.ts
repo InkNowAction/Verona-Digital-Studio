@@ -1,16 +1,18 @@
 import type { FaqId } from '../i18n/parts/faq-contacto'
 
 /**
- * Preguntas frecuentes (sección "faq"). Este es el orden del acordeón.
+ * Preguntas frecuentes de cada página, en el orden del acordeón.
  * Las preguntas y respuestas están en src/i18n/parts/faq-contacto.ts, en español e inglés.
- * Son un borrador: revísalas y ajústalas a cómo trabaja tu negocio.
  */
-export const FAQ_IDS: readonly FaqId[] = [
-  'precio-inicial',
+export const FAQ_HOME: readonly FaqId[] = ['precio-inicial', 'como-se-paga', 'tiempo-de-entrega', 'bilingue']
+
+export const FAQ_WEB: readonly FaqId[] = [
   'como-se-paga',
-  'mejorar-web-actual',
-  'presupuesto-google-ads',
+  'precio-inicial',
   'tiempo-de-entrega',
+  'mejorar-web-actual',
   'soporte-mensual',
   'bilingue',
 ]
+
+export const FAQ_ADS: readonly FaqId[] = ['presupuesto-google-ads', 'soporte-mensual']

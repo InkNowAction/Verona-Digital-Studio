@@ -18,6 +18,7 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
 
   return (
     <GlassCard
+      id={`paquete-${pkg.id}`}
       data-reveal=""
       lift
       accent={pkg.popular}

@@ -33,8 +33,8 @@ import alisioHvacImage from '../assets/demos/alisio-hvac.webp'
  *
  *  VALORES QUE PUEDES USAR
  *  ────────────────────────
- *  inPortfolio:  true  → la demo también sale en la sección "Portafolio".
- *                false → solo sale en la sección "Demos".
+ *  inPortfolio:  true  → la demo también sale en la portada (lo ideal: 3).
+ *                false → solo sale en la página de Demos.
  * ═══════════════════════════════════════════════════════════════════════════
  */
 
@@ -45,7 +45,7 @@ export interface Demo {
   url: string
   /** Captura de la demo: imagen importada de src/assets/demos/ (o ruta de /public). '' = marco vacío. */
   image: string
-  /** Mostrar también en la sección "Portafolio". */
+  /** Mostrar también en la portada. */
   inPortfolio: boolean
 }
 
@@ -90,6 +90,6 @@ export const DEMOS: readonly Demo[] = [
     id: 'hvac-alisio',
     url: 'https://hvac-proyect.vercel.app/',
     image: alisioHvacImage,
-    inPortfolio: false,
+    inPortfolio: true,
   },
 ]

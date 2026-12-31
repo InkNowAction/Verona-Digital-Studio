@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Menu, Phone, X } from 'lucide-react'
-import { NAV_LINKS } from '../../data/navigation'
+import { NAV_IDS, NAV_SECTIONS, activeNav, navHref } from '../../data/navigation'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useLanguage } from '../../i18n'
+import { currentPage, homeUrl } from '../../lib/router'
 import { TEL_LINK, cn, waLink } from '../../lib/site'
 import { LogoLockup } from '../icons/Logo'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -12,14 +13,12 @@ import { LanguageToggle, LanguageToggleCompact } from './LanguageToggle'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER } from '../ui/Primitives'
 
-const SECTION_IDS: readonly string[] = NAV_LINKS.map((link) => link.id)
-
 /** Menú fijo superior: logo, enlaces y botón de WhatsApp. */
 export function Navbar() {
   const scrolled = useScrolled(16)
-  const active = useScrollSpy(SECTION_IDS)
+  const active = activeNav(useScrollSpy(NAV_SECTIONS))
   const [open, setOpen] = useState(false)
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   useLockBodyScroll(open)
 
   // Cierra el menú móvil al pasar a tamaño de escritorio.
@@ -67,28 +66,28 @@ export function Navbar() {
     >
       <nav aria-label={t.nav.label} className={cn(CONTAINER, 'flex h-16 items-center justify-between gap-3 lg:h-[74px]')}>
         <a
-          href="#inicio"
+          href={currentPage() === 'inicio' ? '#inicio' : homeUrl(lang)}
           aria-label={t.nav.home}
           className="rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
         >
           <LogoLockup />
         </a>
 
-        {/* Enlaces de escritorio. Hasta xl llevan px-3: con 7 enlaces, los 14 px apretaban el logo a 1024 px. */}
+        {/* Enlaces de escritorio. Hasta xl llevan px-3, para no apretar el logo a 1024 px. */}
         <ul className="hidden items-center gap-1 lg:flex">
-          {NAV_LINKS.map((link) => {
-            const isActive = active === link.id
+          {NAV_IDS.map((id) => {
+            const isActive = active === id
             return (
-              <li key={link.id}>
+              <li key={id}>
                 <a
-                  href={`#${link.id}`}
-                  aria-current={isActive ? 'true' : undefined}
+                  href={navHref(id, lang)}
+                  aria-current={isActive ? (id === currentPage() ? 'page' : 'true') : undefined}
                   className={cn(
                     'relative flex h-[74px] items-center px-3 text-sm font-semibold xl:px-3.5 transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
                     isActive ? 'text-white' : 'text-slate-400 hover:text-white',
                   )}
                 >
-                  {t.nav.links[link.id]}
+                  {t.nav.links[id]}
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -177,20 +176,20 @@ export function Navbar() {
           )}
         >
           <ul>
-            {NAV_LINKS.map((link) => {
-              const isActive = active === link.id
+            {NAV_IDS.map((id) => {
+              const isActive = active === id
               return (
-                <li key={link.id}>
+                <li key={id}>
                   <a
-                    href={`#${link.id}`}
+                    href={navHref(id, lang)}
                     onClick={() => setOpen(false)}
-                    aria-current={isActive ? 'true' : undefined}
+                    aria-current={isActive ? (id === currentPage() ? 'page' : 'true') : undefined}
                     className={cn(
                       'flex items-center justify-between border-b border-navy-700/60 py-3.5 text-lg font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
                       isActive ? 'text-electric-400' : 'text-slate-200 hover:text-white',
                     )}
                   >
-                    {t.nav.links[link.id]}
+                    {t.nav.links[id]}
                     <ArrowRight className="size-4 text-slate-400" aria-hidden="true" />
                   </a>
                 </li>

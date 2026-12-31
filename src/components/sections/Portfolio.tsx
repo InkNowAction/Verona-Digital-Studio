@@ -2,6 +2,7 @@ import { ArrowRight, Check, ExternalLink, LayoutGrid } from 'lucide-react'
 import { DEMOS, type Demo } from '../../data/demos'
 import { LIVE_PROJECTS, type LiveProject } from '../../data/proyectos'
 import { useLanguage } from '../../i18n'
+import { linkTo } from '../../lib/router'
 import { cn, displayHost, waLink } from '../../lib/site'
 import { lastRowLayout, revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -137,7 +138,7 @@ function DemoTeaser({ demo, index }: { demo: Demo; index: number }) {
 
 /** Portafolio: proyectos reales + demos destacadas. */
 export function Portfolio() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const highlightedDemos = DEMOS.filter((demo) => demo.inPortfolio)
   const layout = lastRowLayout(highlightedDemos.length)
 
@@ -186,7 +187,7 @@ export function Portfolio() {
 
               {/* Enlace al catálogo completo: completa la última fila de la cuadrícula */}
               <a
-                href="#demos"
+                href={linkTo('demos', lang)}
                 data-reveal=""
                 style={revealDelay(highlightedDemos.length * 100)}
                 className={cn(

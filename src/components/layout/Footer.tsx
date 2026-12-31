@@ -1,10 +1,10 @@
 import { Globe, MapPin, Phone } from 'lucide-react'
 import { LEGAL_IDS } from '../../data/legal'
-import { NAV_LINKS } from '../../data/navigation'
+import { NAV_IDS, navHref } from '../../data/navigation'
 import { SERVICES } from '../../data/services'
 import { useLanguage } from '../../i18n'
 import { OPEN_CONSENT_EVENT } from '../../lib/consent'
-import { pageUrl } from '../../lib/router'
+import { currentPage, homeUrl, linkTo, pageUrl } from '../../lib/router'
 import { SITE, TEL_LINK, cn, waLink } from '../../lib/site'
 import { LogoLockup } from '../icons/Logo'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -16,7 +16,7 @@ const linkClass =
 
 /** Pie de página. */
 export function Footer() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
 
   return (
     <footer className="relative border-t border-navy-700/70 bg-navy-950">
@@ -24,7 +24,7 @@ export function Footer() {
         {/* Marca */}
         <div className="md:col-span-4">
           <a
-            href="#inicio"
+            href={currentPage() === 'inicio' ? '#inicio' : homeUrl(lang)}
             aria-label={t.nav.home}
             className="inline-block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-electric-400"
           >
@@ -43,10 +43,10 @@ export function Footer() {
         <nav aria-label={t.footer.navLabel} className="md:col-span-2">
           <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-white">{t.footer.navigation}</h2>
           <ul className="mt-4 space-y-2.5 text-[15px]">
-            {NAV_LINKS.map((link) => (
-              <li key={link.id}>
-                <a href={`#${link.id}`} className={linkClass}>
-                  {t.nav.links[link.id]}
+            {NAV_IDS.map((id) => (
+              <li key={id}>
+                <a href={navHref(id, lang)} className={linkClass}>
+                  {t.nav.links[id]}
                 </a>
               </li>
             ))}
@@ -59,7 +59,7 @@ export function Footer() {
           <ul className="mt-4 space-y-2.5 text-[15px]">
             {SERVICES.map((service) => (
               <li key={service.id}>
-                <a href="#servicios" className={linkClass}>
+                <a href={linkTo('paginas-web', lang, 'servicios')} className={linkClass}>
                   {t.services.items[service.id].title}
                 </a>
               </li>

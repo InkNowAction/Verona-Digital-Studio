@@ -1,13 +1,22 @@
+import type { Language } from '../i18n/translations'
 import type { NavId } from '../i18n/parts/inicio'
+import { currentPage, linkTo } from '../lib/router'
 
 /**
- * Secciones del sitio, en el orden del menú. El "id" coincide con el de cada <section>.
- * Los nombres del menú están en src/i18n/parts/inicio.ts (`nav.links`).
+ * Enlaces del menú, en orden. Los nombres están en src/i18n/parts/inicio.ts (`nav.links`).
+ * "paquetes" es una sección de Páginas web; "contacto" está al final de cada página.
  */
-const NAV_IDS: readonly NavId[] = ['servicios', 'portafolio', 'demos', 'proceso', 'paquetes', 'planes', 'contacto']
+export const NAV_IDS: readonly NavId[] = ['paginas-web', 'paquetes', 'google-ads', 'demos', 'contacto']
 
-export interface NavLink {
-  id: NavId
+/** Secciones que se vigilan al bajar para saber qué enlace marcar ("addons" ya no es "paquetes"). */
+export const NAV_SECTIONS: readonly string[] = ['paquetes', 'addons', 'contacto']
+
+export function navHref(id: NavId, lang: Language): string {
+  if (id === 'contacto') return '#contacto'
+  return id === 'paquetes' ? linkTo('paginas-web', lang, 'paquetes') : linkTo(id, lang)
 }
 
-export const NAV_LINKS: readonly NavLink[] = NAV_IDS.map((id) => ({ id }))
+/** Enlace que corresponde a lo que se está viendo. */
+export function activeNav(section: string): string {
+  return section === 'contacto' || section === 'paquetes' ? section : currentPage()
+}

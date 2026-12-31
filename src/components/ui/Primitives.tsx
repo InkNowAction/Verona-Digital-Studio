@@ -57,10 +57,12 @@ interface SectionHeadingProps {
   title: ReactNode
   lead?: ReactNode
   align?: 'left' | 'center'
+  /** 'h1' cuando es el título principal de su página. */
+  as?: 'h1' | 'h2'
 }
 
 /** Encabezado de sección: etiqueta pequeña + título + texto de apoyo. */
-export function SectionHeading({ id, eyebrow, title, lead, align = 'left' }: SectionHeadingProps) {
+export function SectionHeading({ id, eyebrow, title, lead, align = 'left', as: Heading = 'h2' }: SectionHeadingProps) {
   return (
     <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center')} data-reveal="">
       <p className="inline-flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.22em] text-electric-400">
@@ -68,12 +70,12 @@ export function SectionHeading({ id, eyebrow, title, lead, align = 'left' }: Sec
         {eyebrow}
         {align === 'center' && <span aria-hidden="true" className="h-px w-8 bg-electric-400/60" />}
       </p>
-      <h2
+      <Heading
         id={id}
         className="mt-4 text-balance text-3xl font-bold leading-[1.12] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]"
       >
         {title}
-      </h2>
+      </Heading>
       {lead ? (
         <p className="mt-5 text-pretty text-base leading-relaxed text-slate-400 sm:text-lg sm:leading-relaxed">
           {lead}

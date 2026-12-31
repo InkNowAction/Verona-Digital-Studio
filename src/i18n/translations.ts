@@ -5,6 +5,7 @@
  *  Este archivo junta todos los textos. Están repartidos en carpetas pequeñas
  *  para que sean fáciles de editar (src/i18n/parts/):
  *    inicio.ts                  pestaña, menú, portada, formulario corto, razones
+ *    paginas.ts                 Páginas web, Google Ads y Demos: título en Google y textos propios
  *    servicios.ts               las 6 tarjetas de Servicios
  *    paquetes.ts                paquetes de sitio web con sus límites
  *    portafolio.ts              proyecto real y tarjetas del Portafolio
@@ -31,6 +32,7 @@ import { garantias } from './parts/garantias'
 import { inicio } from './parts/inicio'
 import { legalAccesibilidadSms } from './parts/legal-accesibilidad-sms'
 import { legalPrivacidadCookies } from './parts/legal-privacidad-cookies'
+import { paginas } from './parts/paginas'
 import { paquetes } from './parts/paquetes'
 import { portafolio } from './parts/portafolio'
 import { procesoPlanes } from './parts/proceso-planes'
@@ -45,6 +47,7 @@ const legalEn: typeof legalEs = { ...legalPrivacidadCookies.en, ...legalAccesibi
 /** Textos en español. Es el molde: define qué textos deben existir. */
 export const es = {
   ...inicio.es,
+  pages: paginas.es,
   services: servicios.es,
   packages: paquetes.es,
   portfolio: portafolio.es,
@@ -65,6 +68,7 @@ export type Dictionary = typeof es
 /** Textos en inglés. Debe tener exactamente las mismas claves que `es`. */
 export const en: Dictionary = {
   ...inicio.en,
+  pages: paginas.en,
   services: servicios.en,
   packages: paquetes.en,
   portfolio: portafolio.en,

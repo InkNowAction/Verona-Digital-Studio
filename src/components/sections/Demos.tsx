@@ -131,7 +131,7 @@ export function Demos() {
     <section
       id="demos"
       aria-labelledby="demos-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden border-y border-navy-700/60 bg-navy-900/40 py-20 sm:py-24 lg:py-32"
+      className="relative isolate scroll-mt-20 overflow-hidden border-b border-navy-700/60 bg-navy-900/40 pb-20 pt-28 sm:pb-24 sm:pt-36 lg:pb-32 lg:pt-44"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-[-8%] top-[-10%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />
@@ -140,6 +140,7 @@ export function Demos() {
 
       <div className={CONTAINER}>
         <SectionHeading
+          as="h1"
           id="demos-titulo"
           eyebrow={t.demos.eyebrow}
           align="center"
