@@ -10,6 +10,7 @@ import tallerMecanicoImage from '../assets/demos/mecanico.webp'
 import remodelacionCasasImage from '../assets/demos/renovacion.webp'
 import salonBellezaImage from '../assets/demos/salon-de-belleza.webp'
 import alisioHvacImage from '../assets/demos/alisio-hvac.webp'
+import alisioHvacImageEs from '../assets/demos/alisio-hvac-es.webp'
 import techosImage from '../assets/demos/techos-es.webp'
 import techosImageEn from '../assets/demos/techos-en.webp'
 import plomeriaImage from '../assets/demos/plomeria-es.webp'
@@ -126,7 +127,8 @@ export const DEMOS: readonly Demo[] = [
     id: 'hvac-alisio',
     group: 'casa',
     url: 'https://hvac-proyect.vercel.app/',
-    image: alisioHvacImage,
+    image: alisioHvacImageEs,
+    imageEn: alisioHvacImage,
     inPortfolio: true,
   },
 ]
