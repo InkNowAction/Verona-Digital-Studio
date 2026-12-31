@@ -3,7 +3,7 @@ import type { Language } from '../../i18n/translations'
 import { cn } from '../../lib/site'
 
 const OPTION =
-  'h-10 min-w-11 cursor-pointer rounded-full px-3 text-xs font-bold tracking-[0.08em] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-electric-400'
+  'h-10 min-w-11 cursor-pointer max-lg:h-11 rounded-full px-3 text-xs font-bold max-sm:text-[15px] tracking-[0.08em] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-electric-400'
 
 const LANGUAGES: readonly Language[] = ['es', 'en']
 

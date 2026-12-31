@@ -107,7 +107,7 @@
   html {
     scroll-behavior: smooth;
     /* Deja ver el título de cada sección por debajo del menú fijo. */
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5.5rem; /* las secciones traen su propio espacio arriba: por eso restan con -scroll-mt */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }

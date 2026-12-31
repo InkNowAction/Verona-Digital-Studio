@@ -111,7 +111,7 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
       lift
       id={`demo-${demo.id}`}
       style={revealDelay((index % 2) * 90)}
-      className="group flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
     >
       <div className="bg-linear-to-b from-navy-900/90 to-navy-900/30 px-4 pt-5 sm:px-5 sm:pt-6">
         <DemoPreviewFrame demo={demo} label={t.demos.preview} />
@@ -316,7 +316,7 @@ export function Demos() {
             id={group}
             aria-labelledby={`${group}-titulo`}
             className={cn(
-              'relative scroll-mt-16 py-14 sm:py-20 lg:py-24',
+              'relative -scroll-mt-8 py-14 sm:py-20 lg:py-24',
               position > 0 && 'border-t border-navy-700/60',
               position % 2 === 1 && 'bg-navy-900/40',
             )}

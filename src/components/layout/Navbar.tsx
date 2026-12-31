@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Menu, Phone, X } from 'lucide-react'
+import { Menu, Phone, X } from 'lucide-react'
 import { NAV_IDS, NAV_SECTIONS, activeNav, navHref } from '../../data/navigation'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { useScrollSpy } from '../../hooks/useScrollSpy'
 import { useScrolled } from '../../hooks/useScrolled'
 import { useLanguage } from '../../i18n'
-import { currentPage, homeUrl } from '../../lib/router'
+import { currentPage, homeUrl, isBilingualPage } from '../../lib/router'
 import { TEL_LINK, cn, waLink } from '../../lib/site'
 import { LogoLockup } from '../icons/Logo'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
@@ -42,6 +42,17 @@ export function Navbar() {
   }, [open])
 
   const closeMenu = () => setOpen(false)
+
+  // Enlaces del panel de celular: los de escritorio más Inicio, que ahí no tiene otro nombre que el logo.
+  const mobileLinks = [
+    {
+      id: 'inicio',
+      href: currentPage() === 'inicio' ? '#inicio' : homeUrl(lang),
+      label: t.nav.homeLink,
+      isActive: active === 'inicio' && isBilingualPage(),
+    },
+    ...NAV_IDS.map((id) => ({ id, href: navHref(id, lang), label: t.nav.links[id], isActive: active === id })),
+  ]
 
   return (
     <>
@@ -126,21 +137,21 @@ export function Navbar() {
             size="sm"
             external
             href={waLink(t.messages.default)}
-            className="max-sm:hidden whitespace-nowrap lg:hidden xl:inline-flex"
+            className="max-lg:min-h-11! max-sm:hidden whitespace-nowrap lg:hidden xl:inline-flex"
           >
             <WhatsAppIcon className="size-4" />
             {t.nav.quote}
           </ActionLink>
 
-          {/* En pantallas pequeñas, el botón se reduce a un icono. Con el menú abierto se oculta
-              (ocupando el mismo espacio, para que no se mueva el botón de cerrar) porque el panel trae el suyo */}
+          {/* En pantallas pequeñas, el botón se reduce a un icono. Con el menú abierto se quita, porque el
+              panel trae el suyo; la X no se mueve: está pegada a la derecha. */}
           <ActionLink
             variant="whatsapp"
             size="icon"
             external
             href={waLink(t.messages.default)}
             aria-label={t.nav.quote}
-            className={open ? 'invisible sm:hidden' : 'sm:hidden'}
+            className={open ? 'hidden!' : 'size-11! sm:hidden'}
           >
             <WhatsAppIcon className="size-5" />
           </ActionLink>
@@ -151,7 +162,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            className="grid size-10 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-white transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] outline-none hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95 lg:hidden"
+            className="grid size-11 cursor-pointer place-items-center rounded-full border border-navy-500 bg-white/[0.04] text-white transition-[color,background-color,border-color,translate,scale] duration-200 ease-out-strong active:duration-[160ms] outline-none hover:border-electric-400/60 hover:bg-electric-400/10 focus-visible:ring-2 focus-visible:ring-electric-400 active:scale-95 lg:hidden"
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
@@ -172,53 +183,44 @@ export function Navbar() {
         <div
           className={cn(
             CONTAINER,
-            'max-h-[calc(100dvh-4rem)] overflow-y-auto pb-6 pt-2',
+            'max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-2! pb-5 pt-3 sm:px-5! [@media(max-height:600px)]:pb-4 [@media(max-height:600px)]:pt-2',
           )}
         >
-          <ul>
-            {NAV_IDS.map((id) => {
-              const isActive = active === id
-              return (
-                <li key={id}>
-                  <a
-                    href={navHref(id, lang)}
-                    onClick={() => setOpen(false)}
-                    aria-current={isActive ? (id === currentPage() ? 'page' : 'true') : undefined}
-                    className={cn(
-                      'flex items-center justify-between border-b border-navy-700/60 py-3.5 text-lg font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-electric-400',
-                      isActive ? 'text-electric-400' : 'text-slate-200 hover:text-white',
-                    )}
-                  >
-                    {t.nav.links[id]}
-                    <ArrowRight className="size-4 text-slate-400" aria-hidden="true" />
-                  </a>
-                </li>
-              )
-            })}
+          {/* En pantallas bajas (celular acostado o muy pequeño) los enlaces van en dos columnas, para que
+              WhatsApp y el teléfono se vean sin deslizar. */}
+          <ul className="grid gap-x-3 [@media(max-height:600px)]:grid-cols-2">
+            {mobileLinks.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={link.href}
+                  onClick={closeMenu}
+                  aria-current={link.isActive ? (link.id === currentPage() ? 'page' : 'true') : undefined}
+                  className={cn(
+                    'flex min-h-13 items-center gap-3 rounded-xl px-3 text-lg font-semibold outline-none transition-colors active:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-electric-400 [@media(max-height:600px)]:min-h-12 [@media(max-height:600px)]:px-3 [@media(max-height:600px)]:text-base',
+                    link.isActive ? 'bg-electric-400/10 text-electric-400' : 'text-white hover:bg-white/[0.05]',
+                  )}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
 
-          <div className="mt-6 grid gap-3">
-            <ActionLink
-              variant="whatsapp"
-              size="lg"
-              external
-              href={waLink(t.messages.default)}
-              onClick={() => setOpen(false)}
-              className="w-full"
-            >
-              <WhatsAppIcon className="size-5" />
+          <div className="mx-3 mt-4 grid gap-3 border-t border-navy-700/60 pt-4 sm:grid-cols-2 [@media(max-height:600px)]:mt-3 [@media(max-height:600px)]:gap-2 [@media(max-height:600px)]:pt-3">
+            <ActionLink variant="whatsapp" external href={waLink(t.messages.default)} onClick={closeMenu} className="w-full px-4!">
+              <WhatsAppIcon className="size-5 shrink-0" />
               {t.nav.quote}
             </ActionLink>
-            <ActionLink size="lg" href={TEL_LINK} onClick={() => setOpen(false)} className="w-full">
-              <Phone className="size-4" aria-hidden="true" />
+            <ActionLink href={TEL_LINK} onClick={closeMenu} className="w-full px-4!">
+              <Phone className="size-4 shrink-0" aria-hidden="true" />
               {t.nav.call}
             </ActionLink>
           </div>
 
           {/* Idioma dentro del menú: solo debajo de 360 px, donde el botón compacto de la barra no cabe */}
-          <div className="mt-6 border-t border-navy-700/60 pt-5 min-[360px]:hidden">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{t.nav.language}</p>
-            <LanguageToggle className="mt-3" />
+          <div className="mx-3 mt-3 flex items-center justify-between gap-4 min-[360px]:hidden">
+            <p className="text-sm font-semibold text-slate-300">{t.nav.language}</p>
+            <LanguageToggle />
           </div>
         </div>
       </div>

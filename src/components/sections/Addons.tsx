@@ -30,7 +30,7 @@ export function Addons() {
     <section
       id="addons"
       aria-labelledby="addons-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-navy-900/40 py-20 sm:py-24 lg:py-32"
+      className="relative isolate -scroll-mt-14 overflow-hidden bg-navy-900/40 py-20 sm:py-24 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-[-8%] top-[-10%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />

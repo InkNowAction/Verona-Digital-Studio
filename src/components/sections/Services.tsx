@@ -62,7 +62,7 @@ export function Services() {
     <section
       id="servicios"
       aria-labelledby="servicios-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden py-20 sm:py-24 lg:py-32"
+      className="relative isolate -scroll-mt-14 overflow-hidden py-20 sm:py-24 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-0 size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric-400/[0.07] blur-[140px]" />

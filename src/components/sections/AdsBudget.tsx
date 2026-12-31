@@ -40,7 +40,7 @@ export function AdsBudget() {
     <section
       id="presupuesto"
       aria-labelledby="presupuesto-titulo"
-      className="relative scroll-mt-20 py-20 sm:py-24 lg:py-28"
+      className="relative -scroll-mt-14 py-20 sm:py-24 lg:py-28"
     >
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
         <div className="lg:col-span-5">

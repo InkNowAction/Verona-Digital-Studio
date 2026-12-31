@@ -37,6 +37,8 @@ export const inicio = {
         demos: 'Demos',
         contacto: 'Contacto',
       },
+      /** Enlace a la portada en el menú de celular. */
+      homeLink: 'Inicio',
       quote: 'Cotizar por WhatsApp',
       call: 'Llamar al 813-593-7504',
       openMenu: 'Abrir menú',
@@ -143,6 +145,7 @@ export const inicio = {
         demos: 'Demos',
         contacto: 'Contact',
       },
+      homeLink: 'Home',
       quote: 'Get a quote on WhatsApp',
       call: 'Call 813-593-7504',
       openMenu: 'Open menu',

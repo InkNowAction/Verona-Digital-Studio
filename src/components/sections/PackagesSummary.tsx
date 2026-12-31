@@ -13,7 +13,7 @@ export function PackagesSummary() {
     <section
       id="precios"
       aria-labelledby="precios-titulo"
-      className="relative scroll-mt-20 border-t border-navy-700/60 bg-navy-900/40 py-16 sm:py-20 lg:py-28"
+      className="relative -scroll-mt-14 border-t border-navy-700/60 bg-navy-900/40 py-16 sm:py-20 lg:py-28"
     >
       <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
         <div className="lg:col-span-5">
