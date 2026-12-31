@@ -4,8 +4,8 @@ export const graciasCookies = {
     gracias: {
       metaTitle: 'Un último paso | Verona Digital Studio',
       genericTitle: 'Un último paso',
-      greeting: (firstName: string) => `¡Casi listo, ${firstName}!`,
-      lead: 'Tu solicitud llega cuando la envías: abre WhatsApp y pulsa Enviar.',
+      greeting: (firstName: string) => `¡Gracias, ${firstName}!`,
+      lead: 'Te contactaremos pronto. Para una respuesta más rápida, envía también tu mensaje por WhatsApp.',
       business: 'Negocio',
       phone: 'Teléfono',
       service: 'Servicio',
@@ -43,8 +43,8 @@ export const graciasCookies = {
     gracias: {
       metaTitle: 'One last step | Verona Digital Studio',
       genericTitle: 'One last step',
-      greeting: (firstName: string) => `Almost there, ${firstName}!`,
-      lead: 'Your request arrives when you send it: open WhatsApp and tap Send.',
+      greeting: (firstName: string) => `Thanks, ${firstName}!`,
+      lead: "We'll be in touch soon. For a faster reply, also send your message on WhatsApp.",
       business: 'Business',
       phone: 'Phone',
       service: 'Service',

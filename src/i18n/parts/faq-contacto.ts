@@ -74,7 +74,7 @@ export const faqContacto = {
       readyNote: (phone: string) =>
         `Al enviar se abrirá WhatsApp (${phone}) con tu mensaje ya escrito.`,
       sentNote:
-        'Se abrió WhatsApp en una pestaña nueva con tu mensaje listo. Presiona "Enviar" para que nos llegue.',
+        'Te contactaremos pronto. Se abrió WhatsApp en una pestaña nueva con tu mensaje listo: presiona "Enviar" y te respondemos más rápido.',
       message: {
         intro: (name: string) => `Hola, mi nombre es ${name}.`,
         business: (value: string) => `Negocio: ${value}`,
@@ -169,7 +169,7 @@ export const faqContacto = {
       submit: 'Send via WhatsApp',
       honeypot: 'Do not type anything in this field',
       readyNote: (phone: string) => `When you send, WhatsApp (${phone}) will open with your message already written.`,
-      sentNote: 'WhatsApp opened in a new tab with your message ready. Press "Send" so we receive it.',
+      sentNote: "We'll be in touch soon. WhatsApp opened in a new tab with your message ready: press \"Send\" for a faster reply.",
       message: {
         intro: (name: string) => `Hi, my name is ${name}.`,
         business: (value: string) => `Business: ${value}`,

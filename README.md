@@ -57,25 +57,31 @@ Al cambiar teléfono, WhatsApp o dominio, revisa también `index.html`, `public/
 
 ## Campañas de Google Ads
 
-**Direcciones finales de los anuncios.** El idioma se puede forzar desde el enlace, y manda sobre
-el idioma guardado en el navegador:
+**Direcciones finales de los anuncios.** Cada idioma tiene su portada, así que el anuncio abre
+la página directa, sin saltos:
 
-| Campaña        | URL final                                      |
-| -------------- | ---------------------------------------------- |
-| Inglés (EN)    | `https://verona-digital-studio.com/?lang=en`   |
-| Español (ES)   | `https://verona-digital-studio.com/?lang=es`   |
+| Campaña        | URL final                                  |
+| -------------- | ------------------------------------------ |
+| Inglés (EN)    | `https://verona-digital-studio.com/en/`    |
+| Español (ES)   | `https://verona-digital-studio.com/`       |
 
-El idioma del enlace queda guardado, así que la página de gracias se abre en ese mismo idioma.
+Los enlaces viejos con `?lang=en` siguen funcionando: llevan a `/en/` sin perder el resto de la
+dirección (gclid, `#planes`…).
 
 **Enlaces de sitio (sitelinks).** Secciones que ya existen en la página:
 `#paquetes` (paquetes de sitio web desde $399), `#planes` (puesta en marcha y manejo mensual de
-Google Ads), `#portafolio` y `#contacto`. Ejemplo: `https://verona-digital-studio.com/?lang=en#paquetes`.
+Google Ads), `#portafolio` y `#contacto`. Ejemplo: `https://verona-digital-studio.com/en/#paquetes`.
+
+**Solicitudes.** Cada envío del formulario corto o del de contacto se guarda en tu hoja de Google
+"Solicitudes web" y te llega por correo, aunque el visitante no pulse Enviar en WhatsApp. El código
+de la hoja y cómo activarlo están en `scripts/google-apps-script/solicitudes.gs`; su dirección
+(`/exec`) va en `LEADS_ENDPOINT`, en `src/lib/leads.ts`.
 
 **Conversiones.** Pega el ID (`AW-…`) y las etiquetas en `src/lib/track.ts`; ese archivo explica
-dónde se consiguen. La conversión principal se cuenta cuando el visitante envía el formulario
-corto o el de contacto (se abre WhatsApp con su solicitud y se pasa a `/gracias/`). Los toques en
-"Llamar" y "WhatsApp" pueden contarse como conversiones secundarias. La etiqueta de Google solo
-se carga si el visitante acepta "Medición y publicidad" en el aviso de cookies.
+dónde se consiguen. Con la hoja activa, la conversión principal se cuenta cuando la hoja confirma
+que guardó la solicitud; sin ella, al abrirse WhatsApp. Los toques en "Llamar" y "WhatsApp" pueden
+contarse como conversiones secundarias. La etiqueta de Google solo se carga si el visitante acepta
+"Medición y publicidad" en el aviso de cookies.
 
 ## Publicar con dominio propio: dos caminos
 

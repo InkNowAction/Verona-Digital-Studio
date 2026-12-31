@@ -8,7 +8,7 @@ import {
 import { ChevronDown } from 'lucide-react'
 import { SERVICES } from '../../data/services'
 import { useLanguage } from '../../i18n'
-import { newLeadId, openWhatsAppWith } from '../../lib/leads'
+import { newLeadId, openWhatsAppWith, saveLead, savesLeads } from '../../lib/leads'
 import { cn, SITE, waLink } from '../../lib/site'
 import { trackConversion } from '../../lib/track'
 import { useSelectedAddons } from '../../lib/selected-addons'
@@ -74,13 +74,14 @@ function Field({
 }
 
 /**
- * Formulario de contacto. Al enviarlo se abre WhatsApp con todos los datos
- * ya escritos. El botón es un enlace real, así que los bloqueadores de
- * ventanas emergentes nunca lo impiden. Ese momento cuenta como conversión
- * de Google Ads (ver trackConversion en src/lib/track.ts).
+ * Formulario de contacto. Al enviarlo, la solicitud se guarda en tu hoja de
+ * Google y se abre WhatsApp con todos los datos ya escritos. El botón es un
+ * enlace real, así que los bloqueadores de ventanas emergentes nunca lo
+ * impiden. La conversión de Google Ads se cuenta cuando la hoja confirma el
+ * guardado (ver saveLead en src/lib/leads.ts).
  */
 export function ContactForm() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const text = t.contactForm
   const [values, setValues] = useState<FormValues>(EMPTY_VALUES)
   // Campo trampa: debe seguir vacío. Si trae texto, quien rellenó el formulario es un robot.
@@ -132,8 +133,19 @@ export function ContactForm() {
     return true
   }
 
+  /** Guarda la solicitud en tu hoja de Google (ahí se cuenta la conversión), sin esperar la respuesta. */
+  const save = (id: string): void => {
+    const service = values.service
+    const message = [values.message.trim(), ...selectedAddons.map((addon) => t.addons.items[addon].title)]
+      .filter(Boolean)
+      .join(' · ')
+    void saveLead({ id, form: 'contact', lang, name: values.name.trim(), business: values.business.trim(), phone: '', service, message })
+  }
+
   const openWhatsApp = (): void => {
-    openWhatsAppWith(waLink(buildMessage(values)))
+    const id = newLeadId()
+    save(id)
+    openWhatsAppWith(waLink(buildMessage(values)), id)
   }
 
   // Tecla Enter en un campo de texto: envía igual que el botón.
@@ -152,8 +164,14 @@ export function ContactForm() {
 
   /** Clic en el botón: si faltan datos, no se abre WhatsApp; solo se muestran los errores. */
   const onClickSend = (event: MouseEvent<HTMLAnchorElement>): void => {
-    if (!trySend()) event.preventDefault()
-    else trackConversion(newLeadId())
+    if (!trySend()) {
+      event.preventDefault()
+      return
+    }
+    const id = newLeadId()
+    save(id)
+    // Sin hoja de solicitudes, la conversión se cuenta aquí, al abrir WhatsApp.
+    if (!savesLeads()) trackConversion(id)
   }
 
   return (

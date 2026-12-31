@@ -5,7 +5,7 @@ import { LogoLockup } from '../components/icons/Logo'
 import { WhatsAppIcon } from '../components/icons/WhatsAppIcon'
 import { ActionLink } from '../components/ui/ActionLink'
 import { CurrentYear } from '../components/ui/CurrentYear'
-import { leadWhatsAppLink, newLeadId, type Lead } from '../lib/leads'
+import { leadWhatsAppLink, newLeadId, savesLeads, type Lead } from '../lib/leads'
 import { homeUrl, routeState } from '../lib/router'
 import { SITE, TEL_LINK, waLink } from '../lib/site'
 import { trackConversion } from '../lib/track'
@@ -13,10 +13,10 @@ import { trackConversion } from '../lib/track'
 /**
  * Página de gracias (/gracias/). Se abre después de enviar el formulario corto del inicio.
  *
- * La solicitud no se guarda en ningún servidor: llega cuando el visitante pulsa "Enviar" en
- * WhatsApp. Aquí se le recuerda ese paso y se le repite el enlace por si WhatsApp no se abrió.
- * La conversión de Google Ads se cuenta al tocar "Enviar por WhatsApp" (ver trackConversion en
- * src/lib/track.ts), y solo una vez por solicitud.
+ * La solicitud ya se envió a tu hoja de Google al pulsar el formulario (ver saveLead en
+ * src/lib/leads.ts). Aquí se le pide al visitante que también envíe el mensaje por WhatsApp y se le
+ * repite el enlace por si WhatsApp no se abrió. Sin hoja de solicitudes, la conversión de Google Ads se
+ * cuenta al tocar "Enviar por WhatsApp", y solo una vez por solicitud.
  */
 export function Gracias() {
   const { lang, t } = useLanguage()
@@ -95,13 +95,13 @@ export function Gracias() {
           ) : null}
 
           <p className="mt-7 text-sm font-semibold text-slate-300">{text.prompt}</p>
-          {/* Conversión de Google Ads: aquí, al tocar el botón (trackConversion la cuenta una sola vez). */}
+          {/* Sin hoja de solicitudes, la conversión se cuenta aquí, al tocar el botón (una sola vez). */}
           <ActionLink
             variant="whatsapp"
             size="lg"
             external
             href={lead ? leadWhatsAppLink(lead, t) : waLink(t.messages.default)}
-            onClick={() => trackConversion(lead?.id ?? newLeadId())}
+            onClick={savesLeads() ? undefined : () => trackConversion(lead?.id ?? newLeadId())}
             className="mt-3 w-full"
           >
             <WhatsAppIcon className="size-5" />

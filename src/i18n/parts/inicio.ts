@@ -81,7 +81,7 @@ export const inicio = {
       servicePlaceholder: 'Elige uno',
       notSure: 'Aún no lo tengo claro',
       submit: 'Continuar por WhatsApp',
-      privacy: 'Sin compromiso. Se abre WhatsApp con tu mensaje listo para enviar.',
+      privacy: 'Sin compromiso. Guardamos tus datos para responderte y se abre WhatsApp con tu mensaje listo.',
       honeypot: 'No escribas nada en este campo',
       errors: {
         name: 'Escribe tu nombre.',
@@ -189,7 +189,7 @@ export const inicio = {
       servicePlaceholder: 'Choose one',
       notSure: 'Not sure yet',
       submit: 'Continue on WhatsApp',
-      privacy: 'No obligation. WhatsApp opens with your message ready to send.',
+      privacy: 'No obligation. We save your details to reply, and WhatsApp opens with your message ready.',
       honeypot: 'Do not type anything in this field',
       errors: {
         name: 'Enter your name.',

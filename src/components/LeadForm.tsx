@@ -7,6 +7,7 @@ import {
   createLead,
   leadWhatsAppLink,
   openWhatsAppWith,
+  saveLead,
   validateLead,
   type LeadErrors,
   type LeadValues,
@@ -39,13 +40,13 @@ const FIELD_ERROR = 'border-red-400/80 focus:border-red-300/80 focus:ring-red-40
 /**
  * Formulario corto del inicio (celular y tableta): Nombre, Negocio, Teléfono y Servicio.
  *
- * Al enviarlo se abre WhatsApp con la solicitud ya escrita, dentro del mismo toque, y se pasa a
- * la página de gracias (/gracias/). La solicitud no se guarda en ningún servidor: llega cuando el
- * visitante pulsa "Enviar" en WhatsApp. La página de gracias se lo recuerda y repite el enlace
- * por si el navegador bloqueó la ventana.
+ * Al enviarlo, la solicitud se guarda en tu hoja de Google (ver saveLead en src/lib/leads.ts), se
+ * abre WhatsApp con la solicitud ya escrita, dentro del mismo toque, y se pasa a la página de gracias
+ * (/gracias/). Así te llega aunque el visitante no pulse "Enviar" en WhatsApp. La página de gracias
+ * le pide que lo envíe y repite el enlace por si el navegador bloqueó la ventana.
  */
 export function LeadForm() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const [values, setValues] = useState<LeadValues>(EMPTY)
   const [attempted, setAttempted] = useState(false)
   // Campo trampa: debe seguir vacío. Si trae texto, quien rellenó el formulario es un robot.
@@ -77,7 +78,9 @@ export function LeadForm() {
     const lead = createLead(values)
     // Registra el envío (sin datos personales: solo qué servicio eligió).
     trackEvent('submit_lead', { service: lead.service, form: 'short' })
-    // Abre WhatsApp con la solicitud escrita y cuenta la conversión con el id de esta solicitud.
+    // Guarda la solicitud en tu hoja de Google (y ahí cuenta la conversión), sin esperar la respuesta.
+    void saveLead({ ...lead, form: 'short', lang, message: '' })
+    // Abre WhatsApp con la solicitud escrita, dentro del mismo toque.
     openWhatsAppWith(leadWhatsAppLink(lead, t), lead.id)
     navigate('/gracias/', { lead })
   }

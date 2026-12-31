@@ -3,11 +3,11 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * 1. Cada clic en "Llamar" o "WhatsApp" y cada formulario enviado ya se registra
  *    solo en todo el sitio con trackEvent(). No tienes que hacer nada.
- * 2. CONVERSIÓN DE GOOGLE ADS (un cliente nuevo): se cuenta cuando la solicitud llega a
- *    WhatsApp, una sola vez por solicitud, en cualquiera de estos tres momentos:
- *      - al enviar el formulario corto de la portada,
- *      - al enviar el formulario de contacto,
- *      - al tocar "Enviar por WhatsApp" en la página de gracias.
+ * 2. CONVERSIÓN DE GOOGLE ADS (un cliente nuevo): se cuenta una sola vez por solicitud.
+ *    - Con la hoja de solicitudes activa (LEADS_ENDPOINT en src/lib/leads.ts): cuando la hoja
+ *      confirma que guardó lo enviado en el formulario corto o en el de contacto.
+ *    - Sin ella: al enviar cualquiera de los dos formularios o al tocar "Enviar por WhatsApp" en la
+ *      página de gracias, que es cuando se abre WhatsApp.
  * 3. Para que Google Ads la cuente, pega abajo tus dos datos de conversión. Te los da
  *    Google Ads al crear la conversión del sitio web (objetivo "Enviar formulario de clientes
  *    potenciales", configurada a mano): en "Configuración de la etiqueta", el fragmento del evento
@@ -132,9 +132,9 @@ function alreadyCounted(transactionId: string): boolean {
 }
 
 /**
- * Conversión de Google Ads: cuenta un cliente nuevo cuya solicitud llegó a WhatsApp (formulario
- * corto, formulario de contacto o botón de la página de gracias; ver openWhatsAppWith en
- * src/lib/leads.ts). Se dispara al abrir WhatsApp con el mensaje, una sola vez por solicitud.
+ * Conversión de Google Ads: cuenta un cliente nuevo. La llaman saveLead (cuando la hoja de
+ * solicitudes confirma el guardado) u openWhatsAppWith (si no hay hoja), ambas en src/lib/leads.ts.
+ * Se dispara una sola vez por solicitud.
  *
  *   gtag('event', 'conversion', {
  *     send_to: 'AW-XXXXXXXXXX/ETIQUETA',   ← se arma con los dos datos de arriba

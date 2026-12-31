@@ -3,7 +3,7 @@
  * ⚠ Los textos son un borrador: revísalos con un profesional antes de publicarlos.
  * Sus parejas en español e inglés deben tener la misma estructura.
  */
-const UPDATED = { es: '19 de diciembre de 2026', en: 'December 19, 2026' }
+const UPDATED = { es: '31 de diciembre de 2026', en: 'December 31, 2026' }
 const UPDATED_COOKIES = { es: '30 de diciembre de 2026', en: 'December 30, 2026' }
 
 export const legalPrivacidadCookies = {
@@ -42,6 +42,7 @@ export const legalPrivacidadCookies = {
           paragraphs: ['Algunas funciones de este sitio dependen de otras empresas:'],
           list: [
             'WhatsApp: al tocar uno de nuestros botones de WhatsApp, la conversación pasa a esa aplicación y se rige por su propia política de privacidad.',
+            'Google Workspace: lo que envías en nuestros formularios se guarda en una hoja de cálculo privada de nuestra cuenta de Google y nos llega por correo (Gmail).',
             'Google: si aceptas las cookies de medición, Google puede registrar tu visita para ayudarnos a saber qué anuncios traen clientes. Si no las aceptas, no se carga nada de Google.',
             'Alojamiento: la empresa donde está publicado este sitio registra datos técnicos (como tu dirección IP) para poder mostrar la página.',
           ],
@@ -55,7 +56,7 @@ export const legalPrivacidadCookies = {
         {
           heading: 'Cuánto tiempo los guardamos',
           paragraphs: [
-            'Este sitio web no guarda los formularios en una base de datos: tus datos viajan a WhatsApp solo cuando tú decides enviarlos. Los mensajes quedan en tu teléfono y en el nuestro.',
+            'Cuando envías un formulario, tus datos se guardan en una hoja de cálculo privada de nuestra cuenta de Google y nos llegan por correo, para poder responderte aunque no envíes el mensaje de WhatsApp. Los conservamos mientras sirvan para atender tu solicitud o tu proyecto, y los borramos cuando nos lo pidas. Los mensajes de WhatsApp quedan en tu teléfono y en el nuestro.',
           ],
         },
         {
@@ -146,6 +147,7 @@ export const legalPrivacidadCookies = {
           paragraphs: ['Some features of this site depend on other companies:'],
           list: [
             'WhatsApp: when you tap one of our WhatsApp buttons, the conversation moves to that app and is governed by its own privacy policy.',
+            'Google Workspace: what you submit in our forms is saved in a private spreadsheet in our Google account and reaches us by email (Gmail).',
             'Google: if you accept measurement cookies, Google may record your visit to help us know which ads bring in customers. If you do not accept them, nothing from Google is loaded.',
             'Hosting: the company where this site is hosted records technical data (such as your IP address) in order to display the page.',
           ],
@@ -159,7 +161,7 @@ export const legalPrivacidadCookies = {
         {
           heading: 'How long we keep it',
           paragraphs: [
-            'This website does not store form submissions in a database: your details go to WhatsApp only when you decide to send them. Messages remain on your phone and ours.',
+            'When you submit a form, your details are saved in a private spreadsheet in our Google account and reach us by email, so we can reply even if you do not send the WhatsApp message. We keep them as long as they help us handle your request or project, and we delete them when you ask. WhatsApp messages remain on your phone and ours.',
           ],
         },
         {
