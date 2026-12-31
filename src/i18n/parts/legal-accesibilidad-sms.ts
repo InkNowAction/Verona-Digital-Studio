@@ -3,7 +3,7 @@
  * ⚠ Los textos son un borrador: revísalos con un profesional antes de publicarlo
  * (las operadoras exigen avisos concretos para los mensajes SMS).
  */
-const UPDATED = { es: '19 de diciembre de 2026', en: 'December 19, 2026' }
+const UPDATED = { es: '31 de diciembre de 2026', en: 'December 31, 2026' }
 const UPDATED_ACCESIBILIDAD = { es: '31 de diciembre de 2026', en: 'December 31, 2026' }
 
 export const legalAccesibilidadSms = {
@@ -50,47 +50,48 @@ export const legalAccesibilidadSms = {
     sms: {
       title: 'Términos de SMS',
       description:
-        'Cómo funcionan los mensajes por SMS y WhatsApp de Verona Digital Studio: solo con tu permiso, sin vender tus datos y con STOP para cancelar en cualquier momento.',
+        'Cómo usa los SMS Verona Digital Studio: a quién escribimos, para qué y cómo responder STOP para no recibir más.',
       updated: UPDATED.es,
       intro:
-        'Estos términos aplican cuando recibes mensajes nuestros por SMS o WhatsApp, por ejemplo confirmaciones o recordatorios de citas.',
+        'Estos términos explican cuándo te enviamos mensajes de texto (SMS) y cómo pedir que paremos.',
       sections: [
         {
           heading: 'Qué mensajes enviamos',
           paragraphs: [
-            'Solo mensajes relacionados con lo que pediste: respuestas a tu solicitud, confirmaciones, recordatorios de citas y avisos de tu proyecto.',
+            'Si nos contactaste: respuestas a tu solicitud, confirmaciones, recordatorios de citas y avisos de tu proyecto.',
+            'Si no nos has contactado: mensajes para presentarte nuestros servicios.',
           ],
         },
         {
-          heading: 'Solo con tu permiso',
+          heading: 'A quién escribimos',
           paragraphs: [
-            'Nadie recibe mensajes sin haberlo aceptado antes. Las casillas para dar permiso vienen siempre desmarcadas: tú decides si las marcas.',
+            'Escribimos a clientes y a personas que nos contactaron. También escribimos a negocios locales para presentarles nuestros servicios, aunque no nos hayan contactado antes.',
           ],
         },
         {
           heading: 'Tus datos no se venden',
           paragraphs: [
-            'No vendemos, rentamos ni cedemos a terceros los datos de quienes se inscriben para recibir mensajes en su celular, con fines de marketing. Solo los usamos para enviarte la información que pediste.',
+            'No vendemos, rentamos ni cedemos tu teléfono a terceros para que te hagan publicidad. Si nos contactaste, lo usamos para responderte y llevar tu proyecto. Si no, para presentarte nuestros servicios.',
           ],
         },
         {
           heading: 'Cómo detener los mensajes o pedir ayuda',
           list: [
-            'STOP: cancela todos los mensajes.',
-            'HELP: te devuelve información de contacto.',
-            'También puedes escribirnos por WhatsApp al 813-593-7504.',
+            'Responde STOP ("parar") a cualquier SMS y no volveremos a escribirte por SMS.',
+            'Para pedir ayuda, responde HELP ("ayuda") y te diremos cómo contactarnos.',
+            'También puedes pedirlo por WhatsApp o en una llamada.',
           ],
         },
         {
           heading: 'Frecuencia y costos',
           paragraphs: [
-            'La cantidad de mensajes depende de lo que hayas solicitado. Pueden aplicar cargos por mensajes y datos según tu plan telefónico.',
+            'No hay una cantidad fija de mensajes. Tu compañía telefónica puede cobrarte los mensajes o los datos, según tu plan.',
           ],
         },
         {
-          heading: 'Proveedores de mensajería',
+          heading: 'Quién entrega los mensajes',
           paragraphs: [
-            'Para entregar los mensajes usamos empresas de mensajería, que reciben únicamente los datos necesarios para enviarlos y nada más.',
+            'Los SMS pasan por las compañías telefónicas que los entregan. Para eso necesitan tu número y el texto del mensaje.',
           ],
         },
       ],
@@ -139,47 +140,48 @@ export const legalAccesibilidadSms = {
     sms: {
       title: 'SMS Terms',
       description:
-        "How Verona Digital Studio's SMS and WhatsApp messaging works: only with your permission, without selling your data, and with STOP to cancel at any time.",
+        'How Verona Digital Studio uses SMS: who we text, why, and how to reply STOP to opt out.',
       updated: UPDATED.en,
       intro:
-        'These terms apply when you receive messages from us by SMS or WhatsApp, for example confirmations or appointment reminders.',
+        'These terms explain when we send you text messages (SMS) and how to ask us to stop.',
       sections: [
         {
           heading: 'What messages we send',
           paragraphs: [
-            'Only messages related to what you asked for: replies to your request, confirmations, appointment reminders and updates about your project.',
+            'If you contacted us: replies to your request, confirmations, appointment reminders and updates about your project.',
+            'If you have not contacted us: messages to introduce our services.',
           ],
         },
         {
-          heading: 'Only with your permission',
+          heading: 'Who we text',
           paragraphs: [
-            'Nobody receives messages without having accepted it first. Opt-in checkboxes always start unchecked: you decide whether to mark them.',
+            'We text clients and people who contacted us. We also text local businesses to introduce our services, even if they have not contacted us before.',
           ],
         },
         {
           heading: 'Your data is not for sale',
           paragraphs: [
-            'We do not sell, rent or transfer to third parties the data of people who sign up to receive messages on their phone for marketing purposes. We only use it to send you the information you requested.',
+            'We do not sell, rent or share your phone number with third parties for their advertising. If you contacted us, we use it to reply to you and carry out your project. If not, to introduce our services.',
           ],
         },
         {
           heading: 'How to stop the messages or get help',
           list: [
-            'STOP: cancels all messages.',
-            'HELP: sends you our contact information.',
-            'You can also text us on WhatsApp at 813-593-7504.',
+            'Reply STOP to any SMS and we will not text you again.',
+            'To get help, reply HELP and we will tell you how to reach us.',
+            'You can also ask us on WhatsApp or on a call.',
           ],
         },
         {
           heading: 'Frequency and costs',
           paragraphs: [
-            'The number of messages depends on what you requested. Message and data charges may apply according to your phone plan.',
+            'There is no set number of messages. Message and data rates may apply, depending on your phone plan.',
           ],
         },
         {
-          heading: 'Messaging providers',
+          heading: 'Who delivers the messages',
           paragraphs: [
-            'To deliver messages we use messaging companies, which receive only the data needed to send them and nothing more.',
+            'SMS go through the phone companies that deliver them. To do that, they need your number and the text of the message.',
           ],
         },
       ],
