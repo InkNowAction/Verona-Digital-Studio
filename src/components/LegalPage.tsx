@@ -10,6 +10,10 @@ import { CurrentYear } from './ui/CurrentYear'
 const CHIP =
   'inline-flex items-center gap-2 rounded-full border border-navy-600 px-4 py-2 text-sm font-semibold text-slate-200 outline-none transition-colors duration-200 hover:border-electric-400/60 hover:text-white focus-visible:ring-2 focus-visible:ring-electric-400'
 
+/** El teléfono con guiones que no se parten: en celular se lee entero en una línea. */
+const keepPhone = (text: string): string =>
+  text.replaceAll(SITE.phoneDisplay, SITE.phoneDisplay.replaceAll('-', '\u2011'))
+
 /** Página legal: /privacidad/, /cookies/, /accesibilidad/ o /sms/. Los textos vienen de src/i18n/parts/. */
 export function LegalPage({ page }: { page: LegalId }) {
   const { lang, t } = useLanguage()
@@ -61,7 +65,7 @@ export function LegalPage({ page }: { page: LegalId }) {
             <h2 className="text-xl font-bold tracking-tight text-white">{section.heading}</h2>
             {section.paragraphs?.map((paragraph) => (
               <p key={paragraph} className="mt-3 text-base leading-relaxed text-slate-400">
-                {paragraph}
+                {keepPhone(paragraph)}
               </p>
             ))}
             {section.list ? (
@@ -72,7 +76,7 @@ export function LegalPage({ page }: { page: LegalId }) {
                       aria-hidden="true"
                       className="mt-2.5 size-1.5 shrink-0 rounded-full bg-electric-400"
                     />
-                    <span>{item}</span>
+                    <span>{keepPhone(item)}</span>
                   </li>
                 ))}
               </ul>
@@ -81,7 +85,7 @@ export function LegalPage({ page }: { page: LegalId }) {
         ))}
 
         <p className="mt-10 text-base leading-relaxed text-slate-400">
-          {t.common.legalContact(SITE.phoneDisplay)}
+          {keepPhone(t.common.legalContact(SITE.phoneDisplay))}
         </p>
 
         <nav

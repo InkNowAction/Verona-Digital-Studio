@@ -4,7 +4,7 @@
  * (las operadoras exigen avisos concretos para los mensajes SMS).
  */
 const UPDATED = { es: '19 de diciembre de 2026', en: 'December 19, 2026' }
-const UPDATED_ACCESIBILIDAD = { es: '30 de diciembre de 2026', en: 'December 30, 2026' }
+const UPDATED_ACCESIBILIDAD = { es: '31 de diciembre de 2026', en: 'December 31, 2026' }
 
 export const legalAccesibilidadSms = {
   es: {
@@ -30,7 +30,7 @@ export const legalAccesibilidadSms = {
             'Mensajes de error que explican qué corregir.',
             'Diseño que se adapta a celulares, tabletas y lectores de pantalla.',
             'Se respeta la preferencia de tu dispositivo de reducir las animaciones.',
-            'El logo del menú se anima una sola vez y la ilustración del inicio tiene un botón para pausarla.',
+            'El logo del menú se anima una sola vez y ninguna animación se repite sin parar.',
           ],
         },
         {
@@ -119,7 +119,7 @@ export const legalAccesibilidadSms = {
             'Error messages that explain what to fix.',
             'A design that adapts to phones, tablets and screen readers.',
             "Your device's preference to reduce animations is respected.",
-            'The menu logo animates only once and the home page illustration has a pause button.',
+            'The menu logo animates only once and no animation repeats endlessly.',
           ],
         },
         {

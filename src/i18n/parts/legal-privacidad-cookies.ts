@@ -4,7 +4,7 @@
  * Sus parejas en español e inglés deben tener la misma estructura.
  */
 const UPDATED = { es: '31 de diciembre de 2026', en: 'December 31, 2026' }
-const UPDATED_COOKIES = { es: '30 de diciembre de 2026', en: 'December 30, 2026' }
+const UPDATED_COOKIES = { es: '31 de diciembre de 2026', en: 'December 31, 2026' }
 
 export const legalPrivacidadCookies = {
   es: {
@@ -18,17 +18,18 @@ export const legalPrivacidadCookies = {
       sections: [
         {
           heading: 'Qué datos recibimos',
-          paragraphs: ['Solo los que tú decides darnos cuando te comunicas con nosotros:'],
+          paragraphs: ['Los que tú decides darnos cuando te comunicas con nosotros, y algunos datos que se guardan solos al enviar un formulario:'],
           list: [
             'Nombre, nombre de tu negocio, teléfono, servicio de interés y mensaje, cuando los escribes en nuestros formularios.',
-            'Lo que me cuentas por WhatsApp o por teléfono.',
+            'Fecha, idioma, página, formulario que usaste, servicios adicionales que marcaste y un número de solicitud, para no guardarla dos veces.',
+            'Lo que nos cuentas por WhatsApp o por teléfono.',
             'No te pedimos datos bancarios, contraseñas ni números de seguridad social.',
           ],
         },
         {
           heading: 'Cómo usamos tus datos',
           paragraphs: [
-            'Usamos tu información para responder tu solicitud, preparar tu propuesta y, si decides trabajar con nosotros, llevar tu proyecto. Nada más.',
+            'Usamos tu información para responder tu solicitud, preparar tu propuesta y, si decides trabajar con nosotros, llevar tu proyecto. Tu nombre y tu teléfono no se usan para nada más.',
           ],
         },
         {
@@ -43,7 +44,7 @@ export const legalPrivacidadCookies = {
           list: [
             'WhatsApp: al tocar uno de nuestros botones de WhatsApp, la conversación pasa a esa aplicación y se rige por su propia política de privacidad.',
             'Google Workspace: lo que envías en nuestros formularios se guarda en una hoja de cálculo privada de nuestra cuenta de Google y nos llega por correo (Gmail).',
-            'Google: si aceptas las cookies de medición, Google puede registrar tu visita para ayudarnos a saber qué anuncios traen clientes. Si no las aceptas, no se carga nada de Google.',
+            'Google: si aceptas las cookies de medición, Google puede registrar tu visita y acciones como tocar los botones de llamar o WhatsApp y enviar un formulario (con el servicio elegido y el número de solicitud, sin tu nombre ni tu teléfono), para ayudarnos a saber qué anuncios traen clientes. Si no las aceptas, no se carga la medición ni la publicidad de Google.',
             'Alojamiento: la empresa donde está publicado este sitio registra datos técnicos (como tu dirección IP) para poder mostrar la página.',
           ],
         },
@@ -82,24 +83,25 @@ export const legalPrivacidadCookies = {
         },
         {
           heading: 'Lo que usa este sitio por defecto',
-          paragraphs: ['Solo lo necesario para recordar tus preferencias:'],
+          paragraphs: ['Solo lo necesario para recordar tus preferencias y no repetir una solicitud:'],
           list: [
             'Preferencias de cookies (vds_consent): guarda si aceptaste o rechazaste la medición y la publicidad. No contiene datos personales.',
             'Idioma (vds_lang): recuerda en qué idioma prefieres ver el sitio. No contiene datos personales.',
+            'Número de solicitud (vds_conversion): solo si envías un formulario. Evita contar dos veces la misma solicitud y se borra al cerrar la pestaña. No contiene tu nombre ni tu teléfono.',
           ],
         },
         {
           heading: 'Cookies de terceros (solo si las aceptas)',
           paragraphs: [
             'Si aceptas la medición y la publicidad, Google (Google Ads y Analytics) puede guardar cookies para saber qué anuncios generan llamadas, mensajes y formularios.',
-            'Si eliges "Solo las necesarias", no se carga nada de Google.',
+            'Si eliges "Solo las necesarias", no se carga la medición ni la publicidad de Google.',
           ],
         },
         {
           heading: 'Cómo cambiar tu decisión',
           paragraphs: ['Puedes cambiarla cuando quieras, de dos maneras:'],
           list: [
-            'Con el botón "Preferencias de cookies" al final de nuestra página.',
+            'Con el botón "Preferencias de cookies" al final de la página de inicio.',
             'Desde la configuración de tu navegador, borrando o bloqueando las cookies.',
           ],
         },
@@ -123,9 +125,10 @@ export const legalPrivacidadCookies = {
       sections: [
         {
           heading: 'What data we receive',
-          paragraphs: ['Only what you choose to share when you contact us:'],
+          paragraphs: ['What you choose to share when you contact us, and a few details saved automatically when you submit a form:'],
           list: [
             'Name, business name, phone, service of interest and message, when you type them into our forms.',
+            'Date, language, page, which form you used, any add-on services you selected and a request number, so it is not saved twice.',
             'What you tell us on WhatsApp or on a call.',
             'We never ask for bank details, passwords or Social Security numbers.',
           ],
@@ -133,7 +136,7 @@ export const legalPrivacidadCookies = {
         {
           heading: 'How we use your data',
           paragraphs: [
-            'We use your information only to answer your request, prepare your proposal and, if you decide to work with us, carry out your project. Nothing else.',
+            'We use your information to answer your request, prepare your proposal and, if you decide to work with us, carry out your project. Your name and phone are not used for anything else.',
           ],
         },
         {
@@ -148,7 +151,7 @@ export const legalPrivacidadCookies = {
           list: [
             'WhatsApp: when you tap one of our WhatsApp buttons, the conversation moves to that app and is governed by its own privacy policy.',
             'Google Workspace: what you submit in our forms is saved in a private spreadsheet in our Google account and reaches us by email (Gmail).',
-            'Google: if you accept measurement cookies, Google may record your visit to help us know which ads bring in customers. If you do not accept them, nothing from Google is loaded.',
+            'Google: if you accept measurement cookies, Google may record your visit and actions such as tapping the call or WhatsApp buttons and submitting a form (with the service you chose and the request number, without your name or phone), to help us know which ads bring in customers. If you do not accept them, Google measurement and advertising are not loaded.',
             'Hosting: the company where this site is hosted records technical data (such as your IP address) in order to display the page.',
           ],
         },
@@ -187,24 +190,25 @@ export const legalPrivacidadCookies = {
         },
         {
           heading: 'What this site uses by default',
-          paragraphs: ['Only what is needed to remember your preferences:'],
+          paragraphs: ['Only what is needed to remember your preferences and avoid repeating a request:'],
           list: [
             'Cookie preferences (vds_consent): stores whether you accepted or declined measurement and advertising. It contains no personal data.',
             'Language (vds_lang): remembers which language you prefer for the site. It contains no personal data.',
+            'Request number (vds_conversion): only if you submit a form. It prevents counting the same request twice and is deleted when you close the tab. It does not contain your name or phone.',
           ],
         },
         {
           heading: 'Third-party cookies (only if you accept them)',
           paragraphs: [
             'If you accept measurement and advertising, Google (Google Ads and Analytics) may store cookies to learn which ads generate calls, messages and forms.',
-            'If you choose "Only necessary", nothing from Google is loaded.',
+            'If you choose "Only necessary", Google measurement and advertising are not loaded.',
           ],
         },
         {
           heading: 'How to change your decision',
           paragraphs: ['You can change it at any time, in two ways:'],
           list: [
-            'With the "Cookie preferences" button at the bottom of our page.',
+            'With the "Cookie preferences" button at the bottom of the home page.',
             'From your browser settings, by deleting or blocking cookies.',
           ],
         },
