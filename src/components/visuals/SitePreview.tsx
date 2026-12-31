@@ -1,12 +1,14 @@
 import type { CSSProperties } from 'react'
 import { useEffect, useRef, useState } from 'react'
-import { ChevronRight, Droplet, Flame, Menu, Waves } from 'lucide-react'
+import { ChevronRight, Menu } from 'lucide-react'
 import { useLanguage } from '../../i18n'
 import type { TradeId } from '../../i18n/parts/enganche'
 import { cn } from '../../lib/site'
-import manati from '../../assets/oficios/manati.webp'
+import cesped from '../../assets/oficios/jardin-cesped.webp'
+import mulch from '../../assets/oficios/jardin-mulch.webp'
+import poda from '../../assets/oficios/jardin-poda.webp'
 import barberiaPhoto from '../../assets/oficios/portada-barberia.webp'
-import plomeriaPhoto from '../../assets/oficios/portada-plomeria.webp'
+import jardineriaPhoto from '../../assets/oficios/portada-jardineria.webp'
 import techosPhoto from '../../assets/oficios/portada-techos.webp'
 
 /**
@@ -20,6 +22,8 @@ interface Look {
   page: string
   name: string
   button: string
+  /** Fondo del logo con iniciales. Sin él, usa el del botón. */
+  logo?: string
   /** Sombra sobre la foto, para que el nombre se lea. */
   shade: string
   list: string
@@ -50,16 +54,17 @@ const LOOKS: Record<TradeId, Look> = {
     wide: 0.64,
     size: 1,
   },
-  plomeria: {
-    photo: plomeriaPhoto,
-    font: 'Bagel Fat One',
-    page: 'bg-[#1c3229]',
-    name: "font-['Bagel_Fat_One',ui-rounded,sans-serif] leading-[0.95] -mb-[0.16em] pb-[0.3em]!",
-    button: 'rounded-[4cqw] bg-[#c92a1b] text-white',
-    shade: 'from-[#10291f]/60 via-[#10291f]/30',
-    list: 'bg-white text-[#10291f]',
-    wide: 0.68,
-    size: 0.96,
+  jardineria: {
+    photo: jardineriaPhoto,
+    font: 'Bricolage Grotesque',
+    page: 'bg-[#14301f]',
+    name: "font-['Bricolage_Grotesque',ui-sans-serif,sans-serif] font-extrabold leading-[0.9] tracking-[-0.035em]",
+    button: 'rounded-[4cqw] bg-[#d42e52] text-white',
+    logo: 'rounded-full bg-[#1b8a46] text-white',
+    shade: 'from-[#0c1a14]/80 via-[#0c1a14]/45 before:absolute before:inset-0 before:bg-linear-to-r before:from-[#0c1a14]/45 before:to-transparent before:to-80% before:mask-b-from-45% before:mask-b-to-65%',
+    list: 'bg-white text-[#12301f]',
+    wide: 0.54,
+    size: 1.25,
   },
 }
 
@@ -80,9 +85,10 @@ function nameSize(name: string, { wide, size }: Look): number {
   return Math.max(6.5, Math.min(byLength * size, 86 / (longest * wide)))
 }
 
-const PIPE_ICONS = [Droplet, Waves, Flame]
+/** Fotos de los trabajos de jardinería, en el orden de sus textos. */
+const YARD_PHOTOS = [cesped, poda, mulch]
 
-/** Parte baja de cada web, según el oficio: horas para reservar, lista de trabajos o accesos con icono. */
+/** Parte baja de cada web, según el oficio: horas para reservar, lista de trabajos o fotos. */
 function Services({ trade, items }: { trade: TradeId; items: readonly string[] }) {
   if (trade === 'barberia') {
     return (
@@ -115,18 +121,12 @@ function Services({ trade, items }: { trade: TradeId; items: readonly string[] }
   }
   return (
     <div className="grid grid-cols-3 gap-[2.2cqw]">
-      {items.map((item, index) => {
-        const Icon = PIPE_ICONS[index]
-        return (
-          <span
-            key={item}
-            className="flex min-w-0 flex-col items-center gap-[2.5cqw] rounded-[3.5cqw] bg-[#e8f0ea] px-[1cqw] py-[5cqw] text-[3.9cqw] font-bold"
-          >
-            <Icon className="size-[8cqw] text-[#c92a1b]" strokeWidth={2} />
-            {item}
-          </span>
-        )
-      })}
+      {items.map((item, index) => (
+        <span key={item} className="min-w-0 text-center text-[4.4cqw] font-bold">
+          <img src={YARD_PHOTOS[index]} alt="" width={200} height={200} className="mb-[1.8cqw] aspect-square w-full rounded-[3.5cqw] object-cover" />
+          {item}
+        </span>
+      ))}
     </div>
   )
 }
@@ -149,13 +149,9 @@ function Site({ trade, name }: { trade: TradeId; name: string }) {
         <div className={cn('absolute inset-0 bg-linear-to-b via-45% to-transparent to-75%', look.shade)} />
 
         <div className="relative flex h-[23cqw] items-end justify-between px-[6cqw]">
-          {trade === 'plomeria' ? (
-            <img src={manati} alt="" width={132} height={138} className="size-[14cqw] object-contain" />
-          ) : (
-            <span className={cn('grid size-[10cqw] place-items-center text-[4.4cqw] font-extrabold uppercase', look.button)}>
-              {initials(shown)}
-            </span>
-          )}
+          <span className={cn('grid size-[10cqw] place-items-center text-[4.4cqw] font-extrabold uppercase', look.logo ?? look.button)}>
+            {initials(shown)}
+          </span>
           <Menu className="mb-[1.5cqw] size-[7cqw]" strokeWidth={2.25} />
         </div>
 
@@ -187,7 +183,7 @@ function preloadLooks() {
     new Image().src = look.photo
     void document.fonts?.load(`1em "${look.font}"`)
   }
-  new Image().src = manati
+  for (const photo of YARD_PHOTOS) new Image().src = photo
 }
 
 /**

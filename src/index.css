@@ -15,10 +15,10 @@
   src: url("./assets/fonts/gloock.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Bagel Fat One";
-  font-weight: 400;
+  font-family: "Bricolage Grotesque";
+  font-weight: 800;
   font-display: swap;
-  src: url("./assets/fonts/bagel-fat-one.woff2") format("woff2");
+  src: url("./assets/fonts/bricolage-grotesque-800.woff2") format("woff2");
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

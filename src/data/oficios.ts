@@ -5,7 +5,7 @@ import type { TradeId } from '../i18n/parts/enganche'
  * Oficios de la vista de ejemplo de la portada, en el orden de los botones. Los textos están en
  * src/i18n/parts/enganche.ts y las fotos en src/components/visuals/SitePreview.tsx.
  */
-export const TRADES: readonly TradeId[] = ['barberia', 'techos', 'plomeria']
+export const TRADES: readonly TradeId[] = ['barberia', 'techos', 'jardineria']
 
 /** Largo máximo del nombre que se escribe en la portada. */
 export const NAME_MAX = 60
@@ -17,8 +17,8 @@ const ALIASES: Readonly<Record<string, TradeId>> = {
   barbershop: 'barberia',
   techos: 'techos',
   roofing: 'techos',
-  plomeria: 'plomeria',
-  plumbing: 'plomeria',
+  jardineria: 'jardineria',
+  landscaping: 'jardineria',
 }
 
 /** Lo mismo para la página de Demos: cada palabra lleva a una de las demos de src/data/demos.ts. */
