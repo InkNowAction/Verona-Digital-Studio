@@ -18,8 +18,8 @@ const PRICE_MONTHLY =
   'whitespace-nowrap rounded-full border border-electric-400/40 bg-electric-400/10 px-2.5 py-0.5 text-xs font-bold text-electric-300 tabular-nums'
 
 /**
- * Tabla de Add-ons. En computadora es una tabla; en celular cada fila se apila
- * como una tarjeta, sin scroll horizontal. Cada mejora se puede marcar, y las
+ * Tabla de Add-ons. En computadora es una tabla; en celular, una lista compacta con el botón al lado
+ * del nombre, sin scroll horizontal. Cada mejora se puede marcar, y las
  * marcadas aparecen en el formulario de contacto.
  */
 export function Addons() {
@@ -51,9 +51,9 @@ export function Addons() {
 
         <div
           data-reveal="fade"
-          className="mt-12 rounded-2xl border border-white/10 bg-navy-950/40 p-3 sm:p-5 lg:mt-16 lg:p-6"
+          className="mt-8 border-t border-white/10 md:mt-12 md:rounded-2xl md:border md:bg-navy-950/40 md:p-5 lg:mt-16 lg:p-6"
         >
-          <table className="w-full border-separate border-spacing-0 text-left">
+          <table className="block w-full border-separate md:table border-spacing-0 text-left">
             <thead className="hidden md:table-header-group">
               <tr>
                 <th scope="col" className={`${COLUMN} pr-6`}>
@@ -66,7 +66,7 @@ export function Addons() {
               </tr>
             </thead>
 
-            <tbody className="space-y-3 md:space-y-0">
+            <tbody className="block md:table-row-group">
               {ADDONS.map((addon) => {
                 const text = t.addons.items[addon.id]
                 const isSelected = isAddonSelected(addon.id)
@@ -74,7 +74,7 @@ export function Addons() {
                 return (
                   <tr
                     key={addon.id}
-                    className="block rounded-2xl border border-white/10 bg-navy-800/70 p-5 backdrop-blur-md transition-colors duration-300 hover:border-white/20 md:table-row md:rounded-none md:border-0 md:border-b md:bg-transparent md:p-0 md:backdrop-blur-none"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 border-b border-white/10 py-5 md:table-row md:border-0 md:py-0"
                   >
                     <th
                       scope="row"
@@ -89,10 +89,10 @@ export function Addons() {
                         ) : null}
                       </span>
                     </th>
-                    <td className="mt-2 block max-w-xl text-sm leading-relaxed text-slate-400 md:table-cell md:py-5 md:pr-6 md:align-middle">
+                    <td className="col-span-2 row-start-2 mt-2 block max-w-xl text-sm leading-relaxed text-slate-400 md:table-cell md:py-5 md:pr-6 md:align-middle">
                       {text.scope}
                     </td>
-                    <td className="mt-4 block md:table-cell md:py-5 md:text-right md:align-middle">
+                    <td className="col-start-2 row-start-1 block md:table-cell md:py-5 md:text-right md:align-middle">
                       <span className="flex items-center gap-2 md:justify-end">
                         <button
                           type="button"
@@ -119,7 +119,7 @@ export function Addons() {
                           href={waLink(text.message)}
                           aria-label={t.addons.quoteOnWa}
                           data-track-origin="addon_row"
-                          className="shrink-0"
+                          className="shrink-0 max-md:hidden!"
                         >
                           <WhatsAppIcon className="size-4 text-whatsapp" />
                         </ActionLink>

@@ -37,6 +37,44 @@ export const paginas = {
       },
     },
     packagesLink: 'Ver qué incluye cada paquete',
+    adsHero: {
+      lead: 'Tú ya tienes el negocio. Nosotros ayudamos a que más gente de tu zona te encuentre, te llame y te escriba.',
+      message: 'Hola, me interesan los anuncios en Google para mi negocio.',
+      plansLink: 'Ver planes y precios',
+      example: {
+        query: 'aire acondicionado cerca de mí',
+        sponsored: 'Patrocinado',
+        title: 'Tu negocio aquí',
+        description: 'Tu servicio, tu zona y tu teléfono, a la vista de quien te necesita.',
+        call: 'Llamar',
+        site: 'Tu web',
+        caption: 'Ejemplo ilustrativo de un anuncio de búsqueda',
+        alt: 'Ejemplo de un celular con una búsqueda local y un anuncio de tu negocio con botones para llamar y ver la web',
+      },
+    },
+    adsPlans: {
+      titleA: 'Elige',
+      titleB: 'cómo empezar',
+      lead: 'Prepara tu cuenta una vez, déjanos cuidarla mes a mes o une la web y los anuncios.',
+    },
+    adsBudget: {
+      eyebrow: 'Presupuesto',
+      titleA: 'Lo que va a Google y',
+      titleB: 'lo que va a nosotros',
+      toGoogle: 'Le pagas a Google',
+      toVerona: 'Le pagas a Verona, según el plan',
+      budget: 'Presupuesto de anuncios',
+      budgetNote: 'al mes, directo en ads.google.com',
+      budgetPrice: '$300 – $1,000+',
+      demosLink: 'Ver demos por negocio',
+    },
+    demoGroups: {
+      autos: { title: 'Autos', text: 'Taller mecánico, lavado y detailing.' },
+      belleza: { title: 'Belleza', text: 'Barbería y salón.' },
+      casa: { title: 'Casa y patio', text: 'Aire acondicionado, remodelación y jardinería.' },
+    },
+    demosNav: 'Ir a una demo',
+    demosRequest: { address: 'Tu dirección web', title: 'Tu negocio aquí' },
     webHero: {
       titleA: 'Páginas web para tu negocio,',
       titleB: (price: string) => `desde ${price}`,
@@ -77,6 +115,44 @@ export const paginas = {
       },
     },
     packagesLink: 'See what each package includes',
+    adsHero: {
+      lead: 'You already have the business. We help more people in your area find you, call you and message you.',
+      message: "Hi, I'm interested in Google ads for my business.",
+      plansLink: 'See plans and prices',
+      example: {
+        query: 'air conditioning near me',
+        sponsored: 'Sponsored',
+        title: 'Your business here',
+        description: 'Your service, your area and your phone, in front of people who need you.',
+        call: 'Call',
+        site: 'Your site',
+        caption: 'Illustrative example of a search ad',
+        alt: 'Example of a phone with a local search and an ad for your business with buttons to call and open the website',
+      },
+    },
+    adsPlans: {
+      titleA: 'Choose',
+      titleB: 'how to start',
+      lead: 'Set up your account once, let us look after it month to month, or combine the website and the ads.',
+    },
+    adsBudget: {
+      eyebrow: 'Budget',
+      titleA: 'What goes to Google and',
+      titleB: 'what goes to us',
+      toGoogle: 'You pay Google',
+      toVerona: 'You pay Verona, depending on the plan',
+      budget: 'Ad budget',
+      budgetNote: 'per month, directly at ads.google.com',
+      budgetPrice: '$300 – $1,000+',
+      demosLink: 'See demos by business',
+    },
+    demoGroups: {
+      autos: { title: 'Cars', text: 'Auto repair, car wash and detailing.' },
+      belleza: { title: 'Beauty', text: 'Barbershop and salon.' },
+      casa: { title: 'Home & yard', text: 'Air conditioning, remodeling and landscaping.' },
+    },
+    demosNav: 'Go to a demo',
+    demosRequest: { address: 'Your web address', title: 'Your business here' },
     webHero: {
       titleA: 'Websites for your business,',
       titleB: (price: string) => `from ${price}`,
@@ -84,3 +160,6 @@ export const paginas = {
     },
   },
 }
+
+/** Grupos de la página de Demos. */
+export type DemoGroup = keyof typeof paginas.es.demoGroups

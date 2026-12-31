@@ -1,11 +1,13 @@
-import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { DEMOS, type Demo } from '../../data/demos'
 import { useLanguage } from '../../i18n'
+import type { DemoGroup } from '../../i18n/parts/paginas'
 import { cn, displayHost, waLink } from '../../lib/site'
 import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
-import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
+import { EnglishNotice } from '../ui/EnglishNotice'
+import { CONTAINER, GlassCard } from '../ui/Primitives'
 import { DemoPreview } from '../visuals/DemoPreview'
 import { BrowserFrame } from '../visuals/Frames'
 
@@ -104,8 +106,9 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
     <GlassCard
       data-reveal=""
       lift
-      style={revealDelay((index % 3) * 90)}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
+      id={`demo-${demo.id}`}
+      style={revealDelay((index % 2) * 90)}
+      className="group flex h-full min-w-0 scroll-mt-24 flex-col overflow-hidden rounded-2xl bg-navy-800/80 backdrop-blur-md"
     >
       <div className="bg-linear-to-b from-navy-900/90 to-navy-900/30 px-4 pt-5 sm:px-5 sm:pt-6">
         <DemoPreviewFrame demo={demo} label={t.demos.preview} />
@@ -115,79 +118,144 @@ function DemoCard({ demo, index }: { demo: Demo; index: number }) {
   )
 }
 
-/**
- * La invitación final va a todo el ancho de la grilla en tablet y escritorio. En escritorio (3 columnas)
- * solo cabe junto a las demos cuando su última fila deja exactamente un lugar libre (número de demos
- * con resto 2 al dividir entre 3); con 7 demos deja dos, así que ocupa un renglón propio.
- */
-const CTA_FULL_ROW = DEMOS.length % 3 !== 2
-
-/** Catálogo de demos. Se llena solo con el contenido de src/data/demos.ts */
-export function Demos() {
+/** Última casilla del catálogo, con la misma forma que las demás: para quien no ve su tipo de negocio. */
+function RequestCard({ index }: { index: number }) {
   const { t } = useLanguage()
-  const count = DEMOS.length
+
+  return (
+    <div
+      data-reveal=""
+      style={revealDelay((index % 2) * 90)}
+      className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-electric-400/40 bg-electric-400/[0.07]"
+    >
+      <div className="px-4 pt-5 sm:px-5 sm:pt-6">
+        <BrowserFrame label={t.pages.demosRequest.address} className="w-full rounded-b-none border-b-0">
+          <div
+            className={cn(
+              'flex flex-col justify-end bg-linear-to-br from-electric-400 to-sky-500 p-5 sm:p-7',
+              FRAME_ASPECT,
+            )}
+          >
+            <p className="max-w-[9ch] text-[clamp(2.25rem,9vw,3rem)] font-bold leading-[0.98] tracking-[-0.04em] text-navy-950 sm:text-4xl lg:text-6xl">
+              {t.pages.demosRequest.title}
+            </p>
+          </div>
+        </BrowserFrame>
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
+        <h3 className="text-balance text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{t.demos.ctaTitle}</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-slate-300">{t.demos.ctaText}</p>
+        <div className="mt-auto pt-7">
+          <ActionLink variant="whatsapp" external href={waLink(t.demos.ctaMessage)}>
+            <WhatsAppIcon className="size-4" />
+            {t.demos.ctaButton}
+          </ActionLink>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** Entrada: las demos en fila, en su celular. Cada una baja a su tarjeta. */
+function DemosHero() {
+  const { t } = useLanguage()
 
   return (
     <section
       id="demos"
       aria-labelledby="demos-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden border-b border-navy-700/60 bg-navy-900/40 pb-20 pt-28 sm:pb-24 sm:pt-36 lg:pb-32 lg:pt-44"
+      className="relative isolate overflow-hidden border-b border-navy-700/60 bg-navy-900/40 pt-24 sm:pt-32 lg:pt-36"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[-8%] top-[-10%] size-[520px] rounded-full bg-sky-500/[0.09] blur-[150px]" />
-        <div className="absolute bottom-[-10%] right-[-8%] size-[520px] rounded-full bg-electric-400/[0.08] blur-[150px]" />
-      </div>
-
-      <div className={CONTAINER}>
-        <SectionHeading
-          as="h1"
-          id="demos-titulo"
-          eyebrow={t.demos.eyebrow}
-          align="center"
-          title={
-            <>
-              {t.demos.titleA} <span className="text-gradient">{t.demos.titleB}</span>
-            </>
-          }
-          lead={t.demos.lead}
-        />
-
-        {/* Grilla uniforme: 1 columna en celular, 2 en tablet y 3 en escritorio; todas las tarjetas
-            ocupan una sola columna (ver DemoCard). */}
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-6">
-          {DEMOS.map((demo, index) => (
-            <DemoCard key={demo.id} demo={demo} index={index} />
-          ))}
-
-          <div
-            data-reveal=""
-            style={revealDelay((count % 3) * 90)}
-            className={cn(
-              'relative flex min-w-0 flex-col justify-center gap-6 rounded-2xl border border-dashed border-white/20 bg-navy-800/40 p-6 transition-colors duration-300 hover:border-electric-400/60 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:p-7',
-              CTA_FULL_ROW ? 'lg:col-span-3' : 'lg:col-span-1 lg:flex-col lg:items-stretch lg:justify-center',
-            )}
+      <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0 -z-10" />
+      <div className={cn(CONTAINER, 'flex flex-col')}>
+        <EnglishNotice />
+        <div className="grid gap-x-14 gap-y-5 lg:grid-cols-12 lg:items-end">
+          <h1
+            id="demos-titulo"
+            className="text-balance text-[clamp(2.1rem,9vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white lg:col-span-7 lg:text-[clamp(3rem,4.6vw,4rem)]"
           >
-            <div className="flex min-w-0 items-start gap-4">
-              <span className="grid size-[52px] shrink-0 place-items-center rounded-xl border border-dashed border-electric-400/50 bg-electric-400/10 text-electric-400">
-                <Sparkles className="size-6" strokeWidth={1.75} aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-xl font-bold tracking-tight text-white">{t.demos.ctaTitle}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{t.demos.ctaText}</p>
-              </div>
-            </div>
-
-            <ActionLink variant="whatsapp" external href={waLink(t.demos.ctaMessage)} className="shrink-0">
-              <WhatsAppIcon className="size-4" />
-              {t.demos.ctaButton}
-              <ArrowRight
-                className="size-4 transition-transform duration-200 ease-out-strong motion-safe:group-hover/btn:translate-x-1"
-                aria-hidden="true"
-              />
-            </ActionLink>
-          </div>
+            {t.demos.titleA} <span className="text-gradient">{t.demos.titleB}</span>
+          </h1>
+          <p className="max-w-xl text-pretty text-lg leading-relaxed text-slate-300 lg:col-span-5">{t.demos.lead}</p>
         </div>
       </div>
+
+      <nav aria-label={t.pages.demosNav} className="mx-auto mt-10 max-w-[90rem] lg:mt-14">
+        {/* En celular la fila se desliza con el dedo; en escritorio caben todas. */}
+        <ul className="flex h-[250px] snap-x scroll-px-5 gap-3 overflow-x-auto overflow-y-hidden px-5 pt-2 sm:h-[290px] lg:h-[min(20vw,290px)] [scrollbar-width:none] sm:gap-4 sm:px-8 lg:gap-5 lg:px-10">
+          {DEMOS.map((demo, index) => (
+            <li
+              key={demo.id}
+              className={cn('w-[42vw] max-w-[190px] shrink-0 snap-start lg:w-auto lg:max-w-none lg:flex-1', index % 2 === 1 && 'pt-7')}
+            >
+              <a
+                href={`#demo-${demo.id}`}
+                aria-label={t.demos.items[demo.id].title}
+                className="block rounded-t-[1.4rem] outline-none transition-[translate] duration-300 ease-out-strong focus-visible:ring-2 focus-visible:ring-electric-400 motion-safe:hover:-translate-y-1.5"
+              >
+                <img
+                  src={demo.image}
+                  alt=""
+                  width={720}
+                  height={1360}
+                  decoding="async"
+                  className="aspect-[9/17] w-full rounded-[1.4rem] border-4 border-navy-600 bg-navy-950 object-cover object-top"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
+  )
+}
+
+const GROUPS: readonly DemoGroup[] = ['autos', 'belleza', 'casa']
+
+/**
+ * Catálogo de demos por tipo de negocio. Se llena solo con src/data/demos.ts. Todas las tarjetas miden
+ * lo mismo: 1 columna en celular y 2 desde tablet, debajo del nombre de su grupo.
+ */
+export function Demos() {
+  const { t } = useLanguage()
+
+  return (
+    <>
+      <DemosHero />
+      {GROUPS.map((group, position) => {
+        const demos = DEMOS.filter((demo) => demo.group === group)
+        const text = t.pages.demoGroups[group]
+        return (
+          <section
+            key={group}
+            id={group}
+            aria-labelledby={`${group}-titulo`}
+            className={cn(
+              'relative scroll-mt-16 py-14 sm:py-20 lg:py-24',
+              position > 0 && 'border-t border-navy-700/60',
+              position % 2 === 1 && 'bg-navy-900/40',
+            )}
+          >
+            <div className={CONTAINER}>
+              <div className="flex flex-col gap-x-10 gap-y-2 sm:flex-row sm:items-baseline sm:justify-between">
+                <h2
+                  id={`${group}-titulo`}
+                  className="shrink-0 text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-white lg:text-5xl"
+                >
+                  {text.title}
+                </h2>
+                <p className="text-base leading-relaxed text-slate-400 lg:text-lg">{text.text}</p>
+              </div>
+              <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:gap-6">
+                {demos.map((demo, index) => (
+                  <DemoCard key={demo.id} demo={demo} index={index} />
+                ))}
+                {position === GROUPS.length - 1 && <RequestCard index={demos.length} />}
+              </div>
+            </div>
+          </section>
+        )
+      })}
+    </>
   )
 }

@@ -4,6 +4,8 @@ import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { ScrollToTopButton } from './components/layout/ScrollToTopButton'
 import { LegalPage } from './components/LegalPage'
+import { AdsBudget } from './components/sections/AdsBudget'
+import { AdsHero } from './components/sections/AdsHero'
 import { Addons } from './components/sections/Addons'
 import { Contact } from './components/sections/Contact'
 import { Demos } from './components/sections/Demos'
@@ -20,7 +22,7 @@ import { Routes } from './components/sections/Routes'
 import { Services } from './components/sections/Services'
 import { Testimonials } from './components/sections/Testimonials'
 import { WebHero } from './components/sections/WebHero'
-import { FAQ_ADS, FAQ_HOME, FAQ_WEB } from './data/faq'
+import { FAQ_HOME, FAQ_WEB } from './data/faq'
 import type { PageId } from './data/pages'
 import { useClickTracking } from './hooks/useClickTracking'
 import { useRevealOnScroll } from './hooks/useRevealOnScroll'
@@ -87,8 +89,9 @@ const PAGE_CONTENT: Record<PageId, ReactNode> = {
   ),
   'google-ads': (
     <>
+      <AdsHero />
       <Plans />
-      <Faq ids={FAQ_ADS} />
+      <AdsBudget />
     </>
   ),
   demos: <Demos />,

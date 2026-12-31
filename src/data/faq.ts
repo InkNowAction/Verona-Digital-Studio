@@ -14,5 +14,3 @@ export const FAQ_WEB: readonly FaqId[] = [
   'soporte-mensual',
   'bilingue',
 ]
-
-export const FAQ_ADS: readonly FaqId[] = ['presupuesto-google-ads', 'soporte-mensual']

@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react'
-import { Check, Info } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { PLANS, type Plan } from '../../data/planes'
 import { useLanguage } from '../../i18n'
 import { cn, waLink } from '../../lib/site'
@@ -7,18 +6,6 @@ import { revealDelay } from '../../lib/ui'
 import { WhatsAppIcon } from '../icons/WhatsAppIcon'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER, GlassCard, SectionHeading } from '../ui/Primitives'
-
-/** Pone en resaltado "ads.google.com" dentro de la nota de transparencia. */
-function renderNote(text: string): ReactNode {
-  const [before, after] = text.split('ads.google.com')
-  return (
-    <>
-      {before}
-      <strong className="font-bold text-white">ads.google.com</strong>
-      {after}
-    </>
-  )
-}
 
 function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   const { t } = useLanguage()
@@ -89,7 +76,8 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
           href={waLink(text.message)}
           className="w-full"
         >
-          <WhatsAppIcon className={plan.recommended ? 'size-5' : 'size-4 text-whatsapp'} />
+          {/* El destacado va sin icono: su etiqueta ocupa dos líneas y el icono quedaba lejos del texto. */}
+          {plan.recommended ? null : <WhatsAppIcon className="size-4 text-whatsapp" />}
           {text.button}
         </ActionLink>
       </div>
@@ -97,7 +85,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
   )
 }
 
-/** Planes y Google Ads: la publicidad en Google, explicada en resultados. */
+/** Los planes de Google Ads, con lo que incluye cada uno. */
 export function Plans() {
   const { t } = useLanguage()
 
@@ -105,7 +93,7 @@ export function Plans() {
     <section
       id="planes"
       aria-labelledby="planes-titulo"
-      className="relative isolate scroll-mt-20 overflow-hidden border-b border-navy-700/60 bg-navy-900/40 pb-20 pt-28 sm:pb-24 sm:pt-36 lg:pb-32 lg:pt-44"
+      className="relative isolate scroll-mt-20 overflow-hidden border-b border-navy-700/60 bg-navy-900/40 py-20 sm:py-24 lg:py-28"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute right-[-10%] top-[-10%] size-[520px] rounded-full bg-electric-400/[0.08] blur-[150px]" />
@@ -114,16 +102,14 @@ export function Plans() {
 
       <div className={CONTAINER}>
         <SectionHeading
-          as="h1"
           id="planes-titulo"
           eyebrow={t.plans.eyebrow}
-          align="center"
           title={
             <>
-              {t.plans.titleA} <span className="text-gradient">{t.plans.titleB}</span> {t.plans.titleC}
+              {t.pages.adsPlans.titleA} <span className="text-gradient">{t.pages.adsPlans.titleB}</span>
             </>
           }
-          lead={t.plans.lead}
+          lead={t.pages.adsPlans.lead}
         />
 
         <div className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-6">
@@ -132,36 +118,6 @@ export function Plans() {
           ))}
         </div>
 
-        {/* Nota de transparencia sobre el dinero de los anuncios */}
-        <div
-          data-reveal="fade"
-          className="mt-8 flex flex-col gap-4 rounded-2xl border border-electric-400/30 bg-electric-400/[0.07] p-5 sm:flex-row sm:items-start sm:p-6 lg:mt-10"
-        >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-electric-400/15 text-electric-300 ring-1 ring-electric-400/30 ring-inset">
-            <Info className="size-5" strokeWidth={2} aria-hidden="true" />
-          </span>
-          <div className="min-w-0">
-            <h3 className="text-base font-bold text-white">{t.plans.noteTitle}</h3>
-            <p className="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-slate-300">
-              {renderNote(t.plans.noteText)}
-            </p>
-          </div>
-        </div>
-
-        {/* Negocios a los que servimos */}
-        <div data-reveal="fade" className="mt-8 flex flex-col items-center gap-3 text-center">
-          <p className="text-sm font-semibold text-slate-400">{t.plans.nichesLabel}</p>
-          <ul aria-label={t.plans.nichesLabelAria} className="flex flex-wrap justify-center gap-2.5">
-            {t.plans.niches.map((niche) => (
-              <li
-                key={niche}
-                className="rounded-full border border-navy-600 bg-navy-800/70 px-4 py-2 text-sm font-semibold text-slate-200"
-              >
-                {niche}
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   )

@@ -45,7 +45,7 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
 
       <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">{text.name}</h3>
       <p className="mt-1 text-sm font-semibold text-electric-400">{text.subtitle}</p>
-      <p className="mt-4 text-[15px] leading-relaxed text-slate-400">{text.tagline}</p>
+      <p className="mt-4 text-[15px] leading-relaxed text-slate-400 md:min-h-[2lh]">{text.tagline}</p>
 
       {/* Precio: el de referencia (si lo hay) se muestra tachado */}
       <p className="mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -54,7 +54,7 @@ function PackageCard({ pkg, index }: { pkg: SitePackage; index: number }) {
         ) : null}
         <span className="text-3xl font-bold tracking-tight text-white tabular-nums">{price}</span>
       </p>
-      <p className="mt-3 inline-flex rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-300">
+      <p className="mt-3 self-start rounded-full border border-navy-600 bg-navy-950/50 px-3 py-1 text-xs font-semibold text-slate-300">
         {text.limit}
       </p>
 

@@ -1,4 +1,5 @@
 import type { DemoId } from '../i18n/parts/demos'
+import type { DemoGroup } from '../i18n/parts/paginas'
 // Capturas de presentación de cada demo (se empaquetan junto con el sitio).
 // Los .jpeg de la misma carpeta son los originales: la web usa las copias .webp, que pesan menos.
 import barberiaImage from '../assets/demos/barberia.webp'
@@ -33,6 +34,7 @@ import alisioHvacImage from '../assets/demos/alisio-hvac.webp'
  *
  *  VALORES QUE PUEDES USAR
  *  ────────────────────────
+ *  group:        'autos', 'belleza' o 'casa' → en qué grupo de la página de Demos sale.
  *  inPortfolio:  true  → la demo también sale en la portada (lo ideal: 3).
  *                false → solo sale en la página de Demos.
  * ═══════════════════════════════════════════════════════════════════════════
@@ -41,6 +43,8 @@ import alisioHvacImage from '../assets/demos/alisio-hvac.webp'
 export interface Demo {
   /** Igual al id de sus textos en src/i18n/parts/demos.ts. */
   id: DemoId
+  /** Grupo en la página de Demos: autos, belleza o casa (títulos en src/i18n/parts/paginas.ts). */
+  group: DemoGroup
   /** Enlace de la demo. Déjalo como '' si todavía no tiene enlace. */
   url: string
   /** Captura de la demo: imagen importada de src/assets/demos/ (o ruta de /public). '' = marco vacío. */
@@ -52,42 +56,49 @@ export interface Demo {
 export const DEMOS: readonly Demo[] = [
   {
     id: 'taller-mecanico',
+    group: 'autos',
     url: 'https://mobile-first-momento.lovable.app/',
     image: tallerMecanicoImage,
     inPortfolio: true,
   },
   {
     id: 'barberia',
+    group: 'belleza',
     url: 'https://silla-lista-barberia.lovable.app',
     image: barberiaImage,
     inPortfolio: true,
   },
   {
     id: 'salon-belleza',
+    group: 'belleza',
     url: 'https://glow-and-go-lumina.lovable.app',
     image: salonBellezaImage,
     inPortfolio: false,
   },
   {
     id: 'jardineria',
+    group: 'casa',
     url: 'https://screenshot-shape-shifter-539.lovable.app',
     image: jardineriaImage,
     inPortfolio: false,
   },
   {
     id: 'auto-detailing',
+    group: 'autos',
     url: 'https://tampa-shine-auto-care.lovable.app',
     image: autoDetailingImage,
     inPortfolio: false,
   },
   {
     id: 'remodelacion-casas',
+    group: 'casa',
     url: 'https://suncoast-renovation-chat.lovable.app',
     image: remodelacionCasasImage,
     inPortfolio: false,
   },
   {
     id: 'hvac-alisio',
+    group: 'casa',
     url: 'https://hvac-proyect.vercel.app/',
     image: alisioHvacImage,
     inPortfolio: true,

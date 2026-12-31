@@ -53,7 +53,8 @@ Al cambiar teléfono, WhatsApp o dominio, revisa también `index.html`, `public/
 
 1. Abre `src/data/demos.ts`.
 2. Copia uno de los bloques `{ ... }` de la lista `DEMOS` y pégalo al final.
-3. Cambia el nombre, el giro, la descripción y pega el enlace en `url`.
+3. Cambia el nombre, el giro, la descripción y el grupo (`group`: autos, belleza o casa), y pega el
+   enlace en `url`.
    - Con enlace: el botón dice "Abrir demo".
    - Sin enlace (`url: ''`): el botón dice "Pedir demo por WhatsApp".
 4. Guarda. La demo aparece sola en la página de Demos (y en la portada si dejas

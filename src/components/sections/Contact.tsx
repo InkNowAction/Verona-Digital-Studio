@@ -62,7 +62,7 @@ export function Contact() {
                   </span>
                 </ActionLink>
 
-                <ActionLink size="lg" href={TEL_LINK} className="w-full">
+                <ActionLink size="lg" href={TEL_LINK} className="w-full max-sm:px-3! max-sm:text-[15px]!">
                   <Phone className="size-4" aria-hidden="true" />
                   {t.contact.call} · {SITE.phoneDisplay}
                 </ActionLink>
