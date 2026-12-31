@@ -13,6 +13,11 @@ export const faqContacto = {
           answer:
             'El precio inicial cubre el diseño y la publicación de tu sitio. El dominio va siempre a tu nombre. Antes de empezar te entregamos una propuesta donde queda escrito qué está incluido y qué se paga aparte (por ejemplo, el hosting), para que no haya sorpresas.',
         },
+        'como-se-paga': {
+          question: '¿Cómo se paga mi página?',
+          answer:
+            'Pagas la mitad para empezar y la otra mitad cuando la apruebas, antes de publicarla. Al completar el pago, el diseño y el código son tuyos.',
+        },
         'mejorar-web-actual': {
           question: '¿Puedo mejorar mi web actual sin perder lo que ya gané en Google?',
           answer:
@@ -113,6 +118,11 @@ export const faqContacto = {
           question: 'What does the initial price include, and what about hosting and the domain?',
           answer:
             'The initial price covers the design and publication of your website. The domain is always in your name. Before we start, we give you a proposal that states in writing what is included and what is paid separately (for example, hosting), so there are no surprises.',
+        },
+        'como-se-paga': {
+          question: 'How do I pay for my website?',
+          answer:
+            'You pay half to start and the other half once you approve it, before it goes live. When payment is complete, the design and code are yours.',
         },
         'mejorar-web-actual': {
           question: 'Can you improve my current website without losing my place on Google?',

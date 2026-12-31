@@ -7,6 +7,7 @@ import type { FaqId } from '../i18n/parts/faq-contacto'
  */
 export const FAQ_IDS: readonly FaqId[] = [
   'precio-inicial',
+  'como-se-paga',
   'mejorar-web-actual',
   'presupuesto-google-ads',
   'tiempo-de-entrega',
