@@ -20,3 +20,13 @@ export const PLANS: readonly Plan[] = [
   { id: 'combo-web-ads', price: '', icon: Sparkles, recommended: true },
   { id: 'manejo-mensual', price: '$150 – $300', icon: RefreshCw },
 ]
+
+/**
+ * Límites de la calculadora de Google Ads. Son los rangos publicados: presupuesto para Google
+ * ($300 a $1,000+) y Manejo Mensual ($150 a $300). Si cambias esos precios, cámbialos también aquí.
+ */
+export const ADS_CALCULATOR = {
+  client: 300,
+  google: { min: 300, max: 1000, step: 50, start: 300 },
+  management: { min: 150, max: 300, step: 50, start: 150 },
+} as const

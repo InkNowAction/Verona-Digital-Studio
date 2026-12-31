@@ -302,3 +302,28 @@
     clip-path: inset(0 round 0px);
   }
 }
+
+/* ── Google Ads: barras de la calculadora ── */
+.deslizador {
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(var(--color-electric-400) 0 0) left / var(--lleno) 6px no-repeat,
+    linear-gradient(var(--color-navy-600) 0 0) center / 100% 6px no-repeat;
+}
+
+.deslizador::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 5px solid var(--color-electric-400);
+  border-radius: 50%;
+  background: var(--color-navy-950);
+}
+
+.deslizador::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 5px solid var(--color-electric-400);
+  border-radius: 50%;
+  background: var(--color-navy-950);
+}

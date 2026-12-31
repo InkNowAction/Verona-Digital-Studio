@@ -32,6 +32,7 @@ import { garantias } from './parts/garantias'
 import { inicio } from './parts/inicio'
 import { legalAccesibilidadSms } from './parts/legal-accesibilidad-sms'
 import { legalPrivacidadCookies } from './parts/legal-privacidad-cookies'
+import { calculadora } from './parts/calculadora'
 import { enganche } from './parts/enganche'
 import { paginas } from './parts/paginas'
 import { paquetes } from './parts/paquetes'
@@ -50,6 +51,7 @@ export const es = {
   ...inicio.es,
   pages: paginas.es,
   hook: enganche.es,
+  calculator: calculadora.es,
   services: servicios.es,
   packages: paquetes.es,
   portfolio: portafolio.es,
@@ -72,6 +74,7 @@ export const en: Dictionary = {
   ...inicio.en,
   pages: paginas.en,
   hook: enganche.en,
+  calculator: calculadora.en,
   services: servicios.en,
   packages: paquetes.en,
   portfolio: portafolio.en,

@@ -5,6 +5,7 @@ import { useLanguage } from '../../i18n'
 import { linkTo } from '../../lib/router'
 import { ActionLink } from '../ui/ActionLink'
 import { CONTAINER, SectionHeading } from '../ui/Primitives'
+import { SearchExample } from '../visuals/SearchExample'
 
 /** Pone en resaltado "ads.google.com" dentro de la nota de transparencia. */
 function renderNote(text: string): ReactNode {
@@ -81,24 +82,29 @@ export function AdsBudget() {
         </div>
       </div>
 
-      {/* Negocios a los que servimos, con la salida a sus demos */}
+      {/* Negocios a los que servimos, con el ejemplo de un anuncio */}
       <div className={`${CONTAINER} mt-14 lg:mt-20`}>
-        <div className="flex flex-col gap-6 border-t border-white/10 pt-8 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0">
+        <div className="grid items-center gap-10 border-t border-white/10 pt-10 lg:grid-cols-12 lg:gap-14 lg:pt-14">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-base font-semibold text-slate-400">{t.plans.nichesLabel}</p>
             <ul
               aria-label={t.plans.nichesLabelAria}
-              className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xl font-bold tracking-tight text-white"
+              className="mt-4 grid grid-cols-2 gap-x-6 text-xl font-bold tracking-tight text-white sm:gap-x-10 lg:text-3xl"
             >
               {t.plans.niches.map((niche) => (
-                <li key={niche}>{niche}</li>
+                <li key={niche} className="border-t border-white/10 py-3.5 lg:py-5">
+                  {niche}
+                </li>
               ))}
             </ul>
+            <ActionLink href={linkTo('demos', lang)} className="mt-7">
+              {text.demosLink}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </ActionLink>
           </div>
-          <ActionLink href={linkTo('demos', lang)} className="shrink-0">
-            {text.demosLink}
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </ActionLink>
+          <div className="lg:col-span-5">
+            <SearchExample />
+          </div>
         </div>
       </div>
     </section>
