@@ -2,8 +2,8 @@
 export const demos = {
   es: {
     eyebrow: 'Demos disponibles',
-    titleA: 'Mira cómo se vería tu negocio',
-    titleB: 'en línea',
+    titleA: 'Toca una web',
+    titleB: 'y pruébala tú mismo',
     lead: 'Demos listas para explorar. Elige la que se parezca a tu giro y la adaptamos a tu marca: colores, logo, productos y texto.',
     preview: 'Vista previa',
     previewAlt: (title: string) => `Vista previa de la demo ${title}`,
@@ -71,8 +71,8 @@ export const demos = {
   },
   en: {
     eyebrow: 'Available demos',
-    titleA: 'See what your business would look like',
-    titleB: 'online',
+    titleA: 'Tap a website',
+    titleB: 'and try it yourself',
     lead: 'Ready-to-explore demos. Pick the one closest to your industry and we adapt it to your brand: colors, logo, products and copy.',
     preview: 'Preview',
     previewAlt: (title: string) => `Preview of the ${title} demo`,
