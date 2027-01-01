@@ -1,4 +1,4 @@
-/** Textos de la sección Demos: encabezado, botones y las 9 demos. */
+/** Textos de la sección Demos: encabezado, botones y cada demo. */
 export const demos = {
   es: {
     eyebrow: 'Demos disponibles',
@@ -38,6 +38,13 @@ export const demos = {
         description:
           'Uñas, cejas, pestañas y cabello en un solo lugar: servicios con precios claros y cita agendada por WhatsApp, sin esperas.',
         features: ['Servicios y precios claros', 'Cita por WhatsApp', 'Atención en español'],
+      },
+      unas: {
+        niche: 'Uñas y manicura',
+        title: 'Uñas',
+        description:
+          'La clienta prueba su set sobre una mano, ve el precio y pide su cita. El salón y los precios son de ejemplo.',
+        features: ['Probador de uñas', 'Precio al momento', 'Bilingüe ES/EN'],
       },
       jardineria: {
         niche: 'Jardinería y paisajismo',
@@ -127,6 +134,13 @@ export const demos = {
         description:
           'Nails, brows, lashes and hair in one place: services with clear prices and appointments booked via WhatsApp, no waiting.',
         features: ['Services with clear prices', 'Appointments via WhatsApp', 'Service in Spanish'],
+      },
+      unas: {
+        niche: 'Nails & manicure',
+        title: 'Nails',
+        description:
+          'Clients try their set on a hand, see the price and ask for a booking. The salon and prices are examples.',
+        features: ['Nail try-on', 'Instant price', 'Bilingual ES/EN'],
       },
       jardineria: {
         niche: 'Landscaping',

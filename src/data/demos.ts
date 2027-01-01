@@ -17,6 +17,8 @@ import plomeriaImage from '../assets/demos/plomeria-es.webp'
 import plomeriaImageEn from '../assets/demos/plomeria-en.webp'
 import wrapsImage from '../assets/demos/wraps-es.webp'
 import wrapsImageEn from '../assets/demos/wraps-en.webp'
+import unasImage from '../assets/demos/unas-es.webp'
+import unasImageEn from '../assets/demos/unas-en.webp'
 import tallerCard from '../assets/demos/taller-tarjeta.webp'
 import detailingCard from '../assets/demos/detailing-tarjeta-es.webp'
 import detailingCardEn from '../assets/demos/detailing-tarjeta-en.webp'
@@ -24,6 +26,8 @@ import techosCard from '../assets/demos/techos-tarjeta-es.webp'
 import techosCardEn from '../assets/demos/techos-tarjeta-en.webp'
 import wrapsCard from '../assets/demos/wraps-tarjeta-es.webp'
 import wrapsCardEn from '../assets/demos/wraps-tarjeta-en.webp'
+import unasCard from '../assets/demos/unas-tarjeta-es.webp'
+import unasCardEn from '../assets/demos/unas-tarjeta-en.webp'
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
@@ -107,6 +111,15 @@ export const DEMOS: readonly Demo[] = [
     url: 'https://glow-and-go-lumina.lovable.app',
     image: salonBellezaImage,
     focus: 23,
+    inPortfolio: false,
+  },
+  {
+    id: 'unas',
+    group: 'belleza',
+    url: 'https://siete-vidas-unas.vercel.app/',
+    image: unasImage,
+    imageEn: unasImageEn,
+    card: { es: unasCard, en: unasCardEn },
     inPortfolio: false,
   },
   {
